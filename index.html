@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#031615">
-<title>𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!</title>
+<title>👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -976,6 +976,25 @@ box-shadow:0 0 28px rgba(59,130,246,.5);transition:transform 3.2s cubic-bezier(.
 @keyframes gShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes gPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 </style>
+<style id="glowfx">
+/* লাল-নীল প্রিমিয়াম গ্লো (হালকা, ফোন আটকাবে না) */
+@keyframes glowRB{
+  0%{box-shadow:0 0 0 1px rgba(255,59,92,.55),0 0 14px rgba(255,59,92,.38),0 0 26px rgba(255,59,92,.18)}
+  50%{box-shadow:0 0 0 1px rgba(59,130,246,.6),0 0 14px rgba(59,130,246,.42),0 0 26px rgba(59,130,246,.2)}
+  100%{box-shadow:0 0 0 1px rgba(255,59,92,.55),0 0 14px rgba(255,59,92,.38),0 0 26px rgba(255,59,92,.18)}
+}
+.card,.acttile,.mcard,.fxc,.profbanner,.nav{
+  border-color:transparent !important;
+  animation:glowRB 4s ease-in-out infinite;
+}
+.nav{animation-name:glowRB}
+.page.on .card:nth-child(even),.page.on .acttile:nth-child(even),.page.on .mcard:nth-child(even),.page.on .fxc:nth-child(even){
+  animation-delay:-2s;
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.acttile,.mcard,.fxc,.profbanner,.nav{animation:none;box-shadow:0 0 0 1px rgba(59,130,246,.5),0 0 14px rgba(255,59,92,.3)}
+}
+</style>
 </head>
 <body data-theme="dark">
 
@@ -1019,7 +1038,7 @@ new MutationObserver(function(){
  if(d==="none"){
   closing=true;finish();b.style.display="flex";
   setTimeout(function(){b.classList.add("out")},260);
-  setTimeout(function(){b.style.display="none";b.classList.remove("out");closing=false},900);
+  setTimeout(function(){b.style.display="none";b.classList.remove("out");setTimeout(function(){closing=false},80)},900);
  }else if(d==="flex"){b.classList.remove("out");start()}
 }).observe(b,{attributes:true,attributeFilter:["style"]});
 })();
@@ -1136,7 +1155,7 @@ new MutationObserver(function(){
   <header class="topbar">
     <div class="avt" id="hAvatar" onclick="goPage('profile')">U</div>
     <div class="tbmid">
-      <div class="bname" id="appName">𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!</div>
+      <div class="bname" id="appName">👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝</div>
       <div class="bmeta" id="userHandle">@user</div>
     </div>
     <button class="iconbtn" id="themeBtn" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
@@ -1443,8 +1462,8 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 
-const FALLBACK_VERIFY_TOKEN = "9061954851:AAGncW_rP2EavjJ-4wAsjLIxb3xsqlryQho";
-const FALLBACK_NOTIFY_TOKEN = "9061954851:AAGncW_rP2EavjJ-4wAsjLIxb3xsqlryQho";
+const FALLBACK_VERIFY_TOKEN = "9061954851:AAGfMYIL5OttpQsUWdtR2BQqsp9_N1hH6f0";
+const FALLBACK_NOTIFY_TOKEN = "9061954851:AAGfMYIL5OttpQsUWdtR2BQqsp9_N1hH6f0";
 
 const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
@@ -1453,8 +1472,8 @@ if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
    DEFAULTS
    ============================================================ */
 const DEF = {
-  appName: "𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!", symbol: "৳", decimals: 2,
-  botUsername: "@Bd_Cash_Bee_Bot", botToken: "9061954851:AAGncW_rP2EavjJ-4wAsjLIxb3xsqlryQho", notifyToken: "9061954851:AAGncW_rP2EavjJ-4wAsjLIxb3xsqlryQho",
+  appName: "👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝", symbol: "৳", decimals: 2,
+  botUsername: "@Bd_Cash_Bee_Bot", botToken: "", notifyToken: "9061954851:AAGfMYIL5OttpQsUWdtR2BQqsp9_N1hH6f0",
   miniAppName: "shop",
   support: "https://t.me/BdMIRAJ_VAI", paymentChannel: "https://t.me/EARNX_ASHIK",
   refReward: 20, refRules: "", minRefWithdraw: 0,
@@ -1665,8 +1684,8 @@ async function boot() {
     return;
   }
 
-  $("bootName").textContent = CFG.appName || "𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!";
-  $("appName").textContent = CFG.appName || "𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!";
+  $("bootName").textContent = CFG.appName || "👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝";
+  $("appName").textContent = CFG.appName || "👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝"; document.title = CFG.appName || "👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝";
 
   const tgUser = (tg && tg.initDataUnsafe) ? tg.initDataUnsafe.user : null;
 
@@ -2343,7 +2362,7 @@ function renderAll() {
   if (!U) return;
   const s = sym();
 
-  $("appName").textContent = CFG.appName || "𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!";
+  $("appName").textContent = CFG.appName || "👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝"; document.title = CFG.appName || "👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝";
   $("userHandle").textContent = U.username ? "@" + U.username : "ID " + UID;
 
   const av = $("hAvatar");
