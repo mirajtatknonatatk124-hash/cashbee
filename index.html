@@ -1,0 +1,3909 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#031615">
+<title>𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<style>
+:root{
+  --cyan:#2DD4BF; --violet:#F59E0B; --gold:#FBBF24; --green:#34D399; --red:#FB7185;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --water:cubic-bezier(.25,.8,.25,1);
+  --bg:#031615; --ink:#E8FBF7; --muted:#8DB5B0; --dim:#55807B;
+  --card-a:rgba(255,255,255,.062); --card-b:rgba(255,255,255,.018);
+  --stroke:rgba(255,255,255,.09); --soft:rgba(255,255,255,.045);
+  --shadow:0 18px 40px rgba(0,0,0,.42);
+  --input-bg:rgba(0,0,0,.35); --nav-bg:rgba(4,28,27,.86);
+  --sheet-a:#06201E; --sheet-b:#041A19;
+  --grid-line:rgba(255,255,255,.028);
+  --glow-a:rgba(45,212,191,.17); --glow-b:rgba(245,158,11,.17); --glow-c:rgba(251,191,36,.09);
+  --bal-grad:linear-gradient(150deg,rgba(45,212,191,.17),rgba(245,158,11,.16) 52%,rgba(251,191,36,.10));
+  --bal-stroke:rgba(255,255,255,.13);
+  --tile-a:rgba(255,255,255,.06); --tile-b:rgba(255,255,255,.02);
+  --track:rgba(0,0,0,.34);
+}
+body[data-theme="light"]{
+  --bg:#F1F5FC; --ink:#0F172A; --muted:#5A6A86; --dim:#8A97AD;
+  --card-a:#FFFFFF; --card-b:#FFFFFF;
+  --stroke:rgba(15,23,42,.085); --soft:#F5F8FE;
+  --shadow:0 12px 28px rgba(15,23,42,.08);
+  --input-bg:#F7F9FE; --nav-bg:rgba(255,255,255,.95);
+  --sheet-a:#FFFFFF; --sheet-b:#FFFFFF;
+  --grid-line:rgba(15,23,42,.03);
+  --glow-a:rgba(45,212,191,.20); --glow-b:rgba(245,158,11,.18); --glow-c:rgba(251,191,36,.16);
+  --bal-grad:linear-gradient(150deg,#0F766E,#D97706 52%,#0EA5E9);
+  --bal-stroke:rgba(255,255,255,.22);
+  --tile-a:#FFFFFF; --tile-b:#FFFFFF;
+  --track:#E7ECF6;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Hind Siliguri','Space Grotesk',system-ui,sans-serif;
+  font-size:13.5px; line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  transition:background .35s linear,color .35s linear;
+}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(680px 500px at 10% -8%, var(--glow-a), transparent 62%),
+             radial-gradient(700px 520px at 94% 2%, var(--glow-b), transparent 60%),
+             radial-gradient(600px 450px at 50% 108%, var(--glow-c), transparent 62%);
+  transition:background .35s linear}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:radial-gradient(circle at 50% 0%, #000 25%, transparent 80%);
+  -webkit-mask-image:radial-gradient(circle at 50% 0%, #000 25%, transparent 80%);
+  transition:background-image .35s linear}
+.num{font-family:'Space Grotesk',monospace;font-variant-numeric:tabular-nums}
+button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer;
+  transition:transform .18s var(--ease),opacity .2s linear,box-shadow .26s var(--water),
+             background .25s linear,border-color .25s linear,color .2s linear}
+button:active{transform:scale(.965)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+img{display:block}
+.hide{display:none!important}
+
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes shine{0%{transform:translateX(-130%) skewX(-14deg)}58%,100%{transform:translateX(130%) skewX(-14deg)}}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+@keyframes shimmerBar{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+.app{position:relative;z-index:2;max-width:460px;margin:0 auto;min-height:100vh;padding:0 13px 116px}
+
+#boot{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);transition:background .35s linear}
+.bootbox{text-align:center;animation:fadeUp .5s var(--ease)}
+.bootring{width:70px;height:70px;margin:0 auto 18px;border-radius:50%;
+  border:3px solid var(--stroke);border-top-color:var(--cyan);border-right-color:var(--violet);
+  animation:spin 1s linear infinite;display:flex;align-items:center;justify-content:center}
+.bootring i{font-size:20px;color:var(--cyan);animation:spin 1s linear infinite reverse}
+.bootname{font-weight:700;font-size:18px;letter-spacing:.3px}
+.bootsub{color:var(--muted);font-size:11px;margin-top:5px}
+
+.topbar{display:flex;align-items:center;gap:10px;padding:14px 2px 10px}
+.avt{width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;display:grid;place-items:center;
+  font-size:14px;font-weight:700;color:#fff;background:linear-gradient(140deg,var(--cyan),var(--violet) 65%);
+  border:2px solid rgba(255,255,255,.25);box-shadow:0 8px 18px rgba(45,212,191,.2)}
+.avt img{width:100%;height:100%;object-fit:cover}
+.tbmid{flex:1;min-width:0}
+.bname{font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bmeta{font-size:10px;color:var(--dim);font-family:'Space Grotesk',monospace}
+.iconbtn{width:34px;height:34px;border-radius:10px;background:var(--soft);border:1px solid var(--stroke);
+  display:grid;place-items:center;font-size:13px;color:var(--muted);position:relative}
+.iconbtn .dot{position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:50%;
+  background:var(--red);box-shadow:0 0 8px var(--red)}
+
+.card{background:linear-gradient(180deg,var(--card-a),var(--card-b));
+  border:1px solid var(--stroke);border-radius:18px;padding:14px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;animation:fadeUp .4s var(--ease) both;
+  transition:background .35s linear,border-color .35s linear}
+.card+.card{margin-top:10px}
+.lbl{font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:rgba(255,255,255,.66);font-weight:600}
+.chip{font-size:9px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.3px;
+  background:rgba(52,211,153,.18);color:#6EE7B7;border:1px solid rgba(52,211,153,.3);
+  display:inline-flex;align-items:center;gap:4px}
+
+.balcard{border-radius:20px;padding:16px;position:relative;overflow:hidden;
+  background:var(--bal-grad);border:1px solid var(--bal-stroke);box-shadow:0 18px 40px rgba(0,0,0,.34);
+  transition:background .35s linear,border-color .35s linear}
+.balcard::after{content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:52%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+  animation:shine 6.5s ease-in-out infinite;pointer-events:none}
+.baltop{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.balbig{display:flex;align-items:baseline;gap:4px;margin:7px 0 13px;position:relative;z-index:2}
+.balbig .sym{font-family:'Space Grotesk',monospace;font-size:17px;color:rgba(255,255,255,.75);font-weight:600}
+.balbig .bigv{font-family:'Space Grotesk',monospace;font-size:31px;font-weight:700;letter-spacing:-1px;
+  text-shadow:0 0 24px rgba(45,212,191,.3)}
+.balrow{display:flex;justify-content:space-between;gap:8px;padding-top:12px;position:relative;z-index:2;
+  border-top:1px solid rgba(255,255,255,.16)}
+.balrow div{display:flex;flex-direction:column;gap:1px}
+.balrow b{font-family:'Space Grotesk',monospace;font-size:13px;font-weight:600}
+.balrow span{font-size:9px;color:rgba(255,255,255,.6);letter-spacing:.4px;text-transform:uppercase;font-weight:600}
+
+.actgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.acttile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:18px 11px 15px;border-radius:18px;text-align:center;overflow:hidden;
+  background:linear-gradient(180deg,var(--tile-a),var(--tile-b));border:1px solid var(--stroke);
+  box-shadow:var(--shadow);animation:fadeUp .45s var(--ease) both;
+  transition:background .35s linear,border-color .35s linear}
+.acttile::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
+  transform:translateX(-130%) skewX(-14deg);animation:shine 7s ease-in-out infinite;pointer-events:none}
+.acttile .aic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:19px}
+.acttile .at1{font-size:13px;font-weight:700;line-height:1.25}
+.acttile .at2{font-size:10px;color:var(--dim);margin-top:1px}
+.t-green .aic{background:linear-gradient(140deg,rgba(52,211,153,.24),rgba(52,211,153,.08));
+  color:var(--green);border:1px solid rgba(52,211,153,.26)}
+.t-violet .aic{background:linear-gradient(140deg,rgba(245,158,11,.26),rgba(245,158,11,.08));
+  color:#FCD34D;border:1px solid rgba(245,158,11,.28)}
+.t-cyan .aic{background:linear-gradient(140deg,rgba(45,212,191,.24),rgba(45,212,191,.08));
+  color:var(--cyan);border:1px solid rgba(45,212,191,.26)}
+.t-gold .aic{background:linear-gradient(140deg,rgba(251,191,36,.24),rgba(251,191,36,.08));
+  color:var(--gold);border:1px solid rgba(251,191,36,.26)}
+
+.warnbox{margin-top:12px;border-radius:15px;padding:12px 13px;display:flex;gap:9px;
+  background:linear-gradient(140deg,rgba(251,191,36,.14),rgba(251,191,36,.05));
+  border:1px solid rgba(251,191,36,.3);animation:fadeUp .5s var(--ease) both}
+.warnbox i{color:var(--gold);font-size:14px;margin-top:1px;flex-shrink:0}
+.warnbox p{font-size:11px;line-height:1.65;color:var(--ink);opacity:.92;white-space:pre-wrap}
+
+.adcard{margin-top:12px;border-radius:20px;padding:14px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(45,212,191,.16),rgba(245,158,11,.15) 55%,rgba(251,191,36,.09));
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.38);
+  animation:fadeUp .5s var(--ease) both}
+.adcard::after{content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:50%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+  animation:shine 6s ease-in-out infinite;pointer-events:none}
+.adhead{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.adico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:18px;color:#021110;
+  background:linear-gradient(140deg,#2DD4BF,#F59E0B 62%,#FBBF24);
+  box-shadow:0 10px 24px rgba(245,158,11,.34);animation:floaty 4.4s ease-in-out infinite}
+.adtx .at{font-size:13px;font-weight:700;line-height:1.25}
+.adtx .as{font-size:10px;color:rgba(255,255,255,.72);margin-top:1px}
+body[data-theme="light"] .adtx .as{color:#55637A}
+.adbtn{width:100%;margin-top:12px;padding:13px;border-radius:14px;font-weight:700;font-size:13.5px;color:#021110;
+  background:linear-gradient(135deg,#2DD4BF,#F59E0B 70%,#FBBF24);
+  box-shadow:0 12px 28px rgba(45,212,191,.24);position:relative;z-index:2;overflow:hidden}
+.adbtn::after{content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:55%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+  transform:translateX(-130%) skewX(-14deg);animation:shine 5s ease-in-out infinite}
+.adprog{margin-top:10px;position:relative;z-index:2}
+.adprog .pl{display:flex;justify-content:space-between;font-size:9.5px;color:rgba(255,255,255,.75);
+  font-weight:600;margin-bottom:4px}
+body[data-theme="light"] .adprog .pl{color:#55637A}
+.adprog .pb{height:6px;border-radius:10px;background:rgba(0,0,0,.35);overflow:hidden}
+.adprog .pf{height:100%;border-radius:10px;background:linear-gradient(90deg,#2DD4BF,#F59E0B);
+  transition:width .55s var(--water);box-shadow:0 0 12px rgba(45,212,191,.4)}
+
+.sect{display:flex;align-items:center;gap:7px;margin:18px 2px 9px;font-size:10.5px;font-weight:700;
+  letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+.sect i{color:var(--cyan);font-size:11px}
+.sect .cnt{margin-left:auto;font-family:'Space Grotesk',monospace;font-size:9.5px;color:var(--cyan);
+  background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.22);padding:2px 7px;border-radius:20px}
+
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
+.stbox{padding:11px 7px;border-radius:14px;text-align:center;background:var(--soft);
+  border:1px solid var(--stroke);transition:background .35s linear,border-color .35s linear}
+.stbox b{display:block;font-family:'Space Grotesk',monospace;font-size:13px;font-weight:700;margin-bottom:1px}
+.stbox span{font-size:8.5px;color:var(--dim);letter-spacing:.4px;text-transform:uppercase;font-weight:600}
+
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pillf{padding:8px 14px;border-radius:18px;font-size:11px;font-weight:700;white-space:nowrap;
+  color:var(--muted);background:var(--soft);border:1px solid var(--stroke)}
+.pillf.on{color:#021110;background:linear-gradient(135deg,#2DD4BF,#F59E0B);border-color:transparent;
+  box-shadow:0 8px 18px rgba(45,212,191,.22)}
+
+.tprog{margin-top:9px}
+.tprog-l{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:9.5px;
+  font-weight:700;color:var(--dim);margin-bottom:4px;font-family:'Space Grotesk',monospace}
+.tprog-l span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.tprog-l .isoft{color:var(--cyan)} .tprog-l .ileft{color:var(--gold)}
+.tprog-l .ifull{color:var(--red)} .tprog-l .ifree{color:var(--muted)}
+.tprog-b{height:6px;border-radius:10px;background:var(--track);overflow:hidden;position:relative}
+.tprog-f{height:100%;border-radius:10px;position:relative;overflow:hidden;
+  background:linear-gradient(90deg,#2DD4BF,#F59E0B);box-shadow:0 0 10px rgba(45,212,191,.4);
+  transition:width .55s var(--water)}
+.tprog-f::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:translateX(-100%);animation:shimmerBar 1.9s linear infinite}
+.tprog-f.hot{background:linear-gradient(90deg,#FBBF24,#F97316);box-shadow:0 0 10px rgba(251,191,36,.4)}
+.tprog-f.full{background:linear-gradient(90deg,#FB7185,#EF4444);box-shadow:0 0 10px rgba(251,113,133,.4)}
+.tprog-f.full::after{display:none}
+
+.tcard{border-radius:17px;padding:13px;margin-bottom:9px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--stroke);
+  box-shadow:var(--shadow);animation:fadeUp .4s var(--ease) both;
+  transition:background .35s linear,border-color .35s linear}
+.tcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.5px;border-radius:3px}
+.tcard.tg::before{background:linear-gradient(180deg,#2DD4BF,#F59E0B)}
+.tcard.so::before{background:linear-gradient(180deg,#34D399,#0EA5E9)}
+.tcard.done{opacity:.66}
+.thead{display:flex;align-items:flex-start;gap:10px}
+.tico{width:42px;height:42px;border-radius:13px;flex-shrink:0;display:grid;place-items:center;
+  font-size:17px;overflow:hidden}
+.tico.tg{background:linear-gradient(140deg,rgba(45,212,191,.22),rgba(245,158,11,.18));color:var(--cyan);
+  border:1px solid rgba(45,212,191,.24)}
+.tico.so{background:linear-gradient(140deg,rgba(52,211,153,.22),rgba(20,184,166,.16));color:var(--green);
+  border:1px solid rgba(52,211,153,.24)}
+.tico img{width:100%;height:100%;object-fit:cover}
+.tmid{flex:1;min-width:0}
+.ttl{font-size:12.5px;font-weight:700;line-height:1.3}
+.tsub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+.tagf{font-size:8px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 6px;border-radius:20px}
+.tagf.tg{background:rgba(45,212,191,.14);color:#7DD3FC;border:1px solid rgba(45,212,191,.24)}
+.tagf.so{background:rgba(52,211,153,.14);color:#6EE7B7;border:1px solid rgba(52,211,153,.24)}
+body[data-theme="light"] .tagf.tg{color:#0369A1;background:rgba(20,184,166,.12)}
+body[data-theme="light"] .tagf.so{color:#047857;background:rgba(52,211,153,.14)}
+.tsub .rw{font-family:'Space Grotesk',monospace;font-size:11px;font-weight:700;color:var(--green)}
+.tdesc{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+.tfoot{display:flex;align-items:center;gap:7px;margin-top:10px;flex-wrap:wrap}
+.tfoot .grow{flex:1}
+.tbtn{padding:8px 14px;border-radius:11px;font-size:11px;font-weight:700;flex-shrink:0;
+  background:linear-gradient(135deg,#2DD4BF,#F59E0B);color:#021110;
+  box-shadow:0 8px 18px rgba(45,212,191,.22);display:inline-flex;align-items:center;gap:5px}
+.tbtn.gold{background:linear-gradient(135deg,#FBBF24,#F97316);box-shadow:0 8px 18px rgba(251,191,36,.22)}
+.tbtn.green{background:linear-gradient(135deg,#34D399,#10B981);color:#04150F;
+  box-shadow:0 8px 18px rgba(52,211,153,.24)}
+.tbtn.ghost{background:var(--soft);border:1px solid var(--stroke);color:var(--ink);box-shadow:none}
+.tbtn.wait{background:rgba(251,191,36,.16);color:var(--gold);box-shadow:none;border:1px solid rgba(251,191,36,.3)}
+.tbtn.done{background:var(--soft);color:var(--dim);box-shadow:none;border:1px solid var(--stroke)}
+.tbtn.full{background:rgba(251,113,133,.14);color:var(--red);box-shadow:none;border:1px solid rgba(251,113,133,.3)}
+.reason{font-size:10px;color:#FECDD3;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.26);
+  border-radius:9px;padding:6px 8px;margin-top:8px}
+body[data-theme="light"] .reason{color:#B42318}
+
+.microcard{position:relative;border-radius:18px;margin-bottom:10px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(251,191,36,.09),rgba(245,158,11,.07) 55%,rgba(45,212,191,.06));
+  border:1px solid rgba(251,191,36,.22);box-shadow:0 16px 34px rgba(0,0,0,.34);
+  animation:fadeUp .42s var(--ease) both}
+.microcard::before{content:"";position:absolute;top:0;bottom:0;left:0;width:3.5px;border-radius:3px;
+  background:linear-gradient(180deg,#FBBF24,#F97316,#F59E0B)}
+.microcard::after{content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:45%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);
+  transform:translateX(-130%) skewX(-14deg);animation:shine 8s ease-in-out infinite;pointer-events:none}
+.mc-top{display:flex;gap:11px;padding:13px;position:relative;z-index:2}
+.mc-thumb{width:58px;height:58px;border-radius:14px;overflow:hidden;flex-shrink:0;position:relative;
+  background:rgba(0,0,0,.3);border:1px solid rgba(251,191,36,.24);cursor:pointer}
+.mc-thumb img{width:100%;height:100%;object-fit:cover}
+.mc-thumb .ph{width:100%;height:100%;display:grid;place-items:center;font-size:20px;color:var(--gold)}
+.mc-thumb .zoom{position:absolute;right:3px;bottom:3px;width:17px;height:17px;border-radius:6px;
+  background:rgba(0,0,0,.6);display:grid;place-items:center;font-size:8px;color:#fff}
+.mc-mid{flex:1;min-width:0}
+.mc-serial{display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',monospace;
+  font-size:8.5px;font-weight:700;letter-spacing:.5px;padding:2px 7px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(251,191,36,.24),rgba(249,115,22,.16));
+  color:var(--gold);border:1px solid rgba(251,191,36,.3);margin-bottom:4px}
+.mc-title{font-size:12.5px;font-weight:700;line-height:1.3}
+.mc-desc{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mc-reward{font-family:'Space Grotesk',monospace;font-size:12.5px;font-weight:700;color:var(--gold);
+  margin-top:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mc-reward .shots{font-size:9px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.06);
+  padding:2px 7px;border-radius:20px;border:1px solid var(--stroke)}
+.mc-prog{padding:0 13px 11px;position:relative;z-index:2}
+.mc-foot{display:flex;align-items:center;gap:7px;padding:0 13px 13px;position:relative;z-index:2}
+.mc-job{flex:1;padding:11px;border-radius:12px;font-size:11.5px;font-weight:700;color:#021110;
+  background:linear-gradient(135deg,#FBBF24,#F97316);box-shadow:0 8px 20px rgba(251,191,36,.24);
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.mc-state{flex:1;padding:10px 13px;border-radius:11px;font-size:10.5px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px}
+
+.lhead{position:relative;border-radius:20px;padding:16px 15px;overflow:hidden;
+  background:radial-gradient(120% 100% at 0% 0%, rgba(251,191,36,.28), transparent 60%),
+             radial-gradient(120% 100% at 100% 100%, rgba(245,158,11,.26), transparent 60%),
+             linear-gradient(160deg,var(--sheet-a),var(--sheet-b));
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.38);
+  display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.lhead::after{content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:50%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
+  animation:shine 7s ease-in-out infinite;pointer-events:none}
+.lhead .lic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:20px;
+  color:#021110;background:linear-gradient(140deg,#FBBF24,#F97316 60%,#F59E0B);
+  box-shadow:0 12px 26px rgba(251,191,36,.32);position:relative;z-index:2;animation:floaty 4.5s ease-in-out infinite}
+.lhead .lt{font-size:15px;font-weight:700;line-height:1.25;position:relative;z-index:2}
+.lhead .ls{font-size:10px;color:var(--muted);margin-top:2px;position:relative;z-index:2}
+.lrow{display:flex;align-items:center;gap:10px;padding:10px;border-radius:15px;margin-bottom:7px;
+  background:var(--soft);border:1px solid var(--stroke);animation:fadeUp .34s var(--ease) both;
+  transition:background .35s linear,border-color .35s linear}
+.lrow.me{background:linear-gradient(135deg,rgba(45,212,191,.14),rgba(245,158,11,.12));
+  border-color:rgba(45,212,191,.34)}
+.lrank{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;
+  font-family:'Space Grotesk',monospace;font-size:11px;font-weight:700;
+  background:var(--card-a);border:1px solid var(--stroke);color:var(--muted)}
+.lrank.r1{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#3B2000;border-color:transparent;
+  box-shadow:0 6px 14px rgba(251,191,36,.3)}
+.lrank.r2{background:linear-gradient(135deg,#E2E8F0,#CBD5E1);color:#334155;border-color:transparent}
+.lrank.r3{background:linear-gradient(135deg,#F0A97A,#CD7F32);color:#3B2000;border-color:transparent}
+.lav{width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;display:grid;place-items:center;
+  font-size:12px;font-weight:700;color:var(--ink);
+  background:linear-gradient(140deg,rgba(45,212,191,.24),rgba(245,158,11,.24));border:1px solid var(--stroke)}
+.lav img{width:100%;height:100%;object-fit:cover}
+.lmid{flex:1;min-width:0}
+.ln{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:flex;align-items:center;gap:5px}
+.ltag{font-size:7.5px;font-weight:700;padding:1px 5px;border-radius:20px;background:rgba(45,212,191,.18);
+  color:var(--cyan);border:1px solid rgba(45,212,191,.3)}
+.ls2{font-size:9px;color:var(--dim);font-family:'Space Grotesk',monospace;margin-top:1px}
+.lright{text-align:right;flex-shrink:0}
+.lrefs{font-family:'Space Grotesk',monospace;font-size:11.5px;font-weight:700;color:var(--cyan)}
+.linc{font-family:'Space Grotesk',monospace;font-size:9.5px;font-weight:700;color:var(--green);margin-top:1px}
+
+.refhero{position:relative;border-radius:22px;padding:16px 15px 15px;overflow:hidden;
+  background:radial-gradient(130% 110% at 0% 0%, rgba(245,158,11,.32), transparent 58%),
+             radial-gradient(130% 110% at 100% 100%, rgba(45,212,191,.26), transparent 58%),
+             radial-gradient(90% 80% at 100% 0%, rgba(251,191,36,.18), transparent 62%),
+             linear-gradient(160deg,var(--sheet-a),var(--sheet-b));
+  border:1px solid rgba(255,255,255,.13);box-shadow:0 20px 44px rgba(0,0,0,.44);
+  transition:background .35s linear,border-color .35s linear}
+.refhero::before{content:"";position:absolute;width:210px;height:210px;left:-64px;top:-104px;
+  border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,rgba(45,212,191,.34),rgba(245,158,11,.30),rgba(251,191,36,.26),rgba(45,212,191,.34));
+  filter:blur(30px);opacity:.6;animation:slowSpin 20s linear infinite}
+.refhero::after{content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:52%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);
+  animation:shine 7s ease-in-out infinite;pointer-events:none}
+.refinner{position:relative;z-index:2;text-align:center}
+.refring{width:74px;height:74px;margin:0 auto 10px;position:relative}
+.refring .rg{position:absolute;inset:-4px;border-radius:50%;
+  background:conic-gradient(from 0deg,#FBBF24,#FB7185,#F59E0B,#2DD4BF,#FBBF24);
+  animation:slowSpin 6s linear infinite;opacity:.85}
+.refring .ri{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-size:26px;
+  color:#021110;background:linear-gradient(140deg,#2DD4BF,#F59E0B 62%,#FBBF24);border:3px solid var(--sheet-a)}
+.refreceive{font-size:13px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:2px}
+.refamount{display:flex;align-items:baseline;justify-content:center;gap:3px;
+  font-family:'Space Grotesk',monospace;margin:4px 0 2px}
+.refamount .rc{font-size:18px;font-weight:600;color:var(--muted)}
+.refamount .rv{font-size:38px;font-weight:700;letter-spacing:-1.6px;line-height:1.05;
+  background:linear-gradient(135deg,#2DD4BF,#F59E0B 52%,#FBBF24);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.refper{font-size:9px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);
+  margin-bottom:12px}
+.reflinkbox{display:flex;gap:6px;position:relative;z-index:2}
+.reflinkbox input{flex:1;min-width:0;padding:11px;border-radius:11px;font-size:10.5px;
+  font-family:'Space Grotesk',monospace;background:var(--input-bg);border:1px solid var(--stroke);
+  color:var(--ink);outline:none;transition:background .35s linear,color .35s linear}
+.rbtn{width:42px;border-radius:11px;display:grid;place-items:center;font-size:14px;flex-shrink:0;
+  background:var(--soft);border:1px solid var(--stroke);color:var(--ink)}
+.rbtn.main{width:auto;padding:0 13px;font-size:11px;font-weight:700;gap:5px;display:flex;align-items:center;
+  background:linear-gradient(135deg,#2DD4BF,#F59E0B);color:#021110;border:none}
+.refrules{margin-top:10px;border-radius:13px;padding:9px 11px;position:relative;z-index:2;
+  background:linear-gradient(140deg,rgba(45,212,191,.09),rgba(245,158,11,.06));
+  border:1px solid rgba(45,212,191,.22);text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.refrules .rt{display:flex;align-items:center;gap:5px;font-size:8px;font-weight:700;letter-spacing:1.1px;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
+.refrules .rt i{font-size:8px}
+.refrules .rb{font-size:10px;line-height:1.6;color:var(--muted);white-space:pre-wrap}
+.refrow{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;background:var(--soft);
+  border:1px solid var(--stroke);margin-bottom:7px;animation:fadeUp .38s var(--ease) both;
+  transition:background .35s linear,border-color .35s linear}
+.refav{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0;display:grid;place-items:center;
+  font-size:12.5px;font-weight:700;background:linear-gradient(140deg,rgba(45,212,191,.24),rgba(245,158,11,.24));
+  color:var(--ink);border:1px solid var(--stroke)}
+.refav img{width:100%;height:100%;object-fit:cover}
+.refmid{flex:1;min-width:0}
+.refname{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.refdate{font-size:9px;color:var(--dim);font-family:'Space Grotesk',monospace;margin-top:1px}
+.refamt2{font-family:'Space Grotesk',monospace;font-size:11px;font-weight:700;color:var(--green);white-space:nowrap}
+
+#page-wallet .balcard{padding:14px;border-radius:18px}
+#page-wallet .balbig{margin:6px 0 11px}
+#page-wallet .balbig .bigv{font-size:27px}
+#page-wallet .balbig .sym{font-size:15px}
+#page-wallet .balrow{padding-top:10px}
+#page-wallet .balrow b{font-size:12px}
+#page-wallet .balrow span{font-size:8.5px}
+.wcard{background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--stroke);
+  border-radius:18px;padding:13px;box-shadow:var(--shadow);margin-top:10px;
+  transition:background .35s linear,border-color .35s linear}
+.wizhead{display:flex;align-items:center;justify-content:center;gap:3px;margin:2px 0 12px}
+.wdot{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:50px}
+.wdot span{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--soft);
+  border:1px solid var(--stroke);color:var(--dim);font-weight:700;font-size:11px;
+  font-family:'Space Grotesk',monospace;transition:all .3s var(--water)}
+.wdot b{font-size:8.5px;font-weight:700;color:var(--dim)}
+.wdot.on span{background:linear-gradient(135deg,#2DD4BF,#F59E0B);color:#021110;border-color:transparent;
+  box-shadow:0 6px 14px rgba(45,212,191,.26);transform:scale(1.05)}
+.wdot.on b{color:var(--cyan)}
+.wdot.ok span{background:rgba(52,211,153,.2);color:var(--green);border-color:rgba(52,211,153,.34)}
+.wdot.ok b{color:var(--green)}
+.wline{height:2px;flex:1;max-width:28px;background:var(--stroke);border-radius:2px;margin-bottom:14px}
+.wline.on{background:linear-gradient(90deg,#2DD4BF,#F59E0B)}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mcard{position:relative;border-radius:13px;padding:10px 5px;text-align:center;font-size:10px;
+  font-weight:700;background:var(--soft);border:2px solid var(--stroke);color:var(--ink);
+  transition:all .24s var(--water)}
+.mcard .mi{width:30px;height:30px;margin:0 auto 5px;border-radius:9px;overflow:hidden;display:grid;
+  place-items:center;background:rgba(255,255,255,.08);font-size:13px;color:var(--cyan)}
+.mcard .mi img{width:100%;height:100%;object-fit:cover}
+.mcard.on{border-color:rgba(45,212,191,.55);background:rgba(45,212,191,.10);
+  box-shadow:0 8px 18px rgba(45,212,191,.16);color:var(--cyan)}
+.stepbox2{display:flex;flex-direction:column;gap:8px}
+.stepitem{display:flex;align-items:center;gap:10px;padding:11px;border-radius:14px;width:100%;text-align:left;
+  background:var(--soft);border:2px solid var(--stroke);position:relative;overflow:hidden;
+  transition:all .24s var(--water)}
+.stepitem .samt{font-family:'Space Grotesk',monospace;font-weight:700;font-size:15px;min-width:58px}
+.stepitem .sinfo{flex:1;min-width:0}
+.stepitem .sinfo .a{font-size:9.5px;color:var(--muted);font-weight:600}
+.stepitem .sinfo .b{font-size:11px;font-weight:700;color:var(--green)}
+.stepitem .schk{width:22px;height:22px;border-radius:50%;border:2px solid var(--stroke);flex-shrink:0;
+  display:grid;place-items:center;font-size:10px;color:transparent}
+.stepitem.on{border-color:rgba(45,212,191,.55);background:rgba(45,212,191,.09);
+  box-shadow:0 10px 22px rgba(45,212,191,.13)}
+.stepitem.on .schk{background:linear-gradient(135deg,#2DD4BF,#F59E0B);border-color:transparent;color:#021110}
+.stepitem.dis{opacity:.42}
+.wsum{border-radius:13px;padding:11px;margin-bottom:11px;background:var(--soft);border:1px dashed var(--stroke)}
+.wsum .sr{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:11px}
+.wsum .sr span{color:var(--muted);font-weight:600}
+.wsum .sr b{font-family:'Space Grotesk',monospace;font-weight:700}
+.wsum .sr.tot{border-top:1px dashed var(--stroke);margin-top:4px;padding-top:7px}
+.wsum .sr.tot b{color:var(--red)}
+.wsum .sr.recv b{color:var(--green);font-size:13.5px}
+.wizbal{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;
+  margin-bottom:11px;background:linear-gradient(135deg,rgba(45,212,191,.16),rgba(245,158,11,.14));
+  border:1px solid rgba(45,212,191,.24)}
+.wizbal span{font-size:10px;font-weight:600;color:var(--muted)}
+.wizbal b{font-family:'Space Grotesk',monospace;font-size:14px;font-weight:700;color:var(--ink)}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--dim);
+  font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border-radius:12px;font-size:12.5px;
+  background:var(--input-bg);border:1px solid var(--stroke);color:var(--ink);outline:none;
+  font-family:'Space Grotesk',monospace;
+  transition:border-color .22s var(--water),box-shadow .22s var(--water),background .35s linear,color .35s linear}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(45,212,191,.5);
+  box-shadow:0 0 0 3px rgba(45,212,191,.08)}
+.field select option{background:var(--sheet-a);color:var(--ink)}
+.field textarea{min-height:66px;resize:vertical;font-family:inherit}
+.primary{width:100%;padding:13px;border-radius:14px;font-weight:700;font-size:13.5px;color:#021110;
+  background:linear-gradient(135deg,#2DD4BF,#F59E0B 70%,#FBBF24);
+  box-shadow:0 12px 28px rgba(45,212,191,.22);position:relative;overflow:hidden}
+.primary::after{content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:55%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:translateX(-130%) skewX(-14deg);animation:shine 6s ease-in-out infinite}
+.primary.green{background:linear-gradient(135deg,#34D399,#10B981);box-shadow:0 12px 28px rgba(52,211,153,.22)}
+.primary.grey{background:var(--soft);border:1px solid var(--stroke);color:var(--muted);box-shadow:none}
+.primary.grey::after{display:none}
+.note{font-size:10px;color:var(--dim);line-height:1.65;margin-top:9px}
+.note b{color:var(--muted)}
+
+.hrow{display:flex;align-items:center;gap:9px;padding:10px;border-radius:13px;background:var(--soft);
+  border:1px solid var(--stroke);border-left:3px solid var(--dim);margin-bottom:7px;
+  animation:fadeUp .35s var(--ease) both;transition:background .35s linear,border-color .35s linear}
+.hrow.pending{border-left-color:var(--gold);background:rgba(251,191,36,.07)}
+.hrow.done{border-left-color:var(--green);background:rgba(52,211,153,.06)}
+.hrow.rejected{border-left-color:var(--red);background:rgba(251,113,133,.07)}
+.hico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;flex-shrink:0}
+.hrow.pending .hico{background:rgba(251,191,36,.18);color:var(--gold)}
+.hrow.done .hico{background:rgba(52,211,153,.18);color:var(--green)}
+.hrow.rejected .hico{background:rgba(251,113,133,.18);color:var(--red)}
+.hmid{flex:1;min-width:0}
+.ht{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd{font-size:9px;color:var(--dim);font-family:'Space Grotesk',monospace;margin-top:1px}
+.hreason{font-size:9.5px;color:#FECDD3;margin-top:4px;background:rgba(251,113,133,.12);padding:4px 8px;
+  border-radius:8px;display:inline-block}
+body[data-theme="light"] .hreason{color:#B42318}
+.hamt{font-family:'Space Grotesk',monospace;font-size:11.5px;font-weight:700;white-space:nowrap}
+.hamt.in{color:var(--green)} .hamt.out{color:var(--red)} .hamt.pend{color:var(--gold)}
+.hstat{font-size:7.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 6px;
+  border-radius:20px;margin-left:4px;vertical-align:middle}
+.hstat.pending{background:rgba(251,191,36,.18);color:var(--gold)}
+.hstat.done{background:rgba(52,211,153,.18);color:var(--green)}
+.hstat.rejected{background:rgba(251,113,133,.18);color:var(--red)}
+
+.seg{display:flex;gap:5px;padding:4px;border-radius:13px;background:var(--soft);border:1px solid var(--stroke);
+  margin-bottom:11px}
+.seg button{flex:1;padding:9px 5px;border-radius:9px;font-size:11px;font-weight:700;color:var(--muted)}
+.seg button.on{background:linear-gradient(135deg,#2DD4BF,#F59E0B);color:#021110;
+  box-shadow:0 6px 16px rgba(45,212,191,.2)}
+
+.profbanner{position:relative;border-radius:20px;overflow:hidden;padding:20px 16px 18px;text-align:center;
+  background:linear-gradient(160deg,#0F766E,#D97706 48%,#0EA5E9);box-shadow:0 20px 44px rgba(79,70,229,.3)}
+.profbanner::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(240px 160px at 15% 0%, rgba(255,255,255,.28), transparent 70%),
+             radial-gradient(220px 150px at 90% 100%, rgba(251,191,36,.3), transparent 70%)}
+.profbanner::after{content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:55%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);
+  animation:shine 7s ease-in-out infinite;pointer-events:none}
+.profavatar{position:relative;width:84px;height:84px;margin:0 auto 10px;z-index:2}
+.profavatar .ring{position:absolute;inset:-5px;border-radius:50%;
+  background:conic-gradient(from 0deg,#FBBF24,#FB7185,#F59E0B,#2DD4BF,#FBBF24);
+  animation:slowSpin 5s linear infinite;opacity:.9}
+.profavatar .inner{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+  font-size:29px;font-weight:700;color:#fff;background:linear-gradient(140deg,#0B1220,#1E293B);
+  border:3px solid rgba(255,255,255,.16)}
+.profavatar img{width:100%;height:100%;object-fit:cover}
+.profname{position:relative;z-index:2;font-size:16px;font-weight:700;color:#fff}
+.profid{position:relative;z-index:2;font-size:10.5px;color:rgba(255,255,255,.82);
+  font-family:'Space Grotesk',monospace;margin-top:2px}
+.profbadge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:5px;margin-top:8px;
+  padding:4px 11px;border-radius:20px;font-size:9.5px;font-weight:700;letter-spacing:.4px;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);color:#fff}
+.profgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.pcell{background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--stroke);
+  border-radius:15px;padding:12px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  transition:background .35s linear,border-color .35s linear}
+.pcell .pi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;margin-bottom:7px}
+.pcell .pv{font-family:'Space Grotesk',monospace;font-size:15px;font-weight:700;line-height:1.2}
+.pcell .pl{font-size:9px;color:var(--dim);letter-spacing:.4px;text-transform:uppercase;font-weight:600;margin-top:1px}
+.prow{display:flex;align-items:center;gap:10px;padding:11px;border-radius:13px;background:var(--soft);
+  border:1px solid var(--stroke);margin-bottom:7px;transition:background .35s linear,border-color .35s linear}
+.prow .pic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;
+  background:rgba(245,158,11,.14);color:#FCD34D;flex-shrink:0}
+.prow .pmid{flex:1;min-width:0}
+.prow .pt{font-size:11.5px;font-weight:700}
+.prow .ps{font-size:9px;color:var(--dim);font-family:'Space Grotesk',monospace;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .pa{font-size:11px;color:var(--dim);flex-shrink:0}
+.prow.tap:active{transform:scale(.985)}
+.copybtn{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:11px;
+  background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.28);color:var(--cyan);flex-shrink:0}
+
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:60;width:calc(100% - 26px);
+  max-width:436px;display:flex;justify-content:space-around;align-items:center;padding:8px 5px;
+  border-radius:20px;background:var(--nav-bg);border:1px solid var(--stroke);backdrop-filter:blur(20px);
+  box-shadow:0 18px 44px rgba(0,0,0,.45);transition:background .35s linear,border-color .35s linear}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 1px;
+  color:var(--dim);font-size:8px;font-weight:700;border-radius:12px}
+.nav button i{font-size:15px;transition:transform .26s var(--ease),color .2s linear}
+.nav button.on{color:var(--cyan)}
+.nav button.on i{transform:translateY(-2px) scale(1.06);filter:drop-shadow(0 0 10px rgba(45,212,191,.55))}
+
+.page{display:none}
+.page.on{display:block;animation:fadeUp .32s var(--water)}
+
+.overlay{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;
+  padding:16px;overflow-y:auto;background:rgba(5,6,11,.88);backdrop-filter:blur(10px)}
+.overlay.on{display:flex}
+.sheet{width:100%;max-width:380px;border-radius:22px;padding:20px 16px;
+  background:linear-gradient(180deg,var(--sheet-a),var(--sheet-b));border:1px solid var(--stroke);
+  box-shadow:0 30px 70px rgba(0,0,0,.55);animation:softIn .35s var(--ease);text-align:center;
+  max-height:90vh;overflow-y:auto;transition:background .35s linear}
+.sheet.left{text-align:left}
+.gicon{width:54px;height:54px;margin:0 auto 13px;border-radius:18px;display:grid;place-items:center;
+  font-size:20px;color:#021110;background:linear-gradient(140deg,#2DD4BF,#F59E0B 65%,#FBBF24);
+  box-shadow:0 12px 28px rgba(245,158,11,.3);animation:floaty 4s ease-in-out infinite}
+.sheet h2{font-size:15.5px;font-weight:700;margin-bottom:6px}
+.sheet p.sub{font-size:11px;color:var(--muted);line-height:1.65;margin-bottom:14px}
+.chrow{display:flex;align-items:center;gap:10px;padding:11px;border-radius:13px;margin-bottom:7px;
+  background:var(--soft);border:1px solid var(--stroke);text-decoration:none;color:var(--ink)}
+.chrow .ci{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;
+  background:linear-gradient(140deg,rgba(45,212,191,.22),rgba(245,158,11,.22));color:var(--cyan);flex-shrink:0}
+.chrow .cn{flex:1;min-width:0;text-align:left}
+.chrow .cn b{display:block;font-size:11.5px;font-weight:700}
+.chrow .cn small{font-size:9px;color:var(--dim)}
+
+.msheet{padding:13px 13px 15px;max-height:94vh;border-radius:20px}
+.msh{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.msh-ic{width:34px;height:34px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;font-size:14px;
+  background:linear-gradient(140deg,rgba(251,191,36,.22),rgba(249,115,22,.16));color:var(--gold);
+  border:1px solid rgba(251,191,36,.26)}
+.msh-mid{flex:1;min-width:0}
+.msh-t{font-size:12.5px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msh-s{font-size:9.5px;color:var(--gold);font-family:'Space Grotesk',monospace;margin-top:1px}
+.msh-x{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:12px;
+  background:var(--soft);border:1px solid var(--stroke);color:var(--muted);flex-shrink:0}
+.mmshot{position:relative;border-radius:12px;overflow:hidden;margin-bottom:9px;background:rgba(0,0,0,.32);
+  border:1px solid rgba(251,191,36,.24);cursor:pointer}
+.mmshot img{width:100%;max-height:170px;object-fit:contain;background:rgba(0,0,0,.35)}
+.mmshot .zoomtag{position:absolute;right:6px;bottom:6px;padding:2px 7px;border-radius:20px;
+  background:rgba(0,0,0,.68);color:#fff;font-size:8px;font-weight:700;display:flex;align-items:center;gap:4px}
+.mmdesc{font-size:11px;color:var(--muted);line-height:1.65;margin-bottom:9px;white-space:pre-wrap;
+  overflow-wrap:anywhere;display:block;overflow:visible;max-height:none;-webkit-line-clamp:unset}
+.mmlink{margin-bottom:9px}
+.mmlink .primary{padding:11px;font-size:12px;border-radius:12px}
+.mmupimg{position:relative;border-radius:11px;overflow:hidden;margin-bottom:9px;max-height:100px;
+  border:1px solid var(--stroke);cursor:pointer;background:var(--soft)}
+.mmupimg img{width:100%;height:92px;object-fit:contain;background:rgba(0,0,0,.25)}
+.mmupimg .tag{position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:20px;
+  background:rgba(0,0,0,.66);color:#fff;font-size:8px;font-weight:700}
+.mmup{background:var(--soft);border:1px solid var(--stroke);border-radius:12px;padding:9px;margin-bottom:10px}
+.mmup-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.mmup-head span{font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--dim)}
+.mmup-head b{font-family:'Space Grotesk',monospace;font-size:10px;font-weight:700;color:var(--cyan)}
+.shotgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.shotgrid .si{position:relative;border-radius:9px;overflow:hidden;background:rgba(0,0,0,.24);
+  aspect-ratio:1/1;animation:softIn .24s var(--ease)}
+.shotgrid .si img{width:100%;height:100%;object-fit:cover}
+.shotgrid .si .rm{position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;
+  background:rgba(180,35,24,.94);color:#fff;display:grid;place-items:center;font-size:9px;border:2px solid #fff}
+.shotgrid .si.add{display:grid;place-items:center;border:2px dashed rgba(45,212,191,.42);
+  background:rgba(45,212,191,.05);color:var(--cyan);font-size:17px}
+
+#imgModal{background:rgba(3,5,10,.96);backdrop-filter:blur(6px)}
+#imgModal .imgbox{max-width:100%;max-height:86vh;position:relative}
+#imgModal img{max-width:100%;max-height:86vh;object-fit:contain;border-radius:12px;animation:softIn .28s var(--ease)}
+#imgModal .cls{position:fixed;top:calc(14px + env(safe-area-inset-top));right:16px;width:36px;height:36px;
+  border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);
+  display:grid;place-items:center;font-size:15px;color:#fff;z-index:2}
+
+#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-24px);z-index:99999;max-width:88%;
+  padding:10px 15px;border-radius:13px;font-size:11.5px;font-weight:600;text-align:center;
+  background:var(--sheet-a);border:1px solid var(--stroke);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transition:opacity .3s var(--water),transform .3s var(--ease)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.err{border-color:rgba(251,113,133,.45);color:#FECDD3}
+#toast.ok{border-color:rgba(52,211,153,.45);color:#A7F3D0}
+body[data-theme="light"] #toast.err{color:#B42318}
+body[data-theme="light"] #toast.ok{color:#047857}
+
+#mini{position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;
+  background:rgba(5,6,11,.5);backdrop-filter:blur(4px)}
+#mini.on{display:flex}
+#mini .sp{width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,.14);
+  border-top-color:var(--cyan);animation:spin .8s linear infinite}
+
+.empty{text-align:center;color:var(--dim);font-size:11px;padding:22px 8px}
+.empty i{display:block;font-size:20px;margin-bottom:7px;color:var(--dim)}
+.fullscreen{position:fixed;inset:0;z-index:99990;display:none;flex-direction:column;align-items:center;
+  justify-content:center;padding:26px;text-align:center;background:var(--bg)}
+.fullscreen.on{display:flex}
+.fullscreen .fi{font-size:44px;margin-bottom:14px}
+.fullscreen h2{font-size:16px;margin-bottom:7px;font-weight:700}
+.fullscreen p{font-size:11.5px;color:var(--muted);line-height:1.7;max-width:300px}
+
+/* ===== OPEN APP SCREEN ===== */
+#openTg{z-index:9600}
+.otwrap{width:100%;max-width:396px;border-radius:24px;padding:24px 18px 20px;position:relative;overflow:hidden;
+  background:radial-gradient(120% 100% at 0% 0%, rgba(45,212,191,.22), transparent 60%),
+             radial-gradient(120% 100% at 100% 100%, rgba(245,158,11,.22), transparent 60%),
+             linear-gradient(160deg,var(--sheet-a),var(--sheet-b));
+  border:1px solid rgba(255,255,255,.13);box-shadow:0 30px 70px rgba(0,0,0,.6);
+  animation:softIn .4s var(--ease);text-align:center}
+.otwrap::after{content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:52%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);
+  animation:shine 7s ease-in-out infinite;pointer-events:none}
+.otico{width:72px;height:72px;margin:0 auto 15px;border-radius:22px;display:grid;place-items:center;
+  font-size:31px;color:#021110;background:linear-gradient(140deg,#2DD4BF,#F59E0B 62%,#FBBF24);
+  box-shadow:0 14px 34px rgba(245,158,11,.42);animation:floaty 4s ease-in-out infinite;position:relative;z-index:2}
+.ott{font-size:19px;font-weight:700;letter-spacing:.2px;position:relative;z-index:2;line-height:1.3}
+.ots{font-size:11.5px;color:var(--muted);line-height:1.8;margin:9px 0 20px;position:relative;z-index:2}
+.otbtn{position:relative;z-index:2;width:100%;padding:15px;border-radius:15px;font-weight:700;font-size:14.5px;
+  color:#021110;background:linear-gradient(135deg,#2DD4BF,#F59E0B 70%,#FBBF24);
+  box-shadow:0 14px 32px rgba(45,212,191,.3);display:flex;align-items:center;justify-content:center;gap:9px;
+  overflow:hidden}
+.otbtn::after{content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:55%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+  transform:translateX(-130%) skewX(-14deg);animation:shine 5s ease-in-out infinite}
+.otbtn i{font-size:17px}
+.otref{position:relative;z-index:2;margin-top:14px;border-radius:12px;padding:10px 11px;font-size:10.5px;
+  line-height:1.65;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.28);color:#A7F3D0;
+  display:flex;align-items:flex-start;gap:7px;text-align:left}
+body[data-theme="light"] .otref{color:#047857}
+.otref i{margin-top:2px;flex-shrink:0}
+.otfeat{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}
+.otfeat div{border-radius:12px;padding:9px 4px;background:rgba(255,255,255,.045);
+  border:1px solid var(--stroke);font-size:8.5px;font-weight:700;color:var(--muted);line-height:1.45}
+.otfeat div i{display:block;font-size:13px;color:var(--cyan);margin-bottom:4px}
+.otfeat div.g i{color:var(--green)} .otfeat div.y i{color:var(--gold)}
+
+/* ===== VIP PREMIUM LAYER ===== */
+:root{--gold:#F5C451;--gold2:#FFE08A;--gold3:#B8862B;--vip:linear-gradient(135deg,#FFE08A,#F5C451 45%,#B8862B);
+  --vipglow:rgba(245,196,81,.28);--glow-c:rgba(245,196,81,.13)}
+body[data-theme="dark"]{--bg:#06070C;--stroke:rgba(255,224,138,.12);--card-a:rgba(255,255,255,.07);--card-b:rgba(255,255,255,.02);
+  --shadow:0 20px 44px rgba(0,0,0,.55)}
+::selection{background:rgba(245,196,81,.35)}
+
+/* Loading */
+#boot{background:radial-gradient(900px 600px at 50% 40%,#06201E,var(--bg) 70%);overflow:hidden}
+.bootglow{position:absolute;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,196,81,.22),rgba(245,158,11,.10) 45%,transparent 70%);
+  animation:bootPulse 3.2s ease-in-out infinite}
+.bootbox{position:relative;width:min(300px,78vw);animation:fadeUp .7s var(--ease)}
+.bootcrest{position:relative;width:116px;height:116px;margin:0 auto 22px}
+.bootcrest .r{position:absolute;inset:0;border-radius:50%;border:1.5px solid transparent}
+.bootcrest .r1{border-top-color:var(--gold);border-right-color:rgba(245,196,81,.3);animation:spin 1.8s linear infinite}
+.bootcrest .r2{inset:11px;border-bottom-color:var(--cyan);border-left-color:rgba(45,212,191,.25);animation:spin 2.6s linear infinite reverse}
+.bootcrest .r3{inset:22px;border-top-color:var(--violet);border-right-color:rgba(245,158,11,.25);animation:spin 3.4s linear infinite}
+.bootcore{position:absolute;inset:34px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#1B1D2B,#0B0C14);border:1px solid rgba(245,196,81,.45);
+  box-shadow:0 0 28px var(--vipglow),inset 0 0 14px rgba(245,196,81,.12)}
+.bootcore i{font-size:20px;background:var(--vip);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 8px rgba(245,196,81,.6));animation:floaty 2.4s ease-in-out infinite}
+.bootname{font-size:21px;font-weight:700;letter-spacing:.6px;background:linear-gradient(100deg,#E8FBF7 20%,var(--gold2) 45%,#E8FBF7 70%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bootShine 2.6s linear infinite}
+.bootvip{display:inline-block;margin:8px 0 16px;padding:2px 14px;border-radius:99px;font:700 10px 'Space Grotesk',sans-serif;
+  letter-spacing:4px;color:#2A1D00;background:var(--vip);box-shadow:0 6px 18px var(--vipglow)}
+.bootbar{height:4px;border-radius:4px;background:rgba(255,255,255,.09);overflow:hidden}
+.bootbar i{display:block;height:100%;width:100%;border-radius:4px;background:var(--vip);transform:translateX(-100%);
+  animation:bootFill 4.5s cubic-bezier(.3,.7,.2,1) forwards;box-shadow:0 0 12px var(--vipglow)}
+.bootsub{margin-top:12px;font-size:11.5px;color:var(--muted);transition:opacity .22s linear}
+@keyframes bootShine{to{background-position:-220% 0}}
+@keyframes bootPulse{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+@keyframes bootFill{0%{transform:translateX(-100%)}60%{transform:translateX(-30%)}100%{transform:translateX(-6%)}}
+
+/* Cards, balance, buttons */
+.card,.tcard,.wcard,.microcard,.lrow,.stbox{border-color:var(--stroke);box-shadow:var(--shadow)}
+.card,.wcard{border-radius:20px;position:relative}
+.card::before,.wcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,224,138,.38),transparent 38%,transparent 70%,rgba(245,158,11,.25));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.balcard{box-shadow:0 22px 48px rgba(0,0,0,.5),0 0 0 1px rgba(255,224,138,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+.balbig{background:linear-gradient(100deg,#fff,var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.primary{background:var(--vip);color:#2A1D00;border-radius:15px;box-shadow:0 14px 30px var(--vipglow),inset 0 1px 0 rgba(255,255,255,.5);letter-spacing:.2px}
+.primary.green{background:linear-gradient(135deg,#6EE7B7,#10B981);color:#032B1E}
+.primary.grey{background:var(--soft);color:var(--muted)}
+.acttile{border-radius:18px;border:1px solid var(--stroke);box-shadow:var(--shadow)}
+.acttile:active{transform:scale(.95)}
+.profbanner,.refhero,.adcard{box-shadow:0 22px 48px rgba(0,0,0,.45),0 0 0 1px rgba(255,224,138,.2)}
+.lrow.me{border-color:rgba(245,196,81,.5);background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(245,158,11,.12))}
+.avt,.profavatar{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,196,81,.14),0 8px 20px var(--vipglow)}
+.tcard.tg::before,.tcard.so::before,.microcard::before{background:var(--vip)}
+.tprog-f,.tprog-b,.pillf{background:var(--vip)!important}
+
+/* Bottom nav */
+.nav{border-radius:24px;border:1px solid rgba(255,224,138,.2);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);
+  box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.nav button.on{color:var(--gold)}
+.nav button.on i{filter:drop-shadow(0 0 10px rgba(245,196,81,.7))}
+.nav button.on::after{content:"";width:16px;height:3px;border-radius:3px;background:var(--vip);margin-top:1px;box-shadow:0 0 10px var(--vipglow)}
+
+/* Sheets, inputs, motion */
+.sheet,.msheet{border:1px solid rgba(255,224,138,.22);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+input,textarea,select{transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(245,196,81,.18)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.page.on{animation:fadeUp .45s var(--ease)}
+body[data-theme="light"] .card::before,body[data-theme="light"] .wcard::before{opacity:.55}
+body[data-theme="light"] .balbig{background:none;color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+<style id="bootfx">
+#boot{background:radial-gradient(900px 640px at 50% 38%,#0b3a36 0,#031615 68%)}
+.bootglow{background:radial-gradient(circle,rgba(45,212,191,.28),rgba(245,158,11,.12) 55%,transparent 72%)!important;animation:bfp 3s ease-in-out infinite}
+@keyframes bfp{50%{transform:scale(1.15);opacity:.8}}
+.bootbox{width:min(340px,84vw)}.bootcrest{width:150px;height:150px;margin-bottom:30px}
+.bootcrest .r{border-width:3px}.bootcrest .r1{border-top-color:#2DD4BF;border-right-color:rgba(45,212,191,.3)}
+.bootcrest .r2{inset:14px;border-bottom-color:#F59E0B;border-left-color:rgba(245,158,11,.3)}.bootcrest .r3{inset:28px;border-top-color:#fff;border-right-color:rgba(255,255,255,.25)}
+.bootcore{inset:44px;background:linear-gradient(135deg,#0F766E,#D97706);box-shadow:0 0 38px rgba(45,212,191,.55);animation:bfc 2s ease-in-out infinite}
+@keyframes bfc{50%{transform:scale(1.08);box-shadow:0 0 56px rgba(245,158,11,.6)}}
+.bootcore i{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff}
+.bootname{font-size:28px!important;background:linear-gradient(100deg,#fff 15%,#5EEAD4 45%,#FBBF24 75%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.bootvip{background:linear-gradient(90deg,#2DD4BF,#FBBF24)!important;color:#031615!important;border:0!important}
+.bootbar{height:9px;background:rgba(45,212,191,.13);border:1px solid rgba(45,212,191,.25)}.bootbar i{background:linear-gradient(90deg,#0F766E,#2DD4BF,#FBBF24)!important}
+.bootsub{font-size:13.5px;color:#9FD5CE}
+</style>
+<style id="premium">
+#pxBar{position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;pointer-events:none;opacity:0}
+#pxBar i{display:block;height:100%;background:linear-gradient(90deg,#FF3B5C,#3B82F6,#22C55E);box-shadow:0 0 14px #3B82F6;transform:translateX(-100%)}
+#pxBar.on{animation:pxfade .85s forwards}#pxBar.on i{animation:pxrun .75s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes pxrun{to{transform:translateX(0)}}@keyframes pxfade{0%,75%{opacity:1}100%{opacity:0}}
+.pxbusy{position:relative}
+.pxbusy::after{content:"";position:absolute;right:14px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:pxspin .6s linear infinite}
+@keyframes pxspin{to{transform:rotate(360deg)}}
+@keyframes pxglow{0%,100%{box-shadow:0 0 10px rgba(59,130,246,.5),0 0 22px rgba(255,59,92,.3)}50%{box-shadow:0 0 18px rgba(34,197,94,.7),0 0 38px rgba(59,130,246,.6)}}
+@keyframes pxhue{to{background-position:300% 0}}
+
+body,body[data-theme]{--cyan:#3B82F6;--violet:#FF3B5C;--green:#22C55E;--red:#FF3B5C;--gold:#60A5FA;--gold2:#BFDBFE;--gold3:#2563EB;
+--vip:linear-gradient(135deg,#2563EB,#3B82F6 50%,#22C55E);--vipglow:rgba(59,130,246,.42);
+--glow-a:rgba(59,130,246,.24);--glow-b:rgba(255,59,92,.2);--glow-c:rgba(34,197,94,.16);
+--bal-grad:linear-gradient(150deg,rgba(59,130,246,.32),rgba(255,59,92,.22) 55%,rgba(34,197,94,.2))}
+body[data-theme="dark"]{--bg:#050816;--nav-bg:rgba(8,12,34,.9);--sheet-a:#0A1030;--sheet-b:#070B22;--stroke:rgba(147,170,255,.15);--muted:#9AA8D6;--dim:#6674A8}
+body[data-theme="light"]{--bg:#EEF2FF;--bal-grad:linear-gradient(150deg,#1D4ED8,#FF3B5C 60%,#22C55E)}
+::selection{background:rgba(59,130,246,.35)}
+.card::before,.wcard::before{background:linear-gradient(160deg,rgba(96,165,250,.5),transparent 38%,transparent 66%,rgba(255,59,92,.35))!important}
+.balcard{box-shadow:0 22px 48px rgba(0,0,0,.5),0 0 0 1px rgba(96,165,250,.3),inset 0 1px 0 rgba(255,255,255,.16)!important}
+.balbig{background:linear-gradient(100deg,#fff,#BFDBFE 55%,#86EFAC)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.primary{color:#fff!important;background:linear-gradient(135deg,#2563EB,#3B82F6 55%,#6366F1)!important;box-shadow:0 14px 30px rgba(59,130,246,.4),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.primary.green{background:linear-gradient(135deg,#22C55E,#16A34A)!important;box-shadow:0 14px 30px rgba(34,197,94,.38),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.primary.grey{background:var(--soft)!important;color:var(--muted)!important;box-shadow:none!important}
+.nav button.on{color:#60A5FA!important}.nav button.on i{filter:drop-shadow(0 0 10px rgba(59,130,246,.8))!important}
+/* boot */
+#boot{background:radial-gradient(900px 640px at 50% 38%,#0B1440 0,#050816 70%)!important}
+.bootglow{width:460px!important;height:460px!important;background:conic-gradient(rgba(255,59,92,.4),rgba(59,130,246,.4),rgba(34,197,94,.4),rgba(255,59,92,.4))!important;filter:blur(70px);opacity:.75;animation:pxspin 7s linear infinite!important}
+.bootcrest .r1{border-top-color:#FF3B5C!important;border-right-color:rgba(255,59,92,.3)!important;filter:drop-shadow(0 0 8px #FF3B5C)}
+.bootcrest .r2{border-bottom-color:#3B82F6!important;border-left-color:rgba(59,130,246,.3)!important;filter:drop-shadow(0 0 8px #3B82F6)}
+.bootcrest .r3{border-top-color:#22C55E!important;border-right-color:rgba(34,197,94,.3)!important;filter:drop-shadow(0 0 8px #22C55E)}
+.bootcore{background:linear-gradient(135deg,#1D4ED8,#FF3B5C)!important;box-shadow:0 0 44px rgba(59,130,246,.7)!important}
+.bootname{background:linear-gradient(100deg,#fff 15%,#93C5FD 45%,#86EFAC 75%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.bootvip{padding:4px 18px!important;letter-spacing:5px!important;color:#fff!important;background:linear-gradient(90deg,#FF3B5C,#3B82F6,#22C55E,#FF3B5C)!important;background-size:300% 100%!important;animation:pxhue 3s linear infinite,pxglow 1.8s ease-in-out infinite}
+.bootbar{height:8px!important;background:rgba(147,170,255,.14)!important;border:1px solid rgba(147,170,255,.25)!important}
+.bootbar i{background:linear-gradient(90deg,#FF3B5C,#3B82F6,#22C55E)!important;box-shadow:0 0 16px rgba(59,130,246,.8)!important}
+.bootsub{color:#B6C3F0!important}
+/* wallet banner */
+.pxpay{position:relative;margin-bottom:12px;padding:16px 14px 14px;border-radius:20px;text-align:center;overflow:hidden;
+background:linear-gradient(150deg,rgba(59,130,246,.2),rgba(255,59,92,.12) 55%,rgba(34,197,94,.16));border:1px solid rgba(96,165,250,.35);box-shadow:var(--shadow)}
+.pxjoin{display:inline-flex;align-items:center;gap:7px;padding:5px 16px;border-radius:99px;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:3px;color:#fff;
+background:linear-gradient(90deg,#FF3B5C,#3B82F6,#22C55E,#FF3B5C);background-size:300% 100%;animation:pxhue 3s linear infinite,pxglow 1.8s ease-in-out infinite}
+.pxt{margin-top:10px;font-size:17px;font-weight:700}.pxs{margin-top:4px;font-size:12.5px;color:var(--muted)}.pxs b{color:var(--ink)}
+.pxm{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.pxm span{padding:6px 18px;border-radius:12px;font-weight:700;font-size:13px;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.pxm .bk{background:linear-gradient(135deg,#E2136E,#FF3B5C)}.pxm .ng{background:linear-gradient(135deg,#F6921E,#EF4444)}
+</style>
+<style id="premium2">
+@keyframes pxin{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pxsheen{0%{transform:translateX(-130%) skewX(-16deg)}60%,100%{transform:translateX(130%) skewX(-16deg)}}
+.page.on>*{animation:pxin .5s cubic-bezier(.22,1,.36,1) both}
+.page.on>*:nth-child(2){animation-delay:.05s}.page.on>*:nth-child(3){animation-delay:.1s}.page.on>*:nth-child(4){animation-delay:.15s}
+/* ===== TASK SYSTEM ===== */
+.tcard,.microcard{border-radius:22px!important;background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.02))!important;border:1px solid rgba(147,170,255,.18)!important;
+box-shadow:0 16px 36px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)!important;backdrop-filter:blur(10px);overflow:hidden;position:relative}
+.tcard::before{width:4px!important;background:linear-gradient(180deg,#3B82F6,#22C55E)!important;box-shadow:0 0 16px #3B82F6}
+.tcard.so::before{background:linear-gradient(180deg,#FF3B5C,#F59E0B)!important;box-shadow:0 0 16px #FF3B5C}
+.tcard.done{opacity:.72}
+.tico{border-radius:16px!important;background:linear-gradient(135deg,#2563EB,#3B82F6)!important;box-shadow:0 8px 20px rgba(59,130,246,.45);color:#fff!important}
+.tico.so{background:linear-gradient(135deg,#FF3B5C,#F43F5E)!important;box-shadow:0 8px 20px rgba(255,59,92,.45)}
+.ttl{font-weight:700;letter-spacing:.2px}
+.tagf{border-radius:99px!important;font-weight:700;background:rgba(59,130,246,.18)!important;color:#93C5FD!important;border:1px solid rgba(59,130,246,.4)}
+.tagf.so{background:rgba(255,59,92,.16)!important;color:#FDA4AF!important;border-color:rgba(255,59,92,.4)}
+.tprog-b{height:8px!important;border-radius:8px;background:rgba(147,170,255,.14)!important}
+.tprog-f{border-radius:8px;background:linear-gradient(90deg,#3B82F6,#22C55E)!important;box-shadow:0 0 12px rgba(59,130,246,.7)}
+.tprog-f.hot{background:linear-gradient(90deg,#F59E0B,#FF3B5C)!important;box-shadow:0 0 12px rgba(255,59,92,.7)}
+.tprog-f.full{background:linear-gradient(90deg,#FF3B5C,#DC2626)!important}
+.tbtn{position:relative;overflow:hidden;border-radius:14px!important;font-weight:700;color:#fff!important;border:0!important;
+background:linear-gradient(135deg,#2563EB,#3B82F6)!important;box-shadow:0 10px 22px rgba(59,130,246,.42)}
+.tbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);animation:pxsheen 3.2s ease-in-out infinite}
+.tbtn.gold{background:linear-gradient(135deg,#2563EB,#6366F1)!important}
+.tbtn.green{background:linear-gradient(135deg,#22C55E,#16A34A)!important;box-shadow:0 10px 22px rgba(34,197,94,.4)}
+.tbtn.ghost,.tbtn.wait,.tbtn.done,.tbtn.full{background:rgba(147,170,255,.12)!important;color:var(--muted)!important;box-shadow:none!important}
+.tbtn.ghost::after,.tbtn.wait::after,.tbtn.done::after,.tbtn.full::after{display:none}
+.mc-reward{background:linear-gradient(135deg,#22C55E,#16A34A)!important;color:#fff!important;border-radius:12px!important;box-shadow:0 8px 18px rgba(34,197,94,.35)}
+.pillf{border-radius:99px!important;border:1px solid rgba(147,170,255,.2)!important;background:rgba(147,170,255,.07)!important}
+.pillf.on{background:linear-gradient(135deg,#2563EB,#6366F1)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 20px rgba(59,130,246,.45)}
+.stbox{border-radius:18px!important;background:linear-gradient(160deg,rgba(59,130,246,.16),rgba(147,170,255,.04))!important;border:1px solid rgba(96,165,250,.25)!important}
+.stbox:nth-child(2){background:linear-gradient(160deg,rgba(34,197,94,.16),rgba(147,170,255,.04))!important;border-color:rgba(34,197,94,.3)!important}
+.stbox:nth-child(3){background:linear-gradient(160deg,rgba(255,59,92,.15),rgba(147,170,255,.04))!important;border-color:rgba(255,59,92,.3)!important}
+/* ===== WITHDRAW SYSTEM ===== */
+.wcard{border-radius:24px!important;padding:16px!important;background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.02))!important;
+border:1px solid rgba(147,170,255,.2)!important;box-shadow:0 20px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)!important;backdrop-filter:blur(12px)}
+.wdot span{background:rgba(147,170,255,.14)!important;border:1px solid rgba(147,170,255,.3)!important;color:var(--muted)}
+.wdot.on span{background:linear-gradient(135deg,#2563EB,#3B82F6)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 0 18px rgba(59,130,246,.8)}
+.wdot.ok span{background:linear-gradient(135deg,#22C55E,#16A34A)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 0 14px rgba(34,197,94,.7)}
+.wline{background:rgba(147,170,255,.18)!important;border-radius:4px}.wline.on{background:linear-gradient(90deg,#22C55E,#3B82F6)!important}
+.mgrid{gap:10px!important}
+.mcard{border-radius:20px!important;padding:14px 8px!important;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02))!important;
+border:1.5px solid rgba(147,170,255,.2)!important;font-weight:700;transition:transform .25s,box-shadow .25s,border-color .25s}
+.mcard .mi{border-radius:16px!important;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.mcard.on{border-color:#3B82F6!important;background:linear-gradient(160deg,rgba(59,130,246,.3),rgba(34,197,94,.12))!important;box-shadow:0 0 0 3px rgba(59,130,246,.28),0 14px 30px rgba(59,130,246,.4)!important;transform:translateY(-2px)}
+.stepitem{border-radius:18px!important;border:1.5px solid rgba(147,170,255,.2)!important;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015))!important}
+.stepitem .samt{background:linear-gradient(100deg,#fff,#93C5FD 60%,#86EFAC);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.stepitem .sinfo .b{color:#4ADE80!important;font-weight:700}.stepitem .sinfo .a{color:#FDA4AF!important}
+.stepitem.on{border-color:#3B82F6!important;background:linear-gradient(160deg,rgba(59,130,246,.28),rgba(34,197,94,.1))!important;box-shadow:0 0 0 3px rgba(59,130,246,.25),0 12px 28px rgba(59,130,246,.35)!important}
+.stepitem.on .schk{background:linear-gradient(135deg,#22C55E,#16A34A)!important;color:#fff!important;box-shadow:0 0 14px rgba(34,197,94,.8)}
+.wizbal{border-radius:16px!important;background:linear-gradient(135deg,rgba(59,130,246,.28),rgba(34,197,94,.18))!important;border:1px solid rgba(96,165,250,.35)!important}
+.wsum{border-radius:18px!important;background:rgba(5,8,22,.45)!important;border:1px solid rgba(147,170,255,.2)!important}
+.wsum .sr.tot b{color:#FDA4AF!important}.wsum .sr.recv b{color:#4ADE80!important;font-size:1.15em;text-shadow:0 0 14px rgba(34,197,94,.6)}
+.field input,.field select,.field textarea{border-radius:14px!important;border:1.5px solid rgba(147,170,255,.22)!important;background:rgba(5,8,22,.5)!important}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#3B82F6!important;box-shadow:0 0 0 4px rgba(59,130,246,.22),0 0 18px rgba(59,130,246,.3)!important}
+.hrow{border-radius:18px!important;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015))!important;border:1px solid rgba(147,170,255,.16)!important;border-left:4px solid #F59E0B!important}
+.hrow.done{border-left-color:#22C55E!important}.hrow.rejected{border-left-color:#FF3B5C!important}
+.hstat{border-radius:99px!important;font-weight:700}
+.hstat.pending{background:rgba(245,158,11,.18)!important;color:#FCD34D!important}.hstat.done{background:rgba(34,197,94,.18)!important;color:#4ADE80!important}.hstat.rejected{background:rgba(255,59,92,.18)!important;color:#FDA4AF!important}
+.seg button.on{background:linear-gradient(135deg,#2563EB,#6366F1)!important;color:#fff!important;box-shadow:0 8px 18px rgba(59,130,246,.45)}
+</style>
+<style id="hubcss">
+.hubhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.hubback{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(147,170,255,.12);border:1px solid rgba(147,170,255,.25)}
+.hubt{font-size:19px;font-weight:700}.hubs{font-size:11.5px;color:var(--muted)}
+.hubnew{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font:700 9px 'Space Grotesk',sans-serif;letter-spacing:1px;color:#fff;background:linear-gradient(90deg,#FF3B5C,#3B82F6,#22C55E,#FF3B5C);background-size:300% 100%;animation:pxhue 3s linear infinite}
+.fxc{position:relative;margin-bottom:12px;padding:14px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(147,170,255,.2);box-shadow:0 14px 32px rgba(0,0,0,.35)}
+.fxh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fxi{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:16px;flex-shrink:0}
+.fxi.b{background:linear-gradient(135deg,#2563EB,#3B82F6)}.fxi.g{background:linear-gradient(135deg,#22C55E,#16A34A)}.fxi.r{background:linear-gradient(135deg,#FF3B5C,#DC2626)}.fxi.v{background:linear-gradient(135deg,#6366F1,#8B5CF6)}
+.fxt{font-weight:700;font-size:14.5px}.fxd{font-size:11.5px;color:var(--muted)}
+.fxb{display:block;width:100%;padding:11px;border-radius:14px;color:#fff;font-weight:700;background:linear-gradient(135deg,#2563EB,#3B82F6);box-shadow:0 10px 22px rgba(59,130,246,.38)}
+.fxb.g{background:linear-gradient(135deg,#22C55E,#16A34A);box-shadow:0 10px 22px rgba(34,197,94,.34)}
+.fxb:disabled{background:rgba(147,170,255,.14);box-shadow:none;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px}
+.days i{height:32px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:11px;background:rgba(147,170,255,.1);border:1px solid rgba(147,170,255,.18)}
+.days i.on{background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff;border-color:transparent;box-shadow:0 0 12px rgba(34,197,94,.6)}
+.wheel{position:relative;width:150px;height:150px;margin:6px auto 12px;border-radius:50%;border:4px solid #1a2147;
+background:conic-gradient(#FF3B5C 0 60deg,#3B82F6 60deg 120deg,#22C55E 120deg 180deg,#FF3B5C 180deg 240deg,#3B82F6 240deg 300deg,#22C55E 300deg 360deg);
+box-shadow:0 0 28px rgba(59,130,246,.5);transition:transform 3.2s cubic-bezier(.12,.7,.15,1)}
+.wheel::after{content:"";position:absolute;inset:55px;border-radius:50%;background:#0b1038;border:3px solid #fff}
+.wpin{position:absolute;left:50%;top:-8px;margin-left:-8px;width:0;height:0;border:8px solid transparent;border-top:16px solid #fff;z-index:2;filter:drop-shadow(0 0 6px #fff)}
+.fxrow{display:flex;gap:8px}.fxrow input{flex:1;min-width:0;padding:11px 12px;border-radius:13px;color:var(--ink);background:rgba(5,8,22,.5);border:1.5px solid rgba(147,170,255,.22);font:inherit;text-transform:uppercase}
+.fxrow input:focus{outline:none;border-color:#3B82F6;box-shadow:0 0 0 4px rgba(59,130,246,.22)}.fxrow .fxb{width:auto;padding:11px 18px}
+.lv{display:flex;gap:6px;margin-top:8px}.lv i{flex:1;height:7px;border-radius:7px;background:rgba(147,170,255,.14)}.lv i.on{background:linear-gradient(90deg,#3B82F6,#22C55E);box-shadow:0 0 8px rgba(59,130,246,.6)}
+.mrow,.prow2,.nrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(147,170,255,.12)}
+.mrow:first-of-type,.prow2:first-of-type,.nrow:first-of-type{border-top:0}
+.mrow .m{flex:1}.chips2{display:flex;gap:6px;flex-wrap:wrap}
+.pl{flex:1;min-width:46%;padding:10px;border-radius:16px;border:1.5px solid rgba(147,170,255,.2);background:rgba(147,170,255,.06);text-align:center}
+.pl.on{border-color:#22C55E;background:linear-gradient(160deg,rgba(34,197,94,.22),rgba(59,130,246,.12));box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.pl.lock{opacity:.6}.pl b{display:block;font-size:14px}.pl span{font-size:11px;color:var(--muted)}
+.rbars{display:flex;align-items:flex-end;gap:6px;height:100px}.rbars div{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+.rbars i{display:block;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#3B82F6,#22C55E);min-height:3px;margin-bottom:3px}
+</style>
+<style id="bootpro">
+#boot{transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1),filter .6s ease;background:radial-gradient(900px 640px at 50% 36%,#0E1A52 0,#060B26 62%,#03061A 100%)!important}
+#boot.out{opacity:0;transform:scale(1.05);filter:blur(6px);pointer-events:none}
+#boot::before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,rgba(255,59,92,.22),rgba(59,130,246,.28),rgba(34,197,94,.2),rgba(255,59,92,.22));filter:blur(90px);opacity:.55;animation:bpSpin 14s linear infinite}
+#boot::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(147,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(147,170,255,.06) 1px,transparent 1px);background-size:38px 38px;-webkit-mask-image:radial-gradient(circle at 50% 42%,#000 0,transparent 68%);mask-image:radial-gradient(circle at 50% 42%,#000 0,transparent 68%)}
+.bootglow{display:none!important}
+.bootdust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.bootdust b{position:absolute;bottom:-12px;border-radius:50%;background:#fff;opacity:0;animation:bpRise linear infinite}
+.bootbox{position:relative;z-index:2;width:min(340px,84vw)!important}
+.bootcrest{width:156px!important;height:156px!important;margin:0 auto 32px!important}
+.bootcrest::before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.35),transparent 68%);animation:bpBreath 2.8s ease-in-out infinite}
+.bootcrest .r{border-width:2.5px!important}
+.bootcrest .r1::after,.bootcrest .r2::after,.bootcrest .r3::after{content:"";position:absolute;top:-5px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#fff}
+.bootcrest .r1::after{box-shadow:0 0 14px 4px #FF3B5C}
+.bootcrest .r2::after{box-shadow:0 0 14px 4px #3B82F6}
+.bootcrest .r3::after{box-shadow:0 0 14px 4px #22C55E}
+.bootcore{inset:46px!important;background:linear-gradient(145deg,#2563EB,#6D5BFF 55%,#FF3B5C)!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 0 40px rgba(59,130,246,.75),inset 0 2px 6px rgba(255,255,255,.35)!important}
+.bootcore::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(147,197,253,.7);animation:bpRipple 2.2s ease-out infinite}
+.bootname{font-size:30px!important;font-weight:700;letter-spacing:.8px;background:linear-gradient(100deg,#fff 10%,#93C5FD 38%,#fff 52%,#86EFAC 78%)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:bootShine 3s linear infinite!important}
+.bootvip{margin:10px 0 24px!important;padding:5px 20px!important;letter-spacing:6px!important;font-size:10px!important;color:#fff!important;background:linear-gradient(90deg,#FF3B5C,#3B82F6,#22C55E,#FF3B5C)!important;background-size:300% 100%!important;animation:pxhue 3s linear infinite,pxglow 1.8s ease-in-out infinite!important}
+.bootbar{display:none!important}
+.bootbar2{height:8px;border-radius:8px;background:rgba(147,170,255,.14);border:1px solid rgba(147,170,255,.22);overflow:visible;position:relative}
+.bootbar2 .bfill{position:absolute;left:0;top:-1px;bottom:-1px;width:0%;border-radius:8px;background:linear-gradient(90deg,#FF3B5C,#3B82F6,#22C55E);box-shadow:0 0 18px rgba(59,130,246,.85);transition:width .35s ease-out}
+.bootbar2 .bfill u{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.bootbar2 .bfill u::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:bpSheen 1.4s ease-in-out infinite}
+.bootbar2 .bfill::after{content:"";position:absolute;right:-5px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(96,165,250,.95)}
+.bootpct{margin-top:14px;font:700 22px 'Space Grotesk',sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.bootpct small{font-size:13px;opacity:.65;margin-left:2px}
+.bootsub{margin-top:8px!important;font-size:13.5px!important;color:#B6C3F0!important;min-height:20px}
+@keyframes bpSpin{to{transform:rotate(360deg)}}
+@keyframes bpBreath{50%{transform:scale(1.14);opacity:.7}}
+@keyframes bpRipple{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes bpSheen{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+@keyframes bpRise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.8}100%{transform:translateY(-105vh) scale(1.1);opacity:0}}
+</style>
+<style id="gatepro">
+.gsheet{display:flex;flex-direction:column;overflow:hidden!important;max-height:88vh!important}
+.gsheet #gateList{flex:1 1 auto;min-height:0;overflow-y:auto;margin-bottom:10px;padding:2px}
+.gsheet .gfoot{flex:0 0 auto;position:relative;padding-top:6px}
+.gsheet .gicon{transition:background .4s,box-shadow .4s}
+.gsheet .gicon.ok{background:linear-gradient(140deg,#22C55E,#16A34A)!important;box-shadow:0 12px 28px rgba(34,197,94,.5)!important;color:#fff}
+.gsheet .gicon.bad{background:linear-gradient(140deg,#FF3B5C,#E11D48)!important;box-shadow:0 12px 28px rgba(255,59,92,.5)!important;color:#fff}
+.chrow{cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s}
+.chrow .cs{flex:0 0 auto;font-size:10px;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;color:var(--dim)}
+.chrow.ok{border-color:#22C55E!important;background:linear-gradient(160deg,rgba(34,197,94,.2),rgba(34,197,94,.06))!important;box-shadow:0 0 0 3px rgba(34,197,94,.14)}
+.chrow.ok .cs{color:#fff;background:#22C55E;box-shadow:0 0 12px rgba(34,197,94,.6);animation:gPop .4s cubic-bezier(.22,1,.36,1)}
+.chrow.ok .ci{background:rgba(34,197,94,.25)!important;color:#4ADE80!important}
+.chrow.bad{border-color:#FF3B5C!important;background:linear-gradient(160deg,rgba(255,59,92,.2),rgba(255,59,92,.06))!important;box-shadow:0 0 0 3px rgba(255,59,92,.14);animation:gShake .5s}
+.chrow.bad .cs{color:#fff;background:#FF3B5C;box-shadow:0 0 12px rgba(255,59,92,.6)}
+.chrow.bad .ci{background:rgba(255,59,92,.25)!important;color:#FF8FA3!important}
+.gbanner{display:none;margin-bottom:10px;padding:10px 12px;border-radius:12px;font-size:11.5px;font-weight:600;line-height:1.55;text-align:left}
+.gbanner.bad{display:block;color:#FFD3DB;background:rgba(255,59,92,.16);border:1px solid rgba(255,59,92,.55);animation:gShake .5s}
+.gbanner.ok{display:block;color:#C8F7D8;background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.55);animation:gPop .4s}
+#gateBtn{display:flex;align-items:center;justify-content:center;gap:8px}
+#gateBtn.ok{background:linear-gradient(135deg,#22C55E,#16A34A)!important;box-shadow:0 14px 30px rgba(34,197,94,.45)!important}
+#gateBtn .spn{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .6s linear infinite}
+@keyframes gShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes gPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- BOOT -->
+<div id="boot">
+  <div class="bootglow"></div>
+  <div class="bootdust" id="bootDust"></div>
+  <div class="bootbox">
+    <div class="bootcrest">
+      <span class="r r1"></span><span class="r r2"></span><span class="r r3"></span>
+      <div class="bootcore"><i class="fa-solid fa-crown"></i></div>
+    </div>
+    <div class="bootname" id="bootName">𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!</div>
+    <div class="bootvip">PREMIUM</div>
+    <div class="bootbar2"><div class="bfill" id="bootFill"><u></u></div></div>
+    <div class="bootpct"><span id="bootPct">0</span><small>%</small></div>
+    <div class="bootsub" id="bootSub">আপনার অ্যাকাউন্ট প্রস্তুত হচ্ছে…</div>
+  </div>
+</div>
+<script>
+(function(){var m=["আপনার অ্যাকাউন্ট প্রস্তুত হচ্ছে…","নিরাপদ সংযোগ যাচাই হচ্ছে…","ব্যালেন্স ও টাস্ক লোড হচ্ছে…","প্রায় শেষ, একটু অপেক্ষা করুন…"],i=0,e=document.getElementById("bootSub");
+var t=setInterval(function(){var b=document.getElementById("boot");if(!e||!b||b.style.display==="none"){clearInterval(t);return}
+i=(i+1)%m.length;e.style.opacity=0;setTimeout(function(){e.textContent=m[i];e.style.opacity=1},220)},1500)})();
+</script>
+
+<script>
+(function(){
+var b=document.getElementById("boot");if(!b)return;
+var fill=document.getElementById("bootFill"),pct=document.getElementById("bootPct"),dust=document.getElementById("bootDust");
+var cols=["#FF3B5C","#3B82F6","#22C55E","#fff"];
+for(var i=0;i<18;i++){var p=document.createElement("b"),z=2+Math.random()*3;
+p.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;background:"+cols[i%4]+";animation-duration:"+(6+Math.random()*7)+"s;animation-delay:"+(-Math.random()*10)+"s";dust.appendChild(p)}
+var v=0,t=null,closing=false;
+function paint(){var n=Math.min(100,Math.round(v));fill.style.width=n+"%";pct.textContent=n}
+function start(){clearInterval(t);v=0;paint();t=setInterval(function(){v+=(90-v)*0.045+0.12;if(v>93)v=93;paint()},120)}
+function finish(){clearInterval(t);v=100;paint()}
+start();
+new MutationObserver(function(){
+ if(closing)return;
+ var d=b.style.display;
+ if(d==="none"){
+  closing=true;finish();b.style.display="flex";
+  setTimeout(function(){b.classList.add("out")},260);
+  setTimeout(function(){b.style.display="none";b.classList.remove("out");closing=false},900);
+ }else if(d==="flex"){b.classList.remove("out");start()}
+}).observe(b,{attributes:true,attributeFilter:["style"]});
+})();
+</script>
+<div id="toast"></div>
+<div id="mini"><div class="sp"></div></div>
+
+<!-- MAINTENANCE -->
+<div id="maint" class="fullscreen">
+  <div class="fi"><i class="fa-solid fa-screwdriver-wrench" style="color:var(--gold)"></i></div>
+  <h2>মেইনটেন্যান্স চলছে</h2>
+  <p>আমরা কিছু উন্নয়নের কাজ করছি। কিছুক্ষণ পর আবার চেষ্টা করুন।</p>
+</div>
+
+<!-- BLOCKED -->
+<div id="blocked" class="fullscreen">
+  <div class="fi"><i class="fa-solid fa-ban" style="color:var(--red)"></i></div>
+  <h2>অ্যাক্সেস বাতিল</h2>
+  <p>এই ডিভাইসে ইতিমধ্যেই অন্য একটি অ্যাকাউন্ট ব্যবহার করা হচ্ছে। এক ফোনে একাধিক অ্যাকাউন্ট অনুমোদিত নয়।</p>
+</div>
+
+<!-- OPEN APP -->
+<div id="openTg" class="overlay">
+  <div class="otwrap">
+    <div class="otico"><i class="fa-brands fa-telegram"></i></div>
+    <div class="ott">Open App</div>
+    <div class="ots">বটটি ওপেন করার জন্য নিচে <b>Bot Open</b> বাটনে ক্লিক করুন</div>
+    <button class="otbtn" id="otBtn">App Open <i class="fa-solid fa-link"></i></button>
+    <div class="otref hide" id="otRefBox">
+      <i class="fa-solid fa-gift"></i>
+      <span id="otRefTxt"></span>
+    </div>
+    <div class="otfeat">
+      <div class="g"><i class="fa-solid fa-shield-halved"></i> ১০০% নিরাপদ</div>
+      <div><i class="fa-solid fa-bolt"></i> ইনস্ট্যান্ট বোনাস</div>
+      <div class="y"><i class="fa-solid fa-headset"></i> ২৪/৭ সাপোর্ট</div>
+    </div>
+  </div>
+</div>
+
+<!-- GATE -->
+<div id="gate" class="overlay">
+  <div class="sheet gsheet" id="gateSheet">
+    <div class="gicon" id="gateIcon"><i class="fa-solid fa-shield-halved"></i></div>
+    <h2 id="gateTitle">চ্যানেলে জয়েন করুন</h2>
+    <p class="sub" id="gateSub">বট ব্যবহার করতে নিচের চ্যানেলে জয়েন করে ভেরিফাই করুন</p>
+    <div id="gateList"></div>
+    <div class="gfoot">
+      <div class="gbanner" id="gateBanner"></div>
+      <button class="primary" id="gateBtn">চ্যানেলে জয়েন করুন</button>
+      <div class="note" id="gateNote" style="text-align:center">জয়েন না করলে রেফার বোনাস যোগ হবে না</div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTICE -->
+<div id="noticeModal" class="overlay">
+  <div class="sheet">
+    <div class="gicon" style="background:linear-gradient(140deg,#FBBF24,#F59E0B)">
+      <i class="fa-solid fa-bullhorn"></i></div>
+    <h2 id="noticeTitle">নোটিশ</h2>
+    <p class="sub" id="noticeBody" style="text-align:left;white-space:pre-wrap"></p>
+    <button class="primary" onclick="closeNotice()">বুঝেছি</button>
+  </div>
+</div>
+
+<!-- IMAGE VIEWER -->
+<div id="imgModal" class="overlay">
+  <button class="cls" onclick="closeImage()"><i class="fa-solid fa-xmark"></i></button>
+  <div class="imgbox"><img id="imgView" src="" alt=""></div>
+</div>
+
+<!-- MICRO TASK -->
+<div id="microModal" class="overlay">
+  <div class="sheet left msheet">
+    <div class="msh">
+      <div class="msh-ic"><i class="fa-solid fa-clipboard-list"></i></div>
+      <div class="msh-mid">
+        <div class="msh-t" id="mmTitle">মাইক্রো টাস্ক</div>
+        <div class="msh-s" id="mmSub"></div>
+      </div>
+      <button class="msh-x" onclick="closeMicro()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="mmshot hide" id="mmshot" onclick="viewTaskImage()">
+      <img id="mmImage" src="" alt="">
+      <div class="zoomtag"><i class="fa-solid fa-magnifying-glass-plus"></i> ছবি দেখুন</div>
+    </div>
+
+    <div class="mmdesc" id="mmDesc"></div>
+    <div class="mmlink" id="mmLinkBox"></div>
+
+    <div class="mmupimg hide" id="mmUpImgBox" onclick="viewUploadImage()">
+      <img id="mmUploadImg" src="" alt="">
+      <span class="tag"><i class="fa-solid fa-image"></i> আপলোড গাইড</span>
+    </div>
+
+    <div class="mmup">
+      <div class="mmup-head">
+        <span id="mmShotLabel">স্ক্রিনশট</span>
+        <b id="mmCount">0/1</b>
+      </div>
+      <div class="shotgrid" id="mmGrid"></div>
+      <input type="file" id="mmFile" accept="image/*" multiple class="hide" onchange="pickShots(this)">
+    </div>
+
+    <button class="primary green" id="mmSubmit" onclick="submitMicro()">স্ক্রিনশট সাবমিট করুন</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hide">
+
+  <header class="topbar">
+    <div class="avt" id="hAvatar" onclick="goPage('profile')">U</div>
+    <div class="tbmid">
+      <div class="bname" id="appName">𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!</div>
+      <div class="bmeta" id="userHandle">@user</div>
+    </div>
+    <button class="iconbtn" id="themeBtn" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+    <button class="iconbtn" id="noticeBtn"><i class="fa-regular fa-bell"></i>
+      <span class="dot hide" id="noticeDot"></span></button>
+  </header>
+
+  <!-- HOME -->
+  <section class="page on" id="page-home">
+    <div class="balcard">
+      <div class="baltop">
+        <span class="lbl">আপনার ব্যালেন্স</span>
+        <span class="chip"><i class="fa-solid fa-circle-check"></i> ভেরিফাইড</span>
+      </div>
+      <div class="balbig"><span class="sym" id="sym1">৳</span><span class="bigv" id="balVal">0.00</span></div>
+      <div class="balrow">
+        <div><b id="earnVal">0.00</b><span>মোট আয়</span></div>
+        <div><b id="refVal">0</b><span>রেফারেল</span></div>
+        <div><b id="taskVal">0</b><span>টাস্ক</span></div>
+      </div>
+    </div>
+
+    <div class="actgrid">
+      <button class="acttile t-green" onclick="goPage('wallet')">
+        <div class="aic"><i class="fa-solid fa-money-bill-transfer"></i></div>
+        <div><div class="at1">উত্তোলন</div><div class="at2">টাকা তুলুন</div></div>
+      </button>
+      <button class="acttile t-gold" onclick="goPage('leader')">
+        <div class="aic"><i class="fa-solid fa-trophy"></i></div>
+        <div><div class="at1">লিডারবোর্ড</div><div class="at2">সেরা ২৫ জন</div></div>
+      </button>
+      <button class="acttile t-cyan" onclick="openPayChannel()">
+        <div class="aic"><i class="fa-solid fa-bullhorn"></i></div>
+        <div><div class="at1">পেমেন্ট চ্যানেল</div><div class="at2">আপডেট দেখুন</div></div>
+      </button>
+      <button class="acttile t-violet" onclick="openSupport()">
+        <div class="aic"><i class="fa-solid fa-headset"></i></div>
+        <div><div class="at1">সাপোর্ট</div><div class="at2">সাহায্য নিন</div></div>
+      </button>
+      <button class="acttile t-cyan hubtile" onclick="goPage('hub')" style="grid-column:1/-1">
+        <div class="aic"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div><div class="at1">ফিচার হাব <span class="hubnew">NEW</span></div><div class="at2">ডেইলি বোনাস, স্পিন, প্রোমো কোড, Earn প্ল্যান ও আরও</div></div>
+      </button>
+    </div>
+
+    <div class="adcard hide" id="adCard">
+      <div class="adhead">
+        <div class="adico"><i class="fa-solid fa-play"></i></div>
+        <div class="adtx">
+          <div class="at">Advertising revenue</div>
+          <div class="as">Revenue per ad <b id="adRewardTxt">৳0.00</b> বোনাস</div>
+        </div>
+      </div>
+      <button class="adbtn" id="adBtn"><i class="fa-solid fa-play"></i> <span id="adBtnTxt">Click here</span></button>
+      <div class="adprog">
+        <div class="pl"><span>আজকের বিজ্ঞাপন লিমিট</span><span id="adProgTxt">0/10</span></div>
+        <div class="pb"><div class="pf" id="adProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="warnbox" id="warnBox">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <p id="warnText">সকল পেমেন্ট ম্যানুয়ালি যাচাই করে পাঠানো হয়। প্রতারণা করলে অ্যাকাউন্ট ব্লক করা হবে।</p>
+    </div>
+
+    <div class="sect"><i class="fa-solid fa-chart-simple"></i> সংক্ষিপ্ত তথ্য</div>
+    <div class="stats3">
+      <div class="stbox"><b id="qsRefBonus">৳0</b><span>প্রতি রেফার</span></div>
+      <div class="stbox"><b id="qsMinWd">৳0</b><span>মিন উত্তোলন</span></div>
+      <div class="stbox"><b id="qsRefs">0</b><span>মোট রেফার</span></div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="page" id="page-leader">
+    <button class="tbtn ghost" style="margin-bottom:11px" onclick="goPage('home')">
+      <i class="fa-solid fa-arrow-left"></i> হোমে ফিরুন</button>
+
+    <div class="lhead">
+      <div class="lic"><i class="fa-solid fa-trophy"></i></div>
+      <div>
+        <div class="lt">লিডারবোর্ড</div>
+        <div class="ls">সেরা ২৫ রেফারার · রেফার ও মোট আয়</div>
+      </div>
+    </div>
+    <div id="leadList"></div>
+  </section>
+
+  <!-- TASKS -->
+  <section class="page" id="page-tasks">
+    <div class="pills" id="taskPills">
+      <button class="pillf on" data-f="telegram">টেলিগ্রাম টাস্ক</button>
+      <button class="pillf" data-f="micro">মাইক্রো টাস্ক</button>
+      <button class="pillf" data-f="social">সোশ্যাল টাস্ক</button>
+      <button class="pillf" data-f="history">হিস্টোরি</button>
+    </div>
+    <div id="taskList"></div>
+    <div id="taskHist" class="hide"></div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="page" id="page-team">
+    <div class="refhero">
+      <div class="refinner">
+        <div class="refring">
+          <div class="rg"></div>
+          <div class="ri"><i class="fa-solid fa-gift"></i></div>
+        </div>
+        <div class="refreceive">You will receive for every referral.</div>
+        <div class="refamount">
+          <span class="rc" id="refSym">৳</span>
+          <span class="rv" id="refPerTxt">0</span>
+        </div>
+        <div class="refper">Per Referral Bonus</div>
+
+        <div class="reflinkbox">
+          <input id="refLink" readonly value="">
+          <button class="rbtn" id="copyBtn"><i class="fa-regular fa-copy"></i></button>
+          <button class="rbtn main" id="shareBtn"><i class="fa-brands fa-telegram"></i> শেয়ার</button>
+        </div>
+
+        <div class="refrules hide" id="refRulesBox">
+          <div class="rt"><i class="fa-solid fa-circle-info"></i> নোটিশ</div>
+          <div class="rb" id="refRulesText"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats3">
+      <div class="stbox"><b id="teamRefs">0</b><span>মোট রেফার</span></div>
+      <div class="stbox"><b id="teamEarned">৳0</b><span>রেফার আয়</span></div>
+      <div class="stbox"><b id="teamPer">৳0</b><span>প্রতি রেফার</span></div>
+    </div>
+
+    <div class="sect"><i class="fa-solid fa-user-group"></i> রেফার হিস্টোরি
+      <span class="cnt" id="refCnt">0</span></div>
+    <div id="refList"></div>
+  </section>
+
+  <!-- WALLET -->
+  <section class="page" id="page-wallet">
+    <div class="balcard">
+      <div class="baltop">
+        <span class="lbl">উত্তোলনযোগ্য ব্যালেন্স</span>
+        <span class="chip"><i class="fa-solid fa-wallet"></i></span>
+      </div>
+      <div class="balbig"><span class="sym" id="sym2">৳</span><span class="bigv" id="wBal">0.00</span></div>
+      <div class="balrow">
+        <div><b id="wRefs">0</b><span>রেফারেল</span></div>
+        <div><b id="wMin">৳0</b><span>মিনিমাম</span></div>
+        <div><b id="wPend">0</b><span>পেন্ডিং</span></div>
+      </div>
+    </div>
+
+    <div class="pxpay">
+      <span class="pxjoin"><i class="fa-solid fa-crown"></i> PREMIUM JOIN</span>
+      <div class="pxt">আপনি টাকা তুলতে পারবেন, ভাই!</div>
+      <div class="pxs"><b>নগদ</b> ও <b>বিকাশে</b> সহজে উত্তোলন করুন</div>
+      <div class="pxm"><span class="bk"><i class="fa-solid fa-mobile-screen"></i> বিকাশ</span><span class="ng"><i class="fa-solid fa-mobile-screen"></i> নগদ</span></div>
+    </div>
+
+    <div class="wcard">
+      <div id="wizBox"></div>
+      <div class="note" id="wNote"></div>
+    </div>
+
+    <div class="sect"><i class="fa-solid fa-money-bill-transfer"></i> উত্তোলন ইতিহাস
+      <span class="cnt" id="wdCnt">0</span></div>
+    <div id="wdHist"></div>
+  </section>
+
+  <section class="page" id="page-hub">
+    <div class="hubhead"><button class="hubback" onclick="goPage('home')"><i class="fa-solid fa-arrow-left"></i></button>
+      <div><div class="hubt">ফিচার হাব</div><div class="hubs">বোনাস, প্ল্যান ও আরও অনেক কিছু</div></div></div>
+    <div id="hubBox"></div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="page" id="page-profile">
+    <div class="profbanner">
+      <div class="profavatar">
+        <div class="ring"></div>
+        <div class="inner" id="profAvatar">U</div>
+      </div>
+      <div class="profname" id="profName">User</div>
+      <div class="profid" id="profId">ID: —</div>
+      <div class="profbadge"><i class="fa-solid fa-circle-check"></i> Verified Member</div>
+    </div>
+
+    <div class="profgrid">
+      <div class="pcell">
+        <div class="pi" style="background:rgba(45,212,191,.16);color:var(--cyan)">
+          <i class="fa-solid fa-wallet"></i></div>
+        <div class="pv" id="pBal">৳0</div><div class="pl">ব্যালেন্স</div>
+      </div>
+      <div class="pcell">
+        <div class="pi" style="background:rgba(52,211,153,.16);color:var(--green)">
+          <i class="fa-solid fa-arrow-trend-up"></i></div>
+        <div class="pv" id="pEarn">৳0</div><div class="pl">মোট আয়</div>
+      </div>
+      <div class="pcell">
+        <div class="pi" style="background:rgba(245,158,11,.16);color:#FCD34D">
+          <i class="fa-solid fa-user-group"></i></div>
+        <div class="pv" id="pRefs">0</div><div class="pl">রেফারেল</div>
+      </div>
+      <div class="pcell">
+        <div class="pi" style="background:rgba(251,191,36,.16);color:var(--gold)">
+          <i class="fa-solid fa-list-check"></i></div>
+        <div class="pv" id="pTasks">0</div><div class="pl">টাস্ক সম্পন্ন</div>
+      </div>
+    </div>
+
+    <div class="sect"><i class="fa-solid fa-circle-info"></i> অ্যাকাউন্ট তথ্য</div>
+    <div class="prow">
+      <div class="pic"><i class="fa-brands fa-telegram"></i></div>
+      <div class="pmid"><div class="pt">ইউজারনেম</div><div class="ps" id="pUser">—</div></div>
+      <button class="copybtn" onclick="copyText(document.getElementById('pUser').textContent)">
+        <i class="fa-regular fa-copy"></i></button>
+    </div>
+    <div class="prow">
+      <div class="pic"><i class="fa-solid fa-fingerprint"></i></div>
+      <div class="pmid"><div class="pt">ইউজার আইডি</div><div class="ps" id="pUid">—</div></div>
+      <button class="copybtn" onclick="copyText(String(UID))"><i class="fa-regular fa-copy"></i></button>
+    </div>
+    <div class="prow">
+      <div class="pic"><i class="fa-solid fa-calendar-day"></i></div>
+      <div class="pmid"><div class="pt">যোগদানের তারিখ</div><div class="ps" id="pJoined">—</div></div>
+    </div>
+    <div class="prow">
+      <div class="pic"><i class="fa-solid fa-hourglass-half"></i></div>
+      <div class="pmid"><div class="pt">রিভিউতে থাকা প্রুফ</div><div class="ps" id="pMicro">0</div></div>
+    </div>
+
+    <div class="sect"><i class="fa-solid fa-gear"></i> দ্রুত অ্যাকশন</div>
+    <div class="prow tap" onclick="goPage('leader')">
+      <div class="pic" style="background:rgba(251,191,36,.14);color:var(--gold)">
+        <i class="fa-solid fa-trophy"></i></div>
+      <div class="pmid"><div class="pt">লিডারবোর্ড</div><div class="ps">সেরা ২৫ রেফারার</div></div>
+      <div class="pa"><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+    <div class="prow tap" onclick="openHistory('tx')">
+      <div class="pic"><i class="fa-solid fa-clock-rotate-left"></i></div>
+      <div class="pmid"><div class="pt">লেনদেন ইতিহাস</div><div class="ps">সব লেনদেন</div></div>
+      <div class="pa"><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+    <div class="prow tap" onclick="openSupport()">
+      <div class="pic"><i class="fa-solid fa-headset"></i></div>
+      <div class="pmid"><div class="pt">সাপোর্ট সেন্টার</div><div class="ps">সমস্যা হলে মেসেজ দিন</div></div>
+      <div class="pa"><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+    <div class="prow tap" onclick="openPayChannel()">
+      <div class="pic"><i class="fa-solid fa-bullhorn"></i></div>
+      <div class="pmid"><div class="pt">পেমেন্ট চ্যানেল</div><div class="ps">পেমেন্ট আপডেট</div></div>
+      <div class="pa"><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+    <div class="prow tap" onclick="toggleTheme()">
+      <div class="pic"><i class="fa-solid fa-circle-half-stroke"></i></div>
+      <div class="pmid"><div class="pt">থিম পরিবর্তন</div><div class="ps">ডার্ক / লাইট</div></div>
+      <div class="pa"><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+    <div class="prow tap" onclick="logoutAccount()">
+      <div class="pic" style="background:rgba(251,113,133,.14);color:var(--red)">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i></div>
+      <div class="pmid"><div class="pt">লগ আউট</div><div class="ps">ডিভাইস লক রিসেট হবে</div></div>
+      <div class="pa"><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="page" id="page-history">
+    <button class="tbtn ghost" style="margin-bottom:11px" onclick="goPage('profile')">
+      <i class="fa-solid fa-arrow-left"></i> পেছনে</button>
+    <div class="seg">
+      <button class="on" onclick="switchHist('tx')" id="segTx">লেনদেন</button>
+      <button onclick="switchHist('tasks')" id="segTasks">টাস্ক হিস্টোরি</button>
+    </div>
+    <div id="histFull"></div>
+    <div id="histTasks" class="hide"></div>
+  </section>
+
+  <nav class="nav">
+    <button class="on" data-page="home"><i class="fa-solid fa-house"></i>হোম</button>
+    <button data-page="tasks"><i class="fa-solid fa-list-check"></i>টাস্ক</button>
+    <button data-page="team"><i class="fa-solid fa-user-group"></i>টিম</button>
+    <button data-page="wallet"><i class="fa-solid fa-wallet"></i>ওয়ালেট</button>
+    <button data-page="profile"><i class="fa-solid fa-user"></i>প্রোফাইল</button>
+  </nav>
+</div>
+
+<script>
+/* ============================================================
+   FIREBASE
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyCqy_0ij89ahOZs0nxo2eiRWxxPSJaRjt8",
+  authDomain: "bd-task-62a48.firebaseapp.com",
+  databaseURL: "https://bd-task-62a48-default-rtdb.firebaseio.com",
+  projectId: "bd-task-62a48",
+  storageBucket: "bd-task-62a48.firebasestorage.app",
+  messagingSenderId: "586470166807",
+  appId: "1:586470166807:web:16143cdf369feea3e4a752",
+  measurementId: "G-S7G9NCTZJE"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+const FALLBACK_VERIFY_TOKEN = "9061954851:AAGncW_rP2EavjJ-4wAsjLIxb3xsqlryQho";
+const FALLBACK_NOTIFY_TOKEN = "9061954851:AAGncW_rP2EavjJ-4wAsjLIxb3xsqlryQho";
+
+const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+
+/* ============================================================
+   DEFAULTS
+   ============================================================ */
+const DEF = {
+  appName: "𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!", symbol: "৳", decimals: 2,
+  botUsername: "@Bd_Cash_Bee_Bot", botToken: "9061954851:AAGncW_rP2EavjJ-4wAsjLIxb3xsqlryQho", notifyToken: "9061954851:AAGncW_rP2EavjJ-4wAsjLIxb3xsqlryQho",
+  miniAppName: "shop",
+  support: "https://t.me/BdMIRAJ_VAI", paymentChannel: "https://t.me/EARNX_ASHIK",
+  refReward: 20, refRules: "", minRefWithdraw: 0,
+  minWithdraw: 50, maxWithdraw: 0,
+  withdrawSteps: [{ amount: 50, fee: 5 }, { amount: 100, fee: 10 }, { amount: 500, fee: 25 }],
+  feeMode: "cut",
+  withdrawNote: "পেমেন্ট ২৪–৭২ ঘণ্টার মধ্যে প্রসেস করা হয়।",
+  methods: [
+    { name: "বিকাশ", image: "", placeholder: "01XXXXXXXXX", min: 50 },
+    { name: "নগদ", image: "", placeholder: "01XXXXXXXXX", min: 50 }
+  ],
+  channelsEnabled: true,
+  channels: [{ name: "BD TASK ZONE", link: "https://t.me/BD_TASK_ZONE", chatId: "-1003854111904" }],
+  multiAccount: true, maintenance: false, noticeEnabled: true,
+  warnText: "সকল পেমেন্ট ম্যানুয়ালি যাচাই করে পাঠানো হয়। প্রতারণা করলে অ্যাকাউন্ট ব্লক করা হবে।",
+  withdrawRequire: { enabled: false, minTasks: 0, taskIds: [] },
+  tasks: [], uploadImage: "",
+  adZone: "", adLink: "", adReward: 0.5, dailyAdLimit: 10, adCountdown: 10
+};
+
+let CFG = Object.assign({}, DEF);
+let U = null, UID = null;
+let HISTORY = [], REFS = [], TASKLOG = [], MICROSUBS = {}, TASKCOUNTS = {};
+let FILTER = "telegram", HIST_TAB = "tx";
+let wiz = { step: 1, method: null, stepKey: null, account: "" };
+let microTask = null, microPhotos = [];
+let latestNotice = null, noticeShown = false;
+let adTimer = null, adLeft = 0;
+let LEAD = [], leadAt = 0;
+let refWatchTimer = null, refWatchTries = 0;
+let CURRENT_USER = null;
+let GATE_DONE = false;
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const num = (v, d = 0) => { const n = parseFloat(v); return isNaN(n) ? d : n; };
+const r4 = n => Math.round(num(n) * 10000) / 10000;
+const decN = () => Math.min(8, Math.max(0, num(CFG.decimals, 2)));
+const fmt = v => num(v).toFixed(decN());
+const sym = () => CFG.symbol || "৳";
+const money = v => sym() + fmt(v);
+const verifyToken = () => String(CFG.botToken || FALLBACK_VERIFY_TOKEN || "").trim();
+const notifyToken = () => String(CFG.notifyToken || CFG.botToken || FALLBACK_NOTIFY_TOKEN || "").trim();
+const botName = () => String(CFG.botUsername || "").replace(/^@/, "").trim();
+const appSlug = () => String(CFG.miniAppName || "app").replace(/^\/+/, "").trim() || "app";
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function toast(msg, kind) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "on" + (kind ? " " + kind : "");
+  clearTimeout(t._t);
+  t._t = setTimeout(() => { t.className = ""; }, 2600);
+}
+function mini(on) { $("mini").classList.toggle("on", !!on); }
+function haptic(kind) {
+  try {
+    if (!tg || !tg.HapticFeedback) return;
+    if (kind === "ok") tg.HapticFeedback.notificationOccurred("success");
+    else if (kind === "err") tg.HapticFeedback.notificationOccurred("error");
+    else tg.HapticFeedback.impactOccurred("light");
+  } catch (e) {}
+}
+function openLink(url) {
+  if (!url) return;
+  try {
+    if (tg && tg.openLink) { tg.openLink(url); return; }
+    window.open(url, "_blank");
+  } catch (e) { window.open(url, "_blank"); }
+}
+function openTg(url) {
+  if (!url) return;
+  try {
+    if (tg && tg.openTelegramLink && /^https?:\/\/t\.me\//i.test(url)) {
+      tg.openTelegramLink(url); return;
+    }
+  } catch (e) {}
+  try { window.location.href = url; } catch (e) { window.open(url, "_blank"); }
+}
+function dt(ms) {
+  if (!ms) return "—";
+  const d = new Date(num(ms));
+  return d.toLocaleDateString("en-GB") + " " +
+    d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+}
+function dayKey() { return new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 10); }
+
+function copyText(txt) {
+  const v = String(txt == null ? "" : txt);
+  const done = () => { toast("কপি হয়েছে", "ok"); haptic("light"); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(done, () => legacyCopy(v, done));
+      return;
+    }
+  } catch (e) {}
+  legacyCopy(v, done);
+}
+function legacyCopy(v, done) {
+  try {
+    const el = document.createElement("textarea");
+    el.value = v;
+    el.style.position = "fixed";
+    el.style.opacity = "0";
+    document.body.appendChild(el);
+    el.focus(); el.select();
+    document.execCommand("copy");
+    document.body.removeChild(el);
+    done();
+  } catch (e) { toast("কপি করা যায়নি", "err"); }
+}
+
+/* ============================================================
+   REFERRAL CAPTURE
+   ============================================================ */
+const REF_STORE = "ebd_ref_v2";
+
+function digitsOnly(v) {
+  const s = String(v == null ? "" : v);
+  const m = s.match(/(\d{4,20})/);
+  return m ? m[1] : "";
+}
+function readRefFromUrl() {
+  const out = [];
+  try {
+    const sp = new URLSearchParams(location.search);
+    ["startapp", "start", "ref", "refid", "invite", "rid", "tid", "tgWebAppStartParam"]
+      .forEach(k => { const v = sp.get(k); if (v) out.push(v); });
+  } catch (e) {}
+  try {
+    const h = String(location.hash || "").replace(/^#/, "");
+    if (h) out.push(h);
+  } catch (e) {}
+  try {
+    const m = String(location.pathname || "").match(/(?:ref|start)[_-]?(\d{4,20})/i);
+    if (m) out.push(m[1]);
+  } catch (e) {}
+  for (let i = 0; i < out.length; i++) {
+    const d = digitsOnly(out[i]);
+    if (d) return d;
+  }
+  return "";
+}
+function readRefFromTg() {
+  try {
+    const sp = tg && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : "";
+    const d = digitsOnly(sp);
+    if (d) return d;
+  } catch (e) {}
+  return "";
+}
+function captureRef() {
+  const fromUrl = readRefFromUrl();
+  const fromTg = readRefFromTg();
+  let stored = "";
+  try { stored = localStorage.getItem(REF_STORE) || ""; } catch (e) {}
+  const best = fromUrl || fromTg || stored;
+  if (best) {
+    try { if (best !== stored) localStorage.setItem(REF_STORE, best); } catch (e) {}
+  }
+  return best;
+}
+function startParam() { return captureRef() || ""; }
+function clearStoredRef() { try { localStorage.removeItem(REF_STORE); } catch (e) {} }
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function applyTheme(t) {
+  document.body.setAttribute("data-theme", t);
+  const ic = $("themeBtn") ? $("themeBtn").querySelector("i") : null;
+  if (ic) ic.className = t === "light" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+  try { localStorage.setItem("ebd_theme", t); } catch (e) {}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", t === "light" ? "#F1F5FC" : "#031615");
+}
+function toggleTheme() {
+  const cur = document.body.getAttribute("data-theme") || "dark";
+  applyTheme(cur === "light" ? "dark" : "light");
+  haptic("light");
+}
+function initTheme() {
+  let saved = "";
+  try { saved = localStorage.getItem("ebd_theme") || ""; } catch (e) {}
+  if (!saved) saved = (tg && tg.colorScheme === "light") ? "light" : "dark";
+  applyTheme(saved);
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+window.addEventListener("load", boot);
+
+async function boot() {
+  initTheme();
+  captureRef();
+  await loadConfig();
+
+  if (CFG.maintenance === true) {
+    $("boot").style.display = "none";
+    $("maint").classList.add("on");
+    return;
+  }
+
+  $("bootName").textContent = CFG.appName || "𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!";
+  $("appName").textContent = CFG.appName || "𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!";
+
+  const tgUser = (tg && tg.initDataUnsafe) ? tg.initDataUnsafe.user : null;
+
+  if (!tgUser) {
+    $("boot").style.display = "none";
+    showOpenApp();
+    return;
+  }
+
+  await startUser(tgUser);
+}
+
+async function startUser(tgUser) {
+  CURRENT_USER = tgUser;
+  UID = String(tgUser.id);
+  GATE_DONE = false;
+
+  if (!deviceAllowed()) {
+    $("boot").style.display = "none";
+    $("blocked").classList.add("on");
+    haptic("err");
+    return;
+  }
+
+  /* রেফার আগে সেভ (কিন্তু refCredited=false, joinedVerified=false) */
+  await saveRefEarly(tgUser);
+
+  /* ---- চ্যানেল গেট: কঠোরভাবে বাধ্যতামূলক ---- */
+  if (gateOn()) {
+    const ok = await verifyAll();
+    if (!ok) {
+      $("boot").style.display = "none";
+      showGate("প্রথমে চ্যানেলে জয়েন করে ভেরিফাই করুন");
+      return;
+    }
+    await markVerified();
+  }
+
+  GATE_DONE = true;
+  proceed(tgUser);
+}
+
+function gateOn() {
+  return CFG.channelsEnabled !== false &&
+         Array.isArray(CFG.channels) &&
+         CFG.channels.some(c => c && (c.chatId || c.link));
+}
+
+/* ============================================================
+   CONFIG
+   ============================================================ */
+async function loadConfig() {
+  try {
+    const s = await db.ref("config").once("value");
+    CFG = normalise(s.val() || {});
+  } catch (e) { CFG = normalise({}); }
+
+  db.ref("config").on("value", snap => {
+    CFG = normalise(snap.val() || {});
+    if (CFG.maintenance === true) { $("maint").classList.add("on"); return; }
+    $("maint").classList.remove("on");
+    if (U) {
+      renderAll(); renderAd(); renderTasks(); renderWizard();
+      renderRefList(); renderWalletHistory(); renderProfile();
+      leadAt = 0;
+    }
+  });
+}
+
+function normalise(v) {
+  const c = Object.assign({}, DEF, v);
+  if (!Array.isArray(c.channels)) c.channels = [];
+  if (!Array.isArray(c.methods) || !c.methods.length) c.methods = DEF.methods.slice();
+  if (!Array.isArray(c.withdrawSteps) || !c.withdrawSteps.length) c.withdrawSteps = DEF.withdrawSteps.slice();
+  if (!Array.isArray(c.tasks)) c.tasks = [];
+  if (!c.withdrawRequire || typeof c.withdrawRequire !== "object")
+    c.withdrawRequire = { enabled: false, minTasks: 0, taskIds: [] };
+  if (!Array.isArray(c.withdrawRequire.taskIds)) c.withdrawRequire.taskIds = [];
+  return c;
+}
+
+/* ============================================================
+   OPEN APP SCREEN
+   ============================================================ */
+function miniAppLink(refId) {
+  const b = botName();
+  if (!b) return "";
+  const ref = refId || captureRef() || "";
+  const base = "https://t.me/" + b + "/" + appSlug();
+  return ref ? (base + "?startapp=" + encodeURIComponent(ref)) : base;
+}
+function botStartLink(refId) {
+  const b = botName();
+  if (!b) return "";
+  const ref = refId || captureRef() || "";
+  return ref ? ("https://t.me/" + b + "?start=ref_" + encodeURIComponent(ref))
+             : ("https://t.me/" + b);
+}
+
+function showOpenApp() {
+  const ref = captureRef();
+
+  if (ref) {
+    $("otRefBox").classList.remove("hide");
+    $("otRefTxt").textContent =
+      "আপনার রেফার বোনাস প্রস্তুত আছে — বট ওপেন করলেই অ্যাকাউন্টে যুক্ত হয়ে যাবে।";
+  } else {
+    $("otRefBox").classList.add("hide");
+  }
+
+  const btn = $("otBtn");
+  const b = botName();
+
+  if (!b) {
+    btn.disabled = true;
+    btn.innerHTML = 'App Open <i class="fa-solid fa-link"></i>';
+    $("openTg").classList.add("on");
+    return;
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = 'App Open <i class="fa-solid fa-link"></i>';
+  btn.onclick = () => {
+    const url = miniAppLink() || botStartLink();
+    if (!url) return toast("একটু পরে আবার চেষ্টা করুন", "err");
+    haptic("light");
+    openTg(url);
+  };
+
+  $("openTg").classList.add("on");
+}
+
+/* ============================================================
+   CHANNEL GATE — কঠোর ভেরিফাই
+   ============================================================ */
+function chanChatId(c) {
+  const raw = String((c && c.chatId) || "").trim();
+  if (raw) {
+    if (/^-?\d+$/.test(raw)) return raw;
+    const clean = raw.replace(/^@/, "").replace(/^https?:\/\/t\.me\//i, "").replace(/\/.*$/, "");
+    if (clean) return "@" + clean;
+  }
+  const link = String((c && c.link) || "").trim();
+  const m = link.match(/t\.me\/([A-Za-z0-9_]{4,})/);
+  if (m && m[1].toLowerCase() !== "joinchat") return "@" + m[1];
+  return "";
+}
+
+async function memberStatus(chat, uid) {
+  const url = "https://api.telegram.org/bot" + verifyToken() +
+    "/getChatMember?chat_id=" + encodeURIComponent(chat) +
+    "&user_id=" + encodeURIComponent(uid);
+  const r = await fetch(url);
+  const j = await r.json();
+  if (!j) return { ok: false, member: false, status: "" };
+  if (j.ok !== true) return { ok: false, member: false, status: "", desc: String(j.description || "") };
+  const st = String((j.result && j.result.status) || "");
+  const isMem = !!(j.result && j.result.is_member);
+  const member = st === "creator" || st === "administrator" || st === "member" ||
+                 (st === "restricted" && isMem);
+  return { ok: true, member: member, status: st };
+}
+
+/* ভেরিফাই না হলে false — কোনো অবস্থাতেই বাইপাস নয় */
+async function isMemberStrict(chat, uid) {
+  if (!chat) return true;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const res = await memberStatus(chat, uid);
+      if (res.ok) return res.member;
+    } catch (e) {}
+    if (i < 2) await sleep(350 + i * 500);
+  }
+  return false;
+}
+
+/* ভেরিফাই ব্যর্থ হলে কারণসহ ফেরত দেয় */
+async function gateCheck(chat, uid) {
+  let reason = "";
+  for (let i = 0; i < 3; i++) {
+    try {
+      const res = await memberStatus(chat, uid);
+      if (res.ok) return { member: res.member, reason: "" };
+      reason = res.desc || "";
+    } catch (e) { reason = "network"; }
+    if (i < 2) await sleep(350 + i * 500);
+  }
+  return { member: false, reason: reason || "unknown" };
+}
+function gateReasonText(r) {
+  const x = String(r || "").toLowerCase();
+  if (!x) return "";
+  if (x.indexOf("unauthorized") > -1) return "বট টোকেন ভুল বা বাতিল হয়ে গেছে";
+  if (x.indexOf("chat not found") > -1) return "চ্যানেল আইডি ভুল, অথবা বটকে চ্যানেলে যোগ করা হয়নি";
+  if (x.indexOf("not enough rights") > -1 || x.indexOf("member list is inaccessible") > -1 || x.indexOf("not a member") > -1 || x.indexOf("forbidden") > -1) return "বটকে চ্যানেলে অ্যাডমিন বানানো হয়নি";
+  if (x.indexOf("user_id_invalid") > -1 || x.indexOf("user not found") > -1) return "ইউজার আইডি পাওয়া যায়নি, টেলিগ্রামের ভেতর থেকে অ্যাপ খুলুন";
+  if (x === "network") return "ইন্টারনেট বা নেটওয়ার্ক সমস্যা";
+  return r;
+}
+
+async function verifyAll() {
+  const chs = (CFG.channels || []).filter(c => c && (c.chatId || c.link));
+  if (!chs.length) return true;
+  for (let i = 0; i < chs.length; i++) {
+    const chat = chanChatId(chs[i]);
+    if (!chat) continue;
+    const ok = await isMemberStrict(chat, UID);
+    if (!ok) return false;
+  }
+  return true;
+}
+
+async function markVerified() {
+  if (!UID) return;
+  try { await db.ref("users/" + UID + "/joinedVerified").set(true); } catch (e) {}
+  if (U) U.joinedVerified = true;
+}
+
+let GATE_PENDING = false, GATE_BUSY = false, GATE_OKS = [];
+
+function gateChannels() {
+  return (CFG.channels || []).filter(c => c && (c.chatId || c.link));
+}
+function gateLink(c) {
+  return c.link || (c.chatId ? "https://t.me/" + String(c.chatId).replace(/^@/, "") : "");
+}
+
+function gateRows() {
+  const chs = gateChannels();
+  $("gateList").innerHTML = chs.map((c, i) => {
+    const st = GATE_OKS[i];
+    const cls = st === true ? " ok" : (st === false ? " bad" : "");
+    const chip = st === true ? '<i class="fa-solid fa-circle-check"></i> জয়েন করেছেন'
+               : st === false ? '<i class="fa-solid fa-circle-xmark"></i> জয়েন করেননি'
+               : '<i class="fa-solid fa-chevron-right"></i>';
+    return '<div class="chrow' + cls + '" data-i="' + i + '">' +
+      '<span class="ci"><i class="fa-brands fa-telegram"></i></span>' +
+      '<span class="cn"><b>' + esc(c.name || "চ্যানেল") + '</b><small>জয়েন করতে ট্যাপ করুন</small></span>' +
+      '<span class="cs">' + chip + '</span></div>';
+  }).join("");
+  $("gateList").querySelectorAll(".chrow").forEach(el => {
+    el.onclick = () => {
+      const c = gateChannels()[+el.dataset.i];
+      if (!c) return;
+      haptic();
+      GATE_PENDING = true;
+      gateBtnState("verify");
+      openTg(gateLink(c));
+    };
+  });
+}
+
+function gateBtnState(mode) {
+  const btn = $("gateBtn");
+  btn.classList.remove("ok");
+  btn.disabled = false;
+  if (mode === "join") btn.innerHTML = '<i class="fa-brands fa-telegram"></i> চ্যানেলে জয়েন করুন';
+  else if (mode === "verify") btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> জয়েন করেছি, ভেরিফাই করুন';
+  else if (mode === "busy") { btn.disabled = true; btn.innerHTML = '<span class="spn"></span> যাচাই হচ্ছে…'; }
+  else if (mode === "ok") { btn.classList.add("ok"); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-check"></i> সফল'; }
+}
+
+function gateBanner(kind, text) {
+  const b = $("gateBanner");
+  b.className = "gbanner" + (kind ? " " + kind : "");
+  b.style.display = "";
+  b.innerHTML = text || "";
+  if (!kind) b.style.display = "none";
+  void b.offsetWidth;
+}
+
+async function gateVerify() {
+  if (GATE_BUSY) return;
+  GATE_BUSY = true;
+  GATE_PENDING = false;
+  gateBtnState("busy");
+  gateBanner("", "");
+  const chs = gateChannels();
+  const oks = [], why = [];
+  for (let i = 0; i < chs.length; i++) {
+    const chat = chanChatId(chs[i]);
+    if (!chat) { oks.push(true); why.push(""); continue; }
+    const r = await gateCheck(chat, UID);
+    oks.push(r.member); why.push(r.reason);
+  }
+  GATE_OKS = oks;
+  gateRows();
+  GATE_BUSY = false;
+
+  const missing = chs.filter((c, i) => !oks[i]);
+  if (missing.length) {
+    $("gateIcon").className = "gicon bad";
+    $("gateIcon").innerHTML = '<i class="fa-solid fa-xmark"></i>';
+    const techs = why.filter(Boolean).map(gateReasonText).filter((v, i, a) => a.indexOf(v) === i);
+    gateBanner("bad", techs.length
+      ? '<i class="fa-solid fa-triangle-exclamation"></i> ভেরিফাই করা যাচ্ছে না: <b>' + esc(techs.join("; ")) + "</b>"
+        + "<br>চ্যানেল: " + missing.map(c => esc(c.name || "চ্যানেল")).join(", ")
+      : '<i class="fa-solid fa-circle-xmark"></i> আপনি এখনো জয়েন করেননি: ' +
+        missing.map(c => "<b>" + esc(c.name || "চ্যানেল") + "</b>").join(", ") +
+        "<br>আগে জয়েন করুন, তারপর আবার ভেরিফাই করুন।");
+    gateBtnState("join");
+    haptic("err");
+    return;
+  }
+  await markVerified();
+  $("gateIcon").className = "gicon ok";
+  $("gateIcon").innerHTML = '<i class="fa-solid fa-check"></i>';
+  $("gateTitle").textContent = "ভেরিফাই সম্পন্ন!";
+  gateBanner("ok", '<i class="fa-solid fa-circle-check"></i> চমৎকার! আপনি সব চ্যানেলে জয়েন করেছেন।');
+  gateBtnState("ok");
+  haptic("ok");
+  await sleep(900);
+  $("gate").classList.remove("on");
+  GATE_DONE = true;
+  proceed(CURRENT_USER || { id: UID, first_name: "User" });
+}
+
+function showGate(msg) {
+  GATE_OKS = [];
+  GATE_PENDING = false;
+  GATE_BUSY = false;
+  $("gateIcon").className = "gicon";
+  $("gateIcon").innerHTML = '<i class="fa-solid fa-shield-halved"></i>';
+  $("gateTitle").textContent = "চ্যানেলে জয়েন করুন";
+  $("gateSub").textContent = "বট ব্যবহার করতে এবং রেফার বোনাস পেতে নিচের চ্যানেলে জয়েন করে ভেরিফাই করুন";
+  $("gateNote").textContent = msg || "জয়েন না করলে রেফার বোনাস যোগ হবে না";
+  gateBanner("", "");
+  gateRows();
+  gateBtnState("join");
+
+  const btn = $("gateBtn");
+  btn.onclick = () => {
+    if (GATE_BUSY) return;
+    if (GATE_PENDING) { gateVerify(); return; }
+    const chs = gateChannels();
+    const idx = chs.findIndex((c, i) => GATE_OKS[i] !== true);
+    const c = chs[idx < 0 ? 0 : idx];
+    if (!c) { gateVerify(); return; }
+    haptic();
+    GATE_PENDING = true;
+    gateBtnState("verify");
+    openTg(gateLink(c));
+  };
+
+  $("gate").classList.add("on");
+}
+
+/* চ্যানেল দেখে অ্যাপে ফিরলে নিজে নিজেই ভেরিফাই হবে */
+(function () {
+  function back() {
+    if (GATE_PENDING && !GATE_BUSY && $("gate").classList.contains("on")) gateVerify();
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(back, 400); });
+  window.addEventListener("focus", () => setTimeout(back, 400));
+  try { if (tg && tg.onEvent) tg.onEvent("activated", () => setTimeout(back, 400)); } catch (e) {}
+})();
+
+/* ============================================================
+   DEVICE LOCK
+   ============================================================ */
+function deviceAllowed() {
+  if (CFG.multiAccount === false) return true;
+  let owner = "";
+  try { owner = localStorage.getItem("ebd_device") || ""; } catch (e) {}
+  if (owner && owner !== UID) return false;
+  try { localStorage.setItem("ebd_device", UID); } catch (e) {}
+  return true;
+}
+
+/* ============================================================
+   SAVE REF EARLY
+   ============================================================ */
+async function saveRefEarly(tgUser) {
+  const ref = startParam();
+  if (!ref || ref === UID) return;
+  try {
+    await db.ref("users/" + UID).transaction(u => {
+      if (!u) {
+        return {
+          uid: UID,
+          name: tgUser.first_name || "User",
+          username: tgUser.username || "",
+          photo: tgUser.photo_url || "",
+          balance: 0, totalEarned: 0,
+          refCount: 0, refEarned: 0,
+          refBy: String(ref),
+          refCredited: false,
+          joinedVerified: false,
+          tasks: {}, microSubs: {}, ads: {},
+          createdAt: Date.now(),
+          banned: false
+        };
+      }
+      if (!u.refBy && u.refCredited !== true) u.refBy = String(ref);
+      return u;
+    });
+  } catch (e) {}
+}
+
+/* ============================================================
+   PROCEED
+   ============================================================ */
+async function proceed(tgUser) {
+  CURRENT_USER = tgUser || CURRENT_USER;
+  $("boot").style.display = "flex";
+  try {
+    await ensureUser(tgUser || CURRENT_USER);
+    $("app").classList.remove("hide");
+    $("boot").style.display = "none";
+
+    bindUser(); bindHistory(); bindRefs(); bindMicro(); bindTaskLog();
+    bindTaskCounts(); bindNotices();
+
+    await maybeCreditReferral(tgUser || CURRENT_USER);
+    startRefWatch(tgUser || CURRENT_USER);
+
+    renderAll(); renderAd(); renderTasks(); renderWizard();
+    renderRefList(); renderWalletHistory(); renderHistory();
+    renderTaskHistory(); renderProfile();
+
+    healWithdrawals(); healMicro();
+    setInterval(() => { healWithdrawals(); healMicro(); }, 15000);
+    haptic("ok");
+  } catch (e) {
+    console.error(e);
+    $("boot").style.display = "none";
+    $("app").classList.remove("hide");
+    toast("কানেকশন সমস্যা", "err");
+  }
+}
+
+async function ensureUser(tgUser) {
+  const ref = startParam();
+  const snap = await db.ref("users/" + UID).once("value");
+  let u = snap.val();
+  const verified = !gateOn(); /* গেট না থাকলে ভেরিফাই লেজ নয় */
+
+  if (!u) {
+    u = {
+      uid: UID,
+      name: (tgUser && tgUser.first_name) || "User",
+      username: (tgUser && tgUser.username) || "",
+      photo: (tgUser && tgUser.photo_url) || "",
+      balance: 0, totalEarned: 0,
+      refCount: 0, refEarned: 0,
+      refBy: (ref && ref !== UID) ? String(ref) : null,
+      refCredited: false,
+      joinedVerified: verified,
+      tasks: {}, microSubs: {}, ads: {},
+      createdAt: Date.now(), banned: false
+    };
+    await db.ref("users/" + UID).set(u);
+  } else {
+    const patch = {};
+    if (u.name !== ((tgUser && tgUser.first_name) || u.name)) patch.name = (tgUser && tgUser.first_name) || u.name;
+    if (u.photo !== ((tgUser && tgUser.photo_url) || "")) patch.photo = (tgUser && tgUser.photo_url) || "";
+    if (u.username !== ((tgUser && tgUser.username) || "")) patch.username = (tgUser && tgUser.username) || "";
+    if (ref && ref !== UID && !u.refBy && !u.refCredited) patch.refBy = String(ref);
+
+    /* গেট চালু থাকলে ভেরিফাই না হয়ে joinedVerified=true করা হবে না */
+    if (!gateOn() && u.joinedVerified !== true) patch.joinedVerified = true;
+    if (gateOn() && GATE_DONE === true && u.joinedVerified !== true) patch.joinedVerified = true;
+
+    if (Object.keys(patch).length) await db.ref("users/" + UID).update(patch);
+    if (u.banned === true) { $("blocked").classList.add("on"); return; }
+  }
+
+  const s2 = await db.ref("users/" + UID).once("value");
+  U = s2.val() || u;
+}
+
+function bindUser() {
+  db.ref("users/" + UID).on("value", s => {
+    const v = s.val();
+    if (!v) return;
+    if (v.banned === true) { $("blocked").classList.add("on"); return; }
+    U = v;
+    renderAll(); renderAd(); renderTasks(); renderProfile(); renderWizard();
+
+    if (v.refCredited !== true && v.refBy && GATE_DONE) {
+      maybeCreditReferral(CURRENT_USER || { id: v.uid, first_name: v.name, username: v.username, photo_url: v.photo });
+    }
+  });
+}
+function bindHistory() {
+  db.ref("users/" + UID + "/history").limitToLast(200).on("value", s => {
+    HISTORY = [];
+    s.forEach(c => { const v = c.val() || {}; v.key = c.key; HISTORY.push(v); });
+    HISTORY.sort((a, b) => num(b.time) - num(a.time));
+    renderHistory(); renderWalletHistory(); renderAll();
+  });
+}
+function bindRefs() {
+  db.ref("referrals/" + UID).on("value", s => {
+    REFS = [];
+    s.forEach(c => { const v = c.val() || {}; v.uid = c.key; REFS.push(v); });
+    REFS.sort((a, b) => num(b.at) - num(a.at));
+    renderRefList();
+  });
+}
+function bindMicro() {
+  db.ref("users/" + UID + "/microSubs").on("value", s => {
+    MICROSUBS = s.val() || {};
+    renderTasks(); renderTaskHistory(); renderProfile();
+  });
+}
+function bindTaskLog() {
+  db.ref("users/" + UID + "/taskLog").limitToLast(200).on("value", s => {
+    TASKLOG = [];
+    s.forEach(c => { const v = c.val() || {}; v.key = c.key; TASKLOG.push(v); });
+    TASKLOG.sort((a, b) => num(b.time) - num(a.time));
+    renderTaskHistory();
+  });
+}
+function bindTaskCounts() {
+  db.ref("taskCounts").on("value", s => { TASKCOUNTS = s.val() || {}; renderTasks(); });
+}
+
+/* ============================================================
+   REFERRAL CREDIT — ভেরিফাই ছাড়া কখনো নয়
+   ============================================================ */
+async function maybeCreditReferral(tgUser) {
+  if (!U || !UID) return;
+  if (U.refCredited === true) { clearStoredRef(); return; }
+
+  const refId = String(U.refBy || startParam() || "");
+  if (!refId || refId === UID) return;
+
+  /* গেট চালু থাকলে ভেরিফাই ছাড়া বোনাস যাবে না */
+  if (gateOn() && (GATE_DONE !== true || U.joinedVerified !== true)) return;
+
+  const member = {
+    uid: UID,
+    name: U.name || (tgUser && tgUser.first_name) || "User",
+    username: U.username || (tgUser && tgUser.username) || "",
+    photo: U.photo || (tgUser && tgUser.photo_url) || ""
+  };
+
+  for (let i = 0; i < 3; i++) {
+    await creditReferral(refId, member);
+    try {
+      const s = await db.ref("users/" + UID + "/refCredited").once("value");
+      if (s.val() === true) {
+        clearStoredRef();
+        leadAt = 0;
+        return;
+      }
+    } catch (e) {}
+    await sleep(600 + i * 700);
+  }
+}
+
+async function creditReferral(refId, member) {
+  refId = String(refId || "");
+  if (!refId || refId === UID) return;
+
+  let guard;
+  try {
+    guard = await db.ref("users/" + UID + "/refCredited").transaction(c => {
+      if (c === true) return;
+      return true;
+    });
+  } catch (e) { return; }
+  if (!guard || !guard.committed) return;
+
+  const bonus = num(CFG.refReward, 0);
+
+  let ok = false;
+  try {
+    const res = await db.ref("users/" + refId).transaction(u => {
+      if (!u) {
+        u = {
+          uid: String(refId), name: "User", username: "", photo: "",
+          balance: 0, totalEarned: 0, refCount: 0, refEarned: 0,
+          tasks: {}, microSubs: {}, ads: {},
+          createdAt: Date.now()
+        };
+      }
+      u.refCount = num(u.refCount) + 1;
+      u.refEarned = r4(num(u.refEarned) + bonus);
+      u.balance = r4(num(u.balance) + bonus);
+      u.totalEarned = r4(num(u.totalEarned) + bonus);
+      return u;
+    });
+    ok = !!(res && res.committed);
+  } catch (e) { ok = false; }
+
+  if (!ok) {
+    try { await db.ref("users/" + UID + "/refCredited").remove(); } catch (e) {}
+    return;
+  }
+
+  try {
+    await db.ref("referrals/" + refId + "/" + UID).set({
+      uid: UID,
+      name: member.name || "User",
+      username: member.username || "",
+      photo: member.photo || "",
+      bonus: bonus,
+      at: Date.now()
+    });
+  } catch (e) {}
+
+  try {
+    await db.ref("users/" + refId + "/history").push({
+      type: "referral",
+      note: "রেফারেল বোনাস — " + (member.name || "User"),
+      amount: bonus, status: "done", time: Date.now()
+    });
+  } catch (e) {}
+
+  leadAt = 0;
+  notifyReferrer(refId, member, bonus);
+}
+
+function startRefWatch(tgUser) {
+  if (refWatchTimer) { clearInterval(refWatchTimer); refWatchTimer = null; }
+  refWatchTries = 0;
+
+  refWatchTimer = setInterval(async () => {
+    refWatchTries++;
+    if (refWatchTries > 20) { clearInterval(refWatchTimer); refWatchTimer = null; return; }
+    if (!U || !UID) return;
+    if (U.refCredited === true) {
+      clearInterval(refWatchTimer); refWatchTimer = null;
+      clearStoredRef();
+      return;
+    }
+    if (gateOn() && (GATE_DONE !== true || U.joinedVerified !== true)) return;
+    if (!U.refBy) {
+      const r = startParam();
+      if (r && r !== UID) {
+        try { await db.ref("users/" + UID + "/refBy").set(String(r)); } catch (e) {}
+      }
+    }
+    await maybeCreditReferral(tgUser);
+  }, 5000);
+}
+
+async function notifyReferrer(refId, member, bonus) {
+  const tk = notifyToken();
+  if (!tk) return;
+
+  const nm = member.name || "User";
+  const un = String(member.username || "").replace(/^@/, "");
+  const nameLine = un
+    ? '<a href="https://t.me/' + esc(un) + '">' + esc(nm) + "</a>"
+    : '<a href="tg://user?id=' + esc(member.uid) + '">' + esc(nm) + "</a>";
+
+  const text =
+    "🎉 <b>নতুন রেফারেল</b>\n\n" +
+    "🎉 আপনার রেফার লিংকে নতুন ইউজার জয়েন করছে ✨\n\n" +
+    "🆔 <b>ইউজার আইডি:</b> <code>" + esc(member.uid) + "</code>\n" +
+    "✨ <b>ইউজার নেম:</b> " + nameLine + "\n" +
+    "💰 <b>রেফার বোনাস:</b> " + esc(money(bonus)) + "\n\n" +
+    "💼 ব্যালেন্সে যোগ হয়েছে";
+
+  try {
+    await fetch("https://api.telegram.org/bot" + tk + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: String(refId), text: text,
+        parse_mode: "HTML", disable_web_page_preview: true
+      })
+    });
+  } catch (e) {}
+}
+
+/* ============================================================
+   RENDER MAIN
+   ============================================================ */
+function renderAll() {
+  if (!U) return;
+  const s = sym();
+
+  $("appName").textContent = CFG.appName || "𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!";
+  $("userHandle").textContent = U.username ? "@" + U.username : "ID " + UID;
+
+  const av = $("hAvatar");
+  if (U.photo) av.innerHTML = '<img src="' + esc(U.photo) + '" alt="">';
+  else av.textContent = String(U.name || "U").charAt(0).toUpperCase();
+
+  $("sym1").textContent = s;
+  $("sym2").textContent = s;
+  $("refSym").textContent = s;
+
+  $("balVal").textContent = fmt(U.balance);
+  $("earnVal").textContent = fmt(U.totalEarned);
+  $("refVal").textContent = num(U.refCount);
+  $("taskVal").textContent = doneTaskCount();
+
+  $("wBal").textContent = fmt(U.balance);
+  $("wRefs").textContent = num(U.refCount);
+  $("wMin").textContent = money(CFG.minWithdraw);
+  $("wPend").textContent = HISTORY.filter(h =>
+    String(h.type) === "withdraw" && String(h.status) === "pending").length;
+
+  $("refPerTxt").textContent = fmt(CFG.refReward);
+  $("teamRefs").textContent = num(U.refCount);
+  $("teamEarned").textContent = money(U.refEarned);
+  $("teamPer").textContent = money(CFG.refReward);
+
+  $("qsRefBonus").textContent = money(CFG.refReward);
+  $("qsMinWd").textContent = money(CFG.minWithdraw);
+  $("qsRefs").textContent = num(U.refCount);
+
+  const rules = String(CFG.refRules || "").trim();
+  $("refRulesBox").classList.toggle("hide", !rules);
+  $("refRulesText").textContent = rules;
+
+  $("refLink").value = refShareLink() || "বট ইউজারনেম সেট করা হয়নি";
+
+  $("warnText").textContent = CFG.warnText || "";
+  $("warnBox").classList.toggle("hide", !String(CFG.warnText || "").trim());
+
+  $("wNote").innerHTML =
+    "সর্বনিম্ন <b>" + money(CFG.minWithdraw) + "</b>" +
+    (num(CFG.maxWithdraw, 0) > 0 ? " · সর্বোচ্চ <b>" + money(CFG.maxWithdraw) + "</b>" : "") +
+    " · " + esc(CFG.withdrawNote || "");
+}
+
+function refShareLink() {
+  const b = botName();
+  if (!b || !UID) return "";
+  return "https://t.me/" + b + "/" + appSlug() + "?startapp=" + UID;
+}
+
+function doneTaskCount() {
+  let n = Object.keys((U && U.tasks) || {}).length;
+  Object.keys(MICROSUBS || {}).forEach(k => {
+    const st = MICROSUBS[k];
+    const s = typeof st === "string" ? st : (st && st.status);
+    if (s === "approved") n++;
+  });
+  return n;
+}
+
+/* ============================================================
+   LEADERBOARD
+   ============================================================ */
+async function loadLeader(force) {
+  const box = $("leadList");
+  if (!box) return;
+  if (!force && LEAD.length && (Date.now() - leadAt) < 60000) { drawLeader(); return; }
+
+  box.innerHTML = '<div class="card"><div class="empty">' +
+    '<i class="fa-solid fa-spinner fa-spin"></i>লোড হচ্ছে…</div></div>';
+
+  let arr = [];
+  try {
+    const q = await db.ref("users").orderByChild("refCount").limitToLast(25).once("value");
+    q.forEach(c => {
+      const v = c.val() || {};
+      arr.push({ uid: c.key, name: v.name || "User", photo: v.photo || "",
+        refs: num(v.refCount), income: num(v.totalEarned) });
+    });
+  } catch (e) { arr = []; }
+
+  if (arr.length < 25) {
+    try {
+      const s = await db.ref("users").once("value");
+      const seen = {};
+      arr.forEach(x => { seen[x.uid] = true; });
+      s.forEach(c => {
+        if (seen[c.key]) return;
+        const v = c.val() || {};
+        arr.push({ uid: c.key, name: v.name || "User", photo: v.photo || "",
+          refs: num(v.refCount), income: num(v.totalEarned) });
+      });
+    } catch (e) {}
+  }
+
+  arr.sort((a, b) => (b.refs - a.refs) || (b.income - a.income));
+  LEAD = arr.slice(0, 25);
+  leadAt = Date.now();
+  drawLeader();
+}
+
+function drawLeader() {
+  const box = $("leadList");
+  if (!box) return;
+  if (!LEAD.length) {
+    box.innerHTML = '<div class="card"><div class="empty">' +
+      '<i class="fa-solid fa-trophy"></i>এখনো কোনো তথ্য নেই</div></div>';
+    return;
+  }
+  box.innerHTML = LEAD.map((x, i) => {
+    const rank = i + 1;
+    const rc = rank === 1 ? " r1" : (rank === 2 ? " r2" : (rank === 3 ? " r3" : ""));
+    const me = String(x.uid) === String(UID);
+    const av = x.photo
+      ? '<img src="' + esc(x.photo) + '" alt="">'
+      : esc(String(x.name || "U").charAt(0).toUpperCase());
+    return '<div class="lrow' + (me ? " me" : "") + '">' +
+      '<div class="lrank' + rc + '">' + rank + "</div>" +
+      '<div class="lav">' + av + "</div>" +
+      '<div class="lmid">' +
+        '<div class="ln">' + esc(x.name || "User") +
+          (me ? '<span class="ltag">আপনি</span>' : "") + "</div>" +
+        '<div class="ls2">ID ' + esc(x.uid) + "</div>" +
+      "</div>" +
+      '<div class="lright">' +
+        '<div class="lrefs">👥 ' + x.refs + "</div>" +
+        '<div class="linc">' + money(x.income) + "</div>" +
+      "</div></div>";
+  }).join("");
+}
+
+/* ============================================================
+   PROFILE
+   ============================================================ */
+function renderProfile() {
+  if (!U) return;
+
+  const av = $("profAvatar");
+  if (U.photo) av.innerHTML = '<img src="' + esc(U.photo) + '" alt="">';
+  else av.textContent = String(U.name || "U").charAt(0).toUpperCase();
+
+  $("profName").textContent = U.name || "User";
+  $("profId").textContent = "ID: " + UID;
+
+  $("pBal").textContent = money(U.balance);
+  $("pEarn").textContent = money(U.totalEarned);
+  $("pRefs").textContent = num(U.refCount);
+  $("pTasks").textContent = doneTaskCount();
+
+  $("pUser").textContent = U.username ? "@" + U.username : "সেট করা নেই";
+  $("pUid").textContent = UID;
+
+  const d = new Date(num(U.createdAt));
+  $("pJoined").textContent = isNaN(d.getTime()) ? "—"
+    : d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+  const pm = TASKLOG.filter(t => t && t.type === "micro" && String(t.status) === "pending").length;
+  $("pMicro").textContent = pm + " টি";
+}
+
+/* ============================================================
+   TEAM
+   ============================================================ */
+function renderRefList() {
+  const box = $("refList");
+  $("refCnt").textContent = REFS.length;
+
+  if (!REFS.length) {
+    box.innerHTML = '<div class="card"><div class="empty">' +
+      '<i class="fa-solid fa-user-group"></i>এখনো কোনো রেফারেল নেই</div></div>';
+    return;
+  }
+
+  box.innerHTML = REFS.map(r => {
+    const nm = r.name || "User";
+    const av = r.photo
+      ? '<img src="' + esc(r.photo) + '" alt="">'
+      : esc(String(nm).charAt(0).toUpperCase());
+    return '<div class="refrow">' +
+      '<div class="refav">' + av + "</div>" +
+      '<div class="refmid">' +
+        '<div class="refname">' + esc(nm) + "</div>" +
+        '<div class="refdate">ID ' + esc(r.uid) + " · " + dt(r.at) + "</div>" +
+      "</div>" +
+      '<div class="refamt2">+' + money(r.bonus != null ? r.bonus : CFG.refReward) + "</div>" +
+    "</div>";
+  }).join("");
+}
+
+/* ============================================================
+   TASKS + LIMITS
+   ============================================================ */
+function tasksList() {
+  return (CFG.tasks || []).filter(t =>
+    t && t.title && String(t.active) !== "false" && String(t.deleted) !== "true");
+}
+function taskLimit(t) { return Math.max(0, num(t && t.limit, 0)); }
+function taskDoneUsers(id) { return Object.keys((TASKCOUNTS || {})[id] || {}).length; }
+function taskFull(t) {
+  const lim = taskLimit(t);
+  if (!lim) return false;
+  return taskDoneUsers(t.id) >= lim;
+}
+
+async function markTaskDone(taskId) {
+  if (!taskId || !UID) return;
+  try {
+    await db.ref("taskCounts/" + taskId + "/" + UID).transaction(cur => {
+      if (cur) return;
+      return Date.now();
+    });
+  } catch (e) {}
+}
+
+function progressHtml(t) {
+  const lim = taskLimit(t);
+  const done = taskDoneUsers(t.id);
+
+  if (!lim) {
+    return '<div class="tprog">' +
+      '<div class="tprog-l">' +
+        '<span class="isoft"><i class="fa-solid fa-users"></i> ' + done + ' জন করেছে</span>' +
+        '<span class="ifree">আনলিমিটেড</span>' +
+      '</div></div>';
+  }
+
+  const left = Math.max(0, lim - done);
+  const pct = Math.min(100, Math.round((done / lim) * 100));
+  const cls = left <= 0 ? " full" : (left <= Math.max(1, Math.round(lim * 0.2)) ? " hot" : "");
+  const leftCls = left <= 0 ? "ifull" : "ileft";
+  const leftTxt = left <= 0 ? "স্লট শেষ" : left + " জন বাকি";
+
+  return '<div class="tprog">' +
+    '<div class="tprog-l">' +
+      '<span class="isoft"><i class="fa-solid fa-users"></i> ' + done + '/' + lim + ' জন করেছে</span>' +
+      '<span class="' + leftCls + '">' + leftTxt + '</span>' +
+    '</div>' +
+    '<div class="tprog-b"><div class="tprog-f' + cls + '" style="width:' + pct + '%"></div></div>' +
+  '</div>';
+}
+
+function tgDone(t) {
+  const ts = num(((U && U.tasks) || {})[t.id], 0);
+  if (!ts) return false;
+  if (String(t.repeat) === "daily") return (Date.now() - ts) < 86400000;
+  return true;
+}
+function microState(t) {
+  const st = MICROSUBS[t.id];
+  if (!st) return "";
+  return typeof st === "string" ? st : String(st.status || "");
+}
+function microReason(t) {
+  const st = MICROSUBS[t.id];
+  if (!st || typeof st === "string") return "";
+  return String(st.reason || "");
+}
+function isDone(t) {
+  if (t.type === "micro") {
+    const s = microState(t);
+    return s === "pending" || s === "approved";
+  }
+  return tgDone(t);
+}
+
+document.querySelectorAll("#taskPills .pillf").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#taskPills .pillf").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    FILTER = b.getAttribute("data-f");
+    renderTasks();
+    haptic("light");
+  });
+});
+
+function renderTasks() {
+  const box = $("taskList");
+  const hist = $("taskHist");
+  if (!box) return;
+
+  const isHist = FILTER === "history";
+  box.classList.toggle("hide", isHist);
+  hist.classList.toggle("hide", !isHist);
+
+  if (isHist) { renderTaskHistory(true); return; }
+
+  let list = tasksList();
+  if (FILTER === "telegram") list = list.filter(t => t.type === "telegram");
+  else if (FILTER === "micro") list = list.filter(t => t.type === "micro");
+  else if (FILTER === "social") list = list.filter(t => t.type === "social");
+  list = list.filter(t => !isDone(t));
+
+  if (!list.length) {
+    const m = FILTER === "micro"
+      ? "এই মুহূর্তে কোনো মাইক্রো টাস্ক নেই"
+      : "এই ক্যাটাগরিতে কোনো টাস্ক নেই";
+    box.innerHTML = '<div class="card"><div class="empty">' +
+      '<i class="fa-solid fa-inbox"></i>' + m + "</div></div>";
+    return;
+  }
+
+  if (FILTER === "micro") {
+    box.innerHTML = list.map((t, i) => microCard(t, i + 1)).join("");
+  } else {
+    box.innerHTML = list.map(t => taskCard(t)).join("");
+  }
+}
+
+function taskCard(t) {
+  const isTg = t.type === "telegram";
+  const type = isTg ? "tg" : "so";
+  const done = tgDone(t);
+  const full = taskFull(t);
+
+  const icon = t.image
+    ? '<img src="' + esc(t.image) + '" alt="">'
+    : '<i class="fa-solid fa-' + (isTg ? "telegram" : "globe") + '"></i>';
+
+  let foot = "";
+  if (full) {
+    foot = '<span class="tbtn full"><i class="fa-solid fa-lock"></i> স্লট শেষ</span>';
+  } else if (isTg) {
+    foot =
+      '<button class="tbtn ghost" onclick="openTaskLink(\'' + esc(t.id) + '\')">' +
+        '<i class="fa-brands fa-telegram"></i> জয়েন করুন</button>' +
+      '<div class="grow"></div>' +
+      '<button class="tbtn" onclick="claimTelegram(\'' + esc(t.id) + '\')">' +
+        '<i class="fa-solid fa-gift"></i> বোনাস নিন</button>';
+  } else {
+    foot = '<button class="tbtn green" id="sbtn-' + esc(t.id) +
+      '" onclick="startSocial(\'' + esc(t.id) + '\')">' +
+      '<i class="fa-solid fa-play"></i> শুরু করুন</button>';
+  }
+
+  return '<div class="tcard ' + type + (done ? " done" : "") + '">' +
+    '<div class="thead">' +
+      '<div class="tico ' + type + '">' + icon + "</div>" +
+      '<div class="tmid">' +
+        '<div class="ttl">' + esc(t.title) + "</div>" +
+        '<div class="tsub">' +
+          '<span class="tagf ' + type + '">' + (isTg ? "টেলিগ্রাম" : "সোশ্যাল") + "</span>" +
+          '<span class="rw">+' + money(t.reward) + "</span>" +
+        "</div>" +
+      "</div>" +
+    "</div>" +
+    (t.desc ? '<div class="tdesc">' + esc(t.desc) + "</div>" : "") +
+    progressHtml(t) +
+    '<div class="tfoot">' + foot + "</div>" +
+  "</div>";
+}
+
+function microCard(t, serial) {
+  const st = microState(t);
+  const need = Math.max(1, num(t.screenshots, 1));
+  const full = taskFull(t);
+
+  const thumb = t.image
+    ? '<img src="' + esc(t.image) + '" alt="">' +
+      '<span class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>'
+    : '<div class="ph"><i class="fa-solid fa-clipboard-list"></i></div>';
+
+  let foot = "";
+  if (st === "pending") {
+    foot = '<span class="mc-state" style="background:rgba(251,191,36,.16);color:var(--gold);border:1px solid rgba(251,191,36,.3)">' +
+      '<i class="fa-solid fa-hourglass-half"></i> রিভিউতে আছে</span>';
+  } else if (st === "approved") {
+    foot = '<span class="mc-state" style="background:rgba(52,211,153,.16);color:var(--green);border:1px solid rgba(52,211,153,.3)">' +
+      '<i class="fa-solid fa-check"></i> অনুমোদিত</span>';
+  } else if (full) {
+    foot = '<span class="mc-state" style="background:rgba(251,113,133,.14);color:var(--red);border:1px solid rgba(251,113,133,.28)">' +
+      '<i class="fa-solid fa-lock"></i> স্লট শেষ</span>';
+  } else {
+    foot = '<button class="mc-job" onclick="openMicro(\'' + esc(t.id) + '\')">' +
+      '<i class="fa-solid fa-play"></i> Job Visit</button>';
+  }
+
+  const reason = (st === "rejected" && microReason(t))
+    ? '<div class="reason" style="margin:0 13px 11px">কারণ: ' + esc(microReason(t)) + "</div>" : "";
+
+  return '<div class="microcard">' +
+    '<div class="mc-top">' +
+      '<div class="mc-thumb" ' + (t.image ? 'onclick="viewImage(\'' + esc(t.image) + '\')"' : '') + '>' +
+        thumb +
+      "</div>" +
+      '<div class="mc-mid">' +
+        '<div class="mc-serial"><i class="fa-solid fa-hashtag"></i> টাস্ক ' + serial + "</div>" +
+        '<div class="mc-title">' + esc(t.title) + "</div>" +
+        (t.desc ? '<div class="mc-desc">' + esc(t.desc) + "</div>" : "") +
+        '<div class="mc-reward">+' + money(t.reward) +
+          '<span class="shots"><i class="fa-solid fa-image"></i> ' + need + " স্ক্রিনশট</span>" +
+        "</div>" +
+      "</div>" +
+    "</div>" +
+    '<div class="mc-prog">' + progressHtml(t) + "</div>" +
+    reason +
+    '<div class="mc-foot">' + foot + "</div>" +
+  "</div>";
+}
+
+function findTask(id) { return (CFG.tasks || []).find(t => t.id === id); }
+
+function openTaskLink(id) {
+  const t = findTask(id);
+  if (!t) return;
+  const url = t.url || (t.chatId ? "https://t.me/" + String(t.chatId).replace(/^@/, "") : "");
+  if (!url) return toast("লিঙ্ক সেট করা নেই", "err");
+  openTg(url);
+}
+
+async function claimTelegram(id) {
+  if (!U) return;
+  const t = findTask(id);
+  if (!t) return;
+  if (tgDone(t)) return toast("আগেই সম্পন্ন করেছেন");
+  if (taskFull(t)) return toast("এই টাস্কের স্লট শেষ", "err");
+
+  const chat = String(t.chatId || "").trim();
+  if (!chat) return toast("চ্যানেল আইডি সেট করা হয়নি", "err");
+
+  mini(true);
+  const joined = await isMemberStrict(chanChatId({ chatId: chat, link: chat }), UID);
+  mini(false);
+
+  if (!joined) {
+    haptic("err");
+    return toast("❗ আগে চ্যানেলে জয়েন করুন, তারপর বোনাস নিন", "err");
+  }
+
+  mini(true);
+  try {
+    const res = await db.ref("users/" + UID + "/tasks/" + id).transaction(cur => {
+      const now = Date.now();
+      if (cur) {
+        if (String(t.repeat) === "daily" && (now - num(cur)) >= 86400000) return now;
+        return;
+      }
+      return now;
+    });
+    if (!res || !res.committed) { mini(false); return toast("আগেই সম্পন্ন করেছেন", "err"); }
+
+    await addReward(t, "telegram");
+    await markTaskDone(t.id);
+
+    mini(false);
+    toast("+" + money(t.reward) + " যোগ হয়েছে", "ok");
+    haptic("ok");
+    renderTasks(); renderTaskHistory();
+  } catch (e) {
+    mini(false);
+    toast("সমস্যা হয়েছে", "err");
+  }
+}
+
+const socialTimers = {};
+
+function startSocial(id) {
+  const t = findTask(id);
+  if (!t) return;
+  if (taskFull(t)) return toast("এই টাস্কের স্লট শেষ", "err");
+  if (t.url) openLink(t.url);
+  haptic("light");
+
+  const btn = $("sbtn-" + id);
+  if (!btn) return;
+
+  let left = Math.max(3, num(t.wait, 10));
+  btn.className = "tbtn wait";
+  btn.textContent = left + "s অপেক্ষা করুন";
+
+  clearInterval(socialTimers[id]);
+  socialTimers[id] = setInterval(() => {
+    left--;
+    if (left <= 0) {
+      clearInterval(socialTimers[id]);
+      btn.className = "tbtn green";
+      btn.textContent = "বোনাস নিন";
+      btn.onclick = () => claimSocial(id);
+    } else {
+      btn.textContent = left + "s অপেক্ষা করুন";
+    }
+  }, 1000);
+}
+
+async function claimSocial(id) {
+  const t = findTask(id);
+  if (!t || !U) return;
+  if (tgDone(t)) return toast("আগেই সম্পন্ন করেছেন");
+  if (taskFull(t)) return toast("এই টাস্কের স্লট শেষ", "err");
+
+  mini(true);
+  try {
+    const res = await db.ref("users/" + UID + "/tasks/" + id).transaction(cur => {
+      const now = Date.now();
+      if (cur) {
+        if (String(t.repeat) === "daily" && (now - num(cur)) >= 86400000) return now;
+        return;
+      }
+      return now;
+    });
+    if (!res || !res.committed) { mini(false); return toast("আগেই সম্পন্ন করেছেন", "err"); }
+
+    await addReward(t, "social");
+    await markTaskDone(t.id);
+
+    mini(false);
+    toast("+" + money(t.reward) + " যোগ হয়েছে", "ok");
+    haptic("ok");
+    renderTasks(); renderTaskHistory();
+  } catch (e) {
+    mini(false);
+    toast("সমস্যা হয়েছে", "err");
+  }
+}
+
+async function addReward(t, type) {
+  const reward = num(t.reward, 0);
+  await db.ref("users/" + UID).transaction(u => {
+    if (!u) return u;
+    u.balance = r4(num(u.balance) + reward);
+    u.totalEarned = r4(num(u.totalEarned) + reward);
+    return u;
+  });
+
+  try {
+    await db.ref("users/" + UID + "/history").push({
+      type: "task", note: t.title || "টাস্ক",
+      amount: reward, status: "done", time: Date.now()
+    });
+  } catch (e) {}
+
+  try {
+    await db.ref("users/" + UID + "/taskLog").push({
+      taskId: t.id, title: t.title || "টাস্ক",
+      type: type || t.type || "telegram",
+      reward: reward, status: "done", time: Date.now()
+    });
+  } catch (e) {}
+}
+
+/* ============================================================
+   MICRO DETAIL
+   ============================================================ */
+function openMicro(id) {
+  const t = findTask(id);
+  if (!t) return;
+  if (microState(t) === "pending") return toast("আপনার জমা রিভিউতে আছে");
+  if (microState(t) === "approved") return toast("আগেই অনুমোদিত হয়েছে");
+  if (taskFull(t)) return toast("এই টাস্কের স্লট শেষ", "err");
+
+  microTask = id;
+  microPhotos = [];
+
+  $("mmTitle").textContent = t.title || "মাইক্রো টাস্ক";
+  $("mmSub").textContent = "+" + money(t.reward) + " · " +
+    Math.max(1, num(t.screenshots, 1)) + "টি স্ক্রিনশট";
+
+  const shot = $("mmshot");
+  if (t.image) {
+    $("mmImage").src = t.image;
+    shot.classList.remove("hide");
+  } else {
+    shot.classList.add("hide");
+    $("mmImage").removeAttribute("src");
+  }
+
+  $("mmDesc").textContent = t.desc || "নির্দেশনা অনুসরণ করে টাস্ক সম্পন্ন করুন।";
+
+  const url = t.url || (t.chatId ? "https://t.me/" + String(t.chatId).replace(/^@/, "") : "");
+  $("mmLinkBox").innerHTML = url
+    ? '<button class="primary" onclick="openLink(\'' + esc(url) +
+      '\')"><i class="fa-solid fa-arrow-up-right-from-square"></i> ভিজিট লিংক</button>'
+    : "";
+
+  const box = $("mmUpImgBox");
+  const upImg = String(CFG.uploadImage || "").trim();
+  if (upImg) {
+    $("mmUploadImg").src = upImg;
+    box.classList.remove("hide");
+  } else {
+    box.classList.add("hide");
+    $("mmUploadImg").removeAttribute("src");
+  }
+
+  const need = Math.max(1, num(t.screenshots, 1));
+  $("mmShotLabel").textContent = "স্ক্রিনশট (" + need + "টি)";
+
+  drawShots();
+  $("microModal").classList.add("on");
+}
+
+function closeMicro() { $("microModal").classList.remove("on"); }
+
+function viewTaskImage() {
+  if (!microTask) return;
+  const t = findTask(microTask);
+  if (t && t.image) viewImage(t.image);
+}
+function viewUploadImage() {
+  const upImg = String(CFG.uploadImage || "").trim();
+  if (upImg) viewImage(upImg);
+}
+
+function drawShots() {
+  const t = findTask(microTask);
+  const need = Math.max(1, num(t && t.screenshots, 1));
+  const grid = $("mmGrid");
+
+  let html = microPhotos.map((p, i) =>
+    '<div class="si"><img src="' + p + '" onclick="viewImage(this.src)" alt="">' +
+    '<button class="rm" onclick="removeShot(' + i + ')"><i class="fa-solid fa-xmark"></i></button></div>'
+  ).join("");
+
+  if (microPhotos.length < need) {
+    html += '<div class="si add" onclick="document.getElementById(\'mmFile\').click()">' +
+      '<i class="fa-solid fa-plus"></i></div>';
+  }
+  grid.innerHTML = html;
+
+  $("mmCount").textContent = microPhotos.length + "/" + need;
+  $("mmSubmit").disabled = microPhotos.length < need;
+}
+function removeShot(i) { microPhotos.splice(i, 1); drawShots(); }
+
+function compressImg(file, cb) {
+  const maxW = 1000, startQ = 0.85, MIN_Q = 0.6, MAX_LEN = 340000;
+  let url = "";
+  try { url = URL.createObjectURL(file); } catch (e) { url = ""; }
+  const img = new Image();
+  img.onload = () => {
+    let w = img.width, h = img.height;
+    if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+    const cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    const cx = cv.getContext("2d", { alpha: false });
+    try {
+      cx.imageSmoothingEnabled = true;
+      cx.imageSmoothingQuality = "high";
+    } catch (e) {}
+    cx.drawImage(img, 0, 0, w, h);
+    try { URL.revokeObjectURL(url); } catch (e) {}
+    let q = startQ, out = "";
+    try { out = cv.toDataURL("image/jpeg", q); } catch (e) { out = ""; }
+    let guard = 0;
+    while (out.length > MAX_LEN && q > MIN_Q && guard < 10) {
+      q -= 0.07; guard++;
+      try { out = cv.toDataURL("image/jpeg", q); } catch (e) { break; }
+    }
+    cb(out || null);
+  };
+  img.onerror = () => { try { URL.revokeObjectURL(url); } catch (e) {} cb(null); };
+  if (url) img.src = url;
+  else {
+    const fr = new FileReader();
+    fr.onload = e => { img.src = e.target.result; };
+    fr.onerror = () => cb(null);
+    fr.readAsDataURL(file);
+  }
+}
+
+function pickShots(input) {
+  const t = findTask(microTask);
+  const need = Math.max(1, num(t && t.screenshots, 1));
+  const room = need - microPhotos.length;
+  const files = Array.prototype.slice.call(input.files || []).slice(0, Math.max(0, room));
+  if (!files.length) { input.value = ""; return; }
+
+  let left = files.length;
+  files.forEach(f => {
+    if (!f.type || f.type.indexOf("image/") !== 0) { left--; return; }
+    compressImg(f, url => {
+      if (url) microPhotos.push(url);
+      left--;
+      if (left <= 0) drawShots();
+    });
+  });
+  input.value = "";
+}
+
+async function submitMicro() {
+  const t = findTask(microTask);
+  if (!t || !U) return;
+
+  const need = Math.max(1, num(t.screenshots, 1));
+  if (microPhotos.length < need) return toast("সব ছবি দিন", "err");
+  if (taskFull(t)) return toast("এই টাস্কের স্লট শেষ", "err");
+
+  mini(true);
+  try {
+    const prev = MICROSUBS[t.id];
+    if (prev && typeof prev === "object" && prev.subId && prev.status !== "approved") {
+      try {
+        const pSnap = await db.ref("microSubmissions/" + prev.subId + "/status").once("value");
+        if (String(pSnap.val() || "") !== "approved") {
+          await db.ref("microSubmissions/" + prev.subId).remove();
+        }
+      } catch (e) {}
+    }
+
+    const subRef = db.ref("microSubmissions").push();
+    await subRef.set({
+      id: subRef.key,
+      uid: UID,
+      name: U.name || "User",
+      username: U.username || "",
+      photo: U.photo || "",
+      taskId: t.id,
+      taskTitle: t.title || "",
+      taskDesc: t.desc || "",
+      reward: num(t.reward, 0),
+      proofs: microPhotos.slice(0, need),
+      status: "pending",
+      paid: false,
+      reason: "",
+      time: Date.now(),
+      ts: Date.now()
+    });
+
+    await db.ref("users/" + UID + "/microSubs/" + t.id).set({
+      subId: subRef.key, status: "pending", reason: "", time: Date.now()
+    });
+
+    await db.ref("users/" + UID + "/taskLog").push({
+      taskId: t.id, title: t.title || "মাইক্রো টাস্ক",
+      type: "micro", reward: num(t.reward, 0),
+      status: "pending", subId: subRef.key, time: Date.now()
+    });
+
+    mini(false);
+    closeMicro();
+    toast("সাবমিট হয়েছে — অ্যাডমিন যাচাই করবে", "ok");
+    haptic("ok");
+    renderTasks(); renderTaskHistory(); renderProfile();
+  } catch (e) {
+    mini(false);
+    toast("জমা দিতে সমস্যা হয়েছে", "err");
+  }
+}
+
+/* ============================================================
+   TASK HISTORY
+   ============================================================ */
+function taskHistHtml() {
+  const items = TASKLOG.filter(x => x && x.title);
+  if (!items.length) {
+    return '<div class="card"><div class="empty">' +
+      '<i class="fa-solid fa-hourglass-half"></i>এখনো কোনো সাবমিশন নেই</div></div>';
+  }
+  return items.map(x => {
+    const st = String(x.status || "pending").toLowerCase();
+    const cls = st === "pending" ? "pending" : (st === "rejected" ? "rejected" : "done");
+    const label = st === "pending" ? "রিভিউতে" : (st === "rejected" ? "বাতিল" : "সম্পন্ন");
+    const typeLbl = x.type === "micro" ? "মাইক্রো" : (x.type === "social" ? "সোশ্যাল" : "টেলিগ্রাম");
+    const ico = x.type === "micro" ? "clipboard-list" : (x.type === "social" ? "globe" : "telegram");
+    const reason = (st === "rejected" && x.reason)
+      ? '<div class="hreason">কারণ: ' + esc(x.reason) + "</div>" : "";
+
+    return '<div class="hrow ' + cls + '">' +
+      '<div class="hico"><i class="fa-solid fa-' + ico + '"></i></div>' +
+      '<div class="hmid">' +
+        '<div class="ht">' + esc(x.title) +
+          '<span class="hstat ' + cls + '">' + label + "</span></div>" +
+        '<div class="hd">' + typeLbl + " · " + dt(x.time) + "</div>" +
+        reason +
+      "</div>" +
+      '<div class="hamt in">+' + money(x.reward) + "</div>" +
+    "</div>";
+  }).join("");
+}
+
+function renderTaskHistory(inPage) {
+  if (inPage) {
+    const box = $("taskHist");
+    if (box) box.innerHTML = taskHistHtml();
+  }
+  const hbox = $("histTasks");
+  if (hbox) hbox.innerHTML = taskHistHtml();
+}
+
+/* ============================================================
+   HISTORY
+   ============================================================ */
+const HLABEL = {
+  withdraw: "উত্তোলন", referral: "রেফারেল বোনাস", task: "টাস্ক বোনাস",
+  micro: "মাইক্রো টাস্ক", ad: "অ্যাড বোনাস", bonus: "বোনাস",
+  refund: "ফেরত", adjust: "সমন্বয়"
+};
+
+function rowHist(h) {
+  const st = String(h.status || "done").toLowerCase();
+  const cls = st === "pending" ? "pending" : (st === "rejected" ? "rejected" : "done");
+  const out = String(h.type) === "withdraw";
+
+  const ico = out ? "arrow-up-right-from-square"
+    : (String(h.type) === "referral" ? "user-plus"
+      : (String(h.type) === "ad" ? "play"
+        : (String(h.type) === "refund" ? "rotate-left"
+          : (String(h.type) === "adjust" ? "sliders" : "gift"))));
+
+  const amtCls = out ? (st === "pending" ? "pend" : "out") : "in";
+  const sign = out ? "−" : "+";
+  const badge = st === "pending" ? '<span class="hstat pending">পেন্ডিং</span>'
+    : st === "rejected" ? '<span class="hstat rejected">বাতিল</span>'
+    : '<span class="hstat done">পেইড</span>';
+
+  const reason = (st === "rejected" && h.reason)
+    ? '<div class="hreason">কারণ: ' + esc(h.reason) + "</div>" : "";
+
+  return '<div class="hrow ' + cls + '">' +
+    '<div class="hico"><i class="fa-solid fa-' + ico + '"></i></div>' +
+    '<div class="hmid">' +
+      '<div class="ht">' + esc(HLABEL[h.type] || h.note || "লেনদেন") + badge + "</div>" +
+      '<div class="hd">' + dt(h.time) + (h.note ? " · " + esc(h.note) : "") + "</div>" +
+      reason +
+    "</div>" +
+    '<div class="hamt ' + amtCls + '">' + sign + money(h.amount) + "</div>" +
+  "</div>";
+}
+
+function renderHistory() {
+  const full = $("histFull");
+  if (!full) return;
+  full.innerHTML = HISTORY.length
+    ? HISTORY.map(h => rowHist(h)).join("")
+    : '<div class="card"><div class="empty">' +
+      '<i class="fa-solid fa-receipt"></i>এখনো কোনো লেনদেন নেই</div></div>';
+}
+
+function renderWalletHistory() {
+  const box = $("wdHist");
+  if (!box) return;
+
+  const list = HISTORY.filter(h => String(h.type) === "withdraw");
+  $("wdCnt").textContent = list.length;
+
+  if (!list.length) {
+    box.innerHTML = '<div class="card"><div class="empty">' +
+      '<i class="fa-solid fa-receipt"></i>এখনো কোনো উত্তোলন নেই</div></div>';
+    return;
+  }
+
+  box.innerHTML = list.map(h => rowHist(h)).join("");
+}
+
+/* ============================================================
+   HEALERS
+   ============================================================ */
+async function healWithdrawals() {
+  if (!UID) return;
+  const pend = HISTORY.filter(h =>
+    String(h.type) === "withdraw" && String(h.status) === "pending" && h.wid);
+
+  for (const h of pend) {
+    try {
+      const snap = await db.ref("withdrawals/" + h.wid).once("value");
+      if (!snap.exists()) {
+        await db.ref("users/" + UID + "/history/" + h.key)
+          .update({ status: "rejected", reason: "রিকোয়েস্ট বাতিল হয়েছে" });
+        continue;
+      }
+      const w = snap.val() || {};
+      const st = String(w.status || "").toLowerCase();
+      if (st === "approved" || st === "paid") {
+        await db.ref("users/" + UID + "/history/" + h.key)
+          .update({ status: "done", reason: "" });
+      } else if (st === "rejected") {
+        await db.ref("users/" + UID + "/history/" + h.key)
+          .update({ status: "rejected", reason: String(w.reason || "নিয়ম লঙ্ঘন") });
+      }
+    } catch (e) {}
+  }
+}
+
+async function healMicro() {
+  if (!UID) return;
+
+  const keys = Object.keys(MICROSUBS || {});
+  for (const taskId of keys) {
+    const st = MICROSUBS[taskId];
+    if (!st || typeof st === "string") continue;
+    const stt = String(st.status || "");
+    if (stt === "approved") continue;
+    const subId = st.subId;
+    if (!subId) continue;
+    try {
+      const snap = await db.ref("microSubmissions/" + subId + "/status").once("value");
+      const sv = snap.val();
+      if (!snap.exists() || sv === null) {
+        await db.ref("users/" + UID + "/microSubs/" + taskId).remove();
+        await clearTaskLogBySub(subId);
+      } else if (stt === "pending" && sv === "rejected") {
+        await db.ref("users/" + UID + "/microSubs/" + taskId)
+          .update({ status: "rejected", reason: "" });
+      }
+    } catch (e) {}
+  }
+
+  const pend = TASKLOG.filter(x =>
+    x && x.type === "micro" && String(x.status) === "pending" && x.subId);
+
+  for (const x of pend) {
+    try {
+      const snap = await db.ref("microSubmissions/" + x.subId).once("value");
+      if (!snap.exists()) {
+        await db.ref("users/" + UID + "/taskLog/" + x.key).remove();
+        continue;
+      }
+      const s = snap.val() || {};
+      const st = String(s.status || "").toLowerCase();
+
+      if (st === "approved") {
+        const reward = num(s.reward, num(x.reward, 0));
+
+        await db.ref("users/" + UID + "/microSubs/" + x.taskId)
+          .update({ status: "approved", reason: "" });
+        await db.ref("users/" + UID + "/taskLog/" + x.key)
+          .update({ status: "done", reason: "" });
+
+        if (s.paid !== true) {
+          await db.ref("microSubmissions/" + x.subId).update({ paid: true });
+          await db.ref("users/" + UID).transaction(u => {
+            if (!u) return u;
+            u.balance = r4(num(u.balance) + reward);
+            u.totalEarned = r4(num(u.totalEarned) + reward);
+            return u;
+          });
+          try {
+            await db.ref("users/" + UID + "/history").push({
+              type: "micro",
+              note: (s.taskTitle || "মাইক্রো টাস্ক") + " অনুমোদিত",
+              amount: reward, status: "done", time: Date.now()
+            });
+          } catch (e) {}
+        }
+        await markTaskDone(x.taskId);
+      } else if (st === "rejected") {
+        const rsn = String(s.reason || "প্রুফ সঠিক নয়");
+        await db.ref("users/" + UID + "/microSubs/" + x.taskId)
+          .update({ status: "rejected", reason: rsn });
+        await db.ref("users/" + UID + "/taskLog/" + x.key)
+          .update({ status: "rejected", reason: rsn });
+      }
+    } catch (e) {}
+  }
+}
+
+async function clearTaskLogBySub(subId) {
+  try {
+    const entries = TASKLOG.filter(x => x && String(x.subId) === String(subId));
+    for (const e of entries) {
+      await db.ref("users/" + UID + "/taskLog/" + e.key).remove();
+    }
+  } catch (e) {}
+}
+
+/* ============================================================
+   WITHDRAW WIZARD
+   ============================================================ */
+function stepsList() {
+  let list = (CFG.withdrawSteps || []).slice();
+  list = list.map(s => ({ amount: r4(num(s.amount)), fee: r4(num(s.fee)) }))
+             .filter(s => s.amount > 0)
+             .sort((a, b) => a.amount - b.amount);
+  if (!list.length) list = DEF.withdrawSteps.slice();
+  return list;
+}
+
+function calcW(amount, fee) {
+  const a = r4(amount), f = r4(fee);
+  if (String(CFG.feeMode) === "add") {
+    return { amount: a, fee: f, total: r4(a + f), payout: a };
+  }
+  return { amount: a, fee: f, total: a, payout: Math.max(0, r4(a - f)) };
+}
+
+function methodByName(name) {
+  return (CFG.methods || []).find(m => m.name === name) || null;
+}
+
+function wizDot(n, label) {
+  const cls = wiz.step === n ? "on" : (wiz.step > n ? "ok" : "");
+  return '<div class="wdot ' + cls + '"><span>' +
+    (wiz.step > n ? '<i class="fa-solid fa-check" style="font-size:9px"></i>' : n) +
+    "</span><b>" + label + "</b></div>";
+}
+
+function renderWizard() {
+  const box = $("wizBox");
+  if (!box) return;
+
+  const step = wiz.step || 1;
+  const head = '<div class="wizhead">' + wizDot(1, "মেথড") +
+    '<div class="wline ' + (step > 1 ? "on" : "") + '"></div>' + wizDot(2, "পরিমাণ") +
+    '<div class="wline ' + (step > 2 ? "on" : "") + '"></div>' + wizDot(3, "নম্বর") + "</div>";
+
+  let body = "";
+
+  if (step === 1) {
+    const methods = CFG.methods || [];
+    if (!methods.length) {
+      box.innerHTML = head + '<div class="empty"><i class="fa-solid fa-credit-card"></i>' +
+        'এখনো কোনো পেমেন্ট মেথড নেই</div>';
+      return;
+    }
+    body = '<div class="mgrid">' + methods.map(m => {
+      const img = m.image
+        ? '<img src="' + esc(m.image) + '" alt="">'
+        : '<i class="fa-solid fa-credit-card"></i>';
+      return '<button class="mcard ' + (wiz.method === m.name ? "on" : "") + '" ' +
+        'onclick="wizPickMethod(\'' + esc(m.name) + '\')">' +
+        '<div class="mi">' + img + "</div><div>" + esc(m.name) + "</div></button>";
+    }).join("") + "</div>" +
+    '<button class="primary" style="margin-top:12px" onclick="wizNext()">' +
+      'পরবর্তী ধাপ <i class="fa-solid fa-arrow-right"></i></button>';
+  }
+
+  if (step === 2) {
+    const bal = r4(num(U && U.balance));
+    const md = wiz.method ? methodByName(wiz.method) : null;
+    const mMin = md ? num(md.min, 0) : 0;
+    const minAll = Math.max(num(CFG.minWithdraw, 0), mMin);
+    const maxAll = num(CFG.maxWithdraw, 0);
+
+    body = '<div class="wizbal"><span>আপনার ব্যালেন্স</span><b>' + money(bal) + "</b></div>" +
+      '<div class="stepbox2">' + stepsList().map((s, i) => {
+        const c = calcW(s.amount, s.fee);
+        const dis = c.total > bal || s.amount < minAll || (maxAll > 0 && s.amount > maxAll);
+        return '<button class="stepitem ' + (wiz.stepKey === i ? "on" : "") +
+          (dis ? " dis" : "") + '" ' + (dis ? "disabled" : "") +
+          ' onclick="wizPickStep(' + i + ')">' +
+          '<div class="samt num">' + money(s.amount) + "</div>" +
+          '<div class="sinfo"><div class="a">চার্জ ' + money(s.fee) + "</div>" +
+          '<div class="b">পাবেন ' + money(c.payout) + "</div></div>" +
+          '<div class="schk"><i class="fa-solid fa-check"></i></div>' +
+        "</button>";
+      }).join("") + "</div>" +
+      '<div style="display:flex;gap:8px;margin-top:12px">' +
+        '<button class="primary grey" style="flex:0 0 44%" onclick="wizBack()">' +
+          '<i class="fa-solid fa-arrow-left"></i> পেছনে</button>' +
+        '<button class="primary" style="flex:1" onclick="wizNext()">' +
+          'পরবর্তী <i class="fa-solid fa-arrow-right"></i></button>' +
+      "</div>";
+  }
+
+  if (step === 3) {
+    const list = stepsList();
+    const s = list[wiz.stepKey] || list[0];
+    const c = calcW(s.amount, s.fee);
+    const bal = r4(num(U && U.balance));
+    const md = wiz.method ? methodByName(wiz.method) : null;
+    const ph = (md && md.placeholder) || "01XXXXXXXXX";
+
+    body = '<div class="wizbal"><span>আপনার ব্যালেন্স</span><b>' + money(bal) + "</b></div>" +
+      '<div class="field"><label>পেমেন্ট নম্বর (' + esc(wiz.method || "") + ")</label>" +
+        '<input id="wizAcc" inputmode="numeric" placeholder="' + esc(ph) + '" ' +
+        'value="' + esc(wiz.account || "") + '" oninput="wiz.account=this.value"></div>' +
+      '<div class="wsum">' +
+        '<div class="sr"><span>উত্তোলন</span><b>' + money(c.amount) + "</b></div>" +
+        '<div class="sr"><span>চার্জ</span><b>' + money(c.fee) + "</b></div>" +
+        '<div class="sr tot"><span>' +
+          (String(CFG.feeMode) === "add" ? "মোট কাটবে" : "ব্যালেন্স থেকে কাটবে") +
+          "</span><b>" + money(c.total) + "</b></div>" +
+        '<div class="sr recv"><span>আপনি পাবেন</span><b>' + money(c.payout) + "</b></div>" +
+      "</div>" +
+      '<div style="display:flex;gap:8px">' +
+        '<button class="primary grey" style="flex:0 0 40%" onclick="wizBack()">' +
+          '<i class="fa-solid fa-arrow-left"></i> পেছনে</button>' +
+        '<button class="primary green" style="flex:1" id="wizSubmit" onclick="submitWithdraw()">' +
+          '<i class="fa-solid fa-paper-plane"></i> সাবমিট</button>' +
+      "</div>";
+  }
+
+  box.innerHTML = head + body;
+}
+
+function wizPickMethod(name) {
+  wiz.method = name;
+  wiz.stepKey = null;
+  renderWizard();
+  haptic("light");
+}
+
+function wizPickStep(i) {
+  const list = stepsList();
+  const s = list[i];
+  if (!s) return;
+  const c = calcW(s.amount, s.fee);
+  const bal = r4(num(U && U.balance));
+  if (c.total > bal) return toast("ব্যালেন্স কম", "err");
+  wiz.stepKey = i;
+  renderWizard();
+  haptic("light");
+}
+
+function wizNext() {
+  if (wiz.step === 1) {
+    if (!wiz.method) return toast("মেথড বাছুন", "err");
+    wiz.step = 2;
+  } else if (wiz.step === 2) {
+    if (wiz.stepKey === null) return toast("পরিমাণ বাছুন", "err");
+    wiz.step = 3;
+  }
+  renderWizard();
+  haptic("light");
+}
+function wizBack() {
+  if (wiz.step > 1) wiz.step--;
+  renderWizard();
+}
+
+function meetsTaskRequirement() {
+  const req = CFG.withdrawRequire || {};
+  if (req.enabled !== true) return { ok: true };
+
+  const need = num(req.minTasks, 0);
+  const ids = (req.taskIds || []).filter(Boolean);
+
+  if (ids.length) {
+    const missing = ids.filter(id => {
+      const t = findTask(id);
+      if (!t) return false;
+      if (t.type === "micro") return microState(t) !== "approved";
+      return !tgDone(t);
+    });
+    if (missing.length) {
+      return { ok: false, msg: "আগে নির্ধারিত " + missing.length + " টি টাস্ক সম্পন্ন করুন" };
+    }
+  }
+
+  if (need > 0) {
+    const done = doneTaskCount();
+    if (done < need) {
+      return { ok: false, msg: "কমপক্ষে " + need + " টি টাস্ক সম্পন্ন করতে হবে (আপনার " + done + ")" };
+    }
+  }
+  return { ok: true };
+}
+
+async function submitWithdraw() {
+  if (!U) return;
+
+  const list = stepsList();
+  const s = list[wiz.stepKey];
+  if (!s) return toast("পরিমাণ বাছুন", "err");
+
+  const accEl = $("wizAcc");
+  const acc = String((accEl ? accEl.value : wiz.account) || "").trim();
+  wiz.account = acc;
+
+  if (!wiz.method) { wiz.step = 1; renderWizard(); return toast("মেথড বাছুন", "err"); }
+  if (acc.replace(/\D/g, "").length < 6) return toast("সঠিক নম্বর দিন", "err");
+
+  const req = meetsTaskRequirement();
+  if (!req.ok) { haptic("err"); return toast(req.msg || "টাস্ক শর্ত পূরণ হয়নি", "err"); }
+
+  if (num(U.refCount) < num(CFG.minRefWithdraw, 0)) {
+    haptic("err");
+    return toast(num(CFG.minRefWithdraw) + " টি রেফার প্রয়োজন", "err");
+  }
+
+  const c = calcW(s.amount, s.fee);
+  if (c.total > r4(num(U.balance))) return toast("পর্যাপ্ত ব্যালেন্স নেই", "err");
+
+  const btn = $("wizSubmit");
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> পাঠানো হচ্ছে…'; }
+
+  mini(true);
+
+  let deducted = false;
+  try {
+    const res = await db.ref("users/" + UID + "/balance").transaction(b => {
+      const cur = num(b);
+      if (cur < c.total) return;
+      return r4(cur - c.total);
+    });
+    deducted = !!(res && res.committed);
+  } catch (e) { deducted = false; }
+
+  if (!deducted) {
+    mini(false);
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> সাবমিট'; }
+    return toast("পর্যাপ্ত ব্যালেন্স নেই", "err");
+  }
+
+  try {
+    const wRef = db.ref("withdrawals").push();
+    const wid = wRef.key;
+    const hRef = db.ref("users/" + UID + "/history").push();
+
+    await wRef.set({
+      id: wid, hid: hRef.key, uid: UID,
+      name: U.name || "User", username: U.username || "", photo: U.photo || "",
+      amount: c.amount, fee: c.fee, total: c.total, payout: c.payout,
+      method: wiz.method, account: acc,
+      status: "pending", refunded: false, reason: "", time: Date.now()
+    });
+
+    await hRef.set({
+      type: "withdraw",
+      note: wiz.method + " · " + acc,
+      amount: c.total, status: "pending", reason: "",
+      wid: wid, time: Date.now()
+    });
+
+    wiz = { step: 1, method: null, stepKey: null, account: "" };
+    renderWizard();
+    mini(false);
+    toast("অনুরোধ জমা হয়েছে · " + money(c.payout) + " পাবেন", "ok");
+    haptic("ok");
+    healWithdrawals();
+  } catch (e) {
+    try {
+      await db.ref("users/" + UID + "/balance").transaction(b => r4(num(b) + c.total));
+    } catch (e2) {}
+    mini(false);
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> সাবমিট'; }
+    toast("অনুরোধ ব্যর্থ — টাকা ফেরত", "err");
+  }
+}
+
+/* ============================================================
+   AD SYSTEM
+   ============================================================ */
+let adZoneLoaded = false;
+
+function adsToday() {
+  if (!U) return 0;
+  const ads = U.ads || {};
+  if (ads.day !== dayKey()) return 0;
+  return num(ads.count, 0);
+}
+
+function renderAd() {
+  const zone = String(CFG.adZone || "").trim();
+  const link = String(CFG.adLink || "").trim();
+  const card = $("adCard");
+
+  if (!zone && !link) { card.classList.add("hide"); return; }
+  card.classList.remove("hide");
+
+  $("adRewardTxt").textContent = money(CFG.adReward);
+
+  const limit = Math.max(1, num(CFG.dailyAdLimit, 10));
+  const done = adsToday();
+  $("adProgTxt").textContent = done + "/" + limit;
+  $("adProgFill").style.width = Math.min(100, (done / limit) * 100) + "%";
+
+  const btn = $("adBtn");
+  if (done >= limit) {
+    btn.disabled = true;
+    $("adBtnTxt").textContent = "আজকের লিমিট শেষ";
+  } else if (adTimer === null) {
+    btn.disabled = false;
+    $("adBtnTxt").textContent = "Click here";
+  }
+
+  if (zone && !adZoneLoaded) loadZone(zone);
+}
+
+function loadZone(zone) {
+  try {
+    if (document.querySelector('script[data-zone="' + zone + '"]')) { adZoneLoaded = true; return; }
+    const sc = document.createElement("script");
+    sc.src = "//libtl.com/sdk.js";
+    sc.dataset.zone = zone;
+    sc.dataset.sdk = "show_" + zone;
+    document.body.appendChild(sc);
+    adZoneLoaded = true;
+  } catch (e) {}
+}
+
+$("adBtn").addEventListener("click", () => {
+  if (!U) return;
+  const limit = Math.max(1, num(CFG.dailyAdLimit, 10));
+  if (adsToday() >= limit) return toast("আজকের লিমিট শেষ", "err");
+
+  if ($("adBtn").dataset.claim === "1") {
+    $("adBtn").dataset.claim = "";
+    payAd();
+    return;
+  }
+
+  const zone = String(CFG.adZone || "").trim();
+  const link = String(CFG.adLink || "").trim();
+
+  if (zone) {
+    const fn = window["show_" + zone];
+    if (typeof fn === "function") {
+      haptic("light");
+      Promise.resolve(fn()).then(() => payAd()).catch(() => toast("অফার সম্পন্ন হয়নি", "err"));
+      return;
+    }
+    loadZone(zone);
+    toast("অ্যাড লোড হচ্ছে, ৫ সেকেন্ড পর আবার চেষ্টা করুন", "err");
+    return;
+  }
+
+  if (link) { openLink(link); startAdCountdown(); return; }
+  toast("অ্যাড কনফিগার করা নেই", "err");
+});
+
+function startAdCountdown() {
+  const total = Math.max(5, num(CFG.adCountdown, 10));
+  adLeft = total;
+  const btn = $("adBtn");
+  btn.disabled = true;
+  $("adBtnTxt").textContent = "অপেক্ষা করুন " + adLeft + "s";
+
+  if (adTimer) clearInterval(adTimer);
+  adTimer = setInterval(() => {
+    adLeft--;
+    if (adLeft <= 0) {
+      clearInterval(adTimer); adTimer = null;
+      btn.disabled = false;
+      $("adBtnTxt").textContent = "বোনাস নিন";
+      btn.dataset.claim = "1";
+      return;
+    }
+    $("adBtnTxt").textContent = "অপেক্ষা করুন " + adLeft + "s";
+  }, 1000);
+}
+
+async function payAd() {
+  if (!U) return;
+  const limit = Math.max(1, num(CFG.dailyAdLimit, 10));
+  if (adsToday() >= limit) return toast("আজকের লিমিট শেষ", "err");
+
+  const reward = num(CFG.adReward, 0);
+  const day = dayKey();
+
+  mini(true);
+  try {
+    const res = await db.ref("users/" + UID).transaction(u => {
+      if (!u) return u;
+      if (!u.ads || u.ads.day !== day) u.ads = { day: day, count: 0 };
+      if (num(u.ads.count) >= limit) return;
+      u.ads.count = num(u.ads.count) + 1;
+      u.balance = r4(num(u.balance) + reward);
+      u.totalEarned = r4(num(u.totalEarned) + reward);
+      return u;
+    });
+
+    mini(false);
+    if (!res || !res.committed) return toast("আজকের লিমিট শেষ", "err");
+
+    try {
+      await db.ref("users/" + UID + "/history").push({
+        type: "ad", note: "স্পনসর অফার বোনাস",
+        amount: reward, status: "done", time: Date.now()
+      });
+    } catch (e) {}
+
+    toast("+" + money(reward) + " বোনাস যোগ হয়েছে", "ok");
+    haptic("ok");
+    renderAd();
+  } catch (e) {
+    mini(false);
+    toast("বোনাস যোগ করা যায়নি", "err");
+  }
+}
+
+/* ============================================================
+   IMAGE VIEWER
+   ============================================================ */
+function viewImage(src) {
+  if (!src) return;
+  $("imgView").src = src;
+  $("imgModal").classList.add("on");
+  haptic("light");
+}
+function closeImage() {
+  $("imgModal").classList.remove("on");
+  $("imgView").removeAttribute("src");
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+function goPage(name) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("on"));
+  const el = $("page-" + name);
+  if (el) el.classList.add("on");
+
+  document.querySelectorAll(".nav button").forEach(b =>
+    b.classList.toggle("on", b.getAttribute("data-page") === name));
+
+  window.scrollTo(0, 0);
+  haptic("light");
+
+  if (name === "tasks") renderTasks();
+  if (name === "team") renderRefList();
+  if (name === "wallet") { renderWizard(); renderWalletHistory(); healWithdrawals(); }
+  if (name === "profile") renderProfile();
+  if (name === "leader") loadLeader(false);
+  if (name === "history") renderHistory();
+}
+
+document.querySelectorAll(".nav button").forEach(b => {
+  b.addEventListener("click", () => goPage(b.getAttribute("data-page")));
+});
+
+function openHistory(tab) {
+  goPage("history");
+  switchHist(tab || "tx");
+}
+
+function switchHist(tab) {
+  HIST_TAB = tab;
+  $("segTx").classList.toggle("on", tab === "tx");
+  $("segTasks").classList.toggle("on", tab === "tasks");
+  $("histFull").classList.toggle("hide", tab !== "tx");
+  $("histTasks").classList.toggle("hide", tab !== "tasks");
+  if (tab === "tx") renderHistory(); else renderTaskHistory();
+}
+
+/* ============================================================
+   LINKS
+   ============================================================ */
+function openSupport() {
+  const url = String(CFG.support || "").trim();
+  if (!url) return toast("সাপোর্ট লিঙ্ক সেট করা নেই", "err");
+  openTg(url);
+}
+function openPayChannel() {
+  const url = String(CFG.paymentChannel || "").trim();
+  if (!url) return toast("পেমেন্ট চ্যানেল লিঙ্ক সেট করা নেই", "err");
+  openTg(url);
+}
+
+$("copyBtn").addEventListener("click", () => copyText($("refLink").value));
+$("shareBtn").addEventListener("click", () => {
+  const link = $("refLink").value;
+  if (!link || link.indexOf("http") !== 0) return toast("রেফার লিঙ্ক তৈরি হয়নি", "err");
+  const text = "আমার লিঙ্কে জয়েন করে প্রতিদিন আয় করুন 👇";
+  const share = "https://t.me/share/url?url=" + encodeURIComponent(link) +
+    "&text=" + encodeURIComponent(text);
+  openTg(share);
+});
+
+function logoutAccount() {
+  try { localStorage.removeItem("ebd_device"); } catch (e) {}
+  location.reload();
+}
+
+/* ============================================================
+   NOTICES
+   ============================================================ */
+function bindNotices() {
+  if (CFG.noticeEnabled === false) return;
+  db.ref("notices").limitToLast(10).on("value", s => {
+    const arr = [];
+    s.forEach(c => { const v = c.val() || {}; v.id = c.key; arr.push(v); });
+    arr.sort((a, b) => num(a.time) - num(b.time));
+    if (!arr.length) return;
+
+    latestNotice = arr[arr.length - 1];
+    $("noticeDot").classList.remove("hide");
+
+    if (!noticeShown) {
+      noticeShown = true;
+      showNotice(latestNotice);
+    }
+  });
+}
+function showNotice(n) {
+  if (!n) return;
+  $("noticeTitle").textContent = n.title || "নোটিশ";
+  $("noticeBody").textContent = n.body || "";
+  $("noticeModal").classList.add("on");
+}
+function closeNotice() {
+  $("noticeModal").classList.remove("on");
+  $("noticeDot").classList.add("hide");
+}
+$("noticeBtn").addEventListener("click", () => showNotice(latestNotice));
+</script>
+<script>
+(function(){var bar=document.createElement("div");bar.id="pxBar";bar.innerHTML="<i></i>";document.body.appendChild(bar);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button,.acttile,.mcard,.stepitem,.qtile");
+if(!b||b.disabled)return;bar.classList.remove("on");void bar.offsetWidth;bar.classList.add("on");
+if(b.tagName==="BUTTON"&&/primary|btn/.test(b.className)&&!/grey/.test(b.className)){b.classList.add("pxbusy");setTimeout(function(){b.classList.remove("pxbusy")},700)}},true)})();
+</script>
+<script id="hubjs">
+(function(){
+var OFFKEYS={},FX={daily:1,streak:5,spinMin:.5,spinMax:5,
+ plans:[{name:"Bronze",refs:0,mult:1},{name:"Silver",refs:5,mult:1.25},{name:"Gold",refs:15,mult:1.5},{name:"Diamond",refs:40,mult:2}],
+ miles:[{refs:5,bonus:10},{refs:10,bonus:25},{refs:25,bonus:70},{refs:50,bonus:150}]};
+var LEVELS=[{n:"Starter",e:0},{n:"Bronze",e:100},{n:"Silver",e:500},{n:"Gold",e:2000},{n:"Diamond",e:5000}];
+var spinning=false,deg=0,NOTES=null;
+function on(k){return !OFFKEYS[k]}
+function today(o){return new Date(Date.now()+6*36e5-(o||0)*864e5).toISOString().slice(0,10)}
+function fxd(){return (U&&U.fx)||{}}
+function plan(){var r=num(U&&U.refCount),p=FX.plans[0];FX.plans.forEach(function(x){if(r>=num(x.refs))p=x});return p||{name:"Bronze",mult:1}}
+function mult(){return on("plan")?Math.max(1,num(plan().mult,1)):1}
+async function credit(amt,note){amt=r4(amt);
+ await db.ref("users/"+UID).transaction(function(u){if(!u)return u;u.balance=r4(num(u.balance)+amt);u.totalEarned=r4(num(u.totalEarned)+amt);return u});
+ try{await db.ref("users/"+UID+"/history").push({type:"bonus",note:note,amount:amt,status:"done",time:Date.now()})}catch(e){}}
+function card(ic,col,t,d,body){return '<div class="fxc"><div class="fxh"><div class="fxi '+col+'"><i class="fa-solid fa-'+ic+'"></i></div><div><div class="fxt">'+t+'</div><div class="fxd">'+d+'</div></div></div>'+body+'</div>'}
+window.hubRender=function(){
+ var b=$("hubBox");if(!b||!U)return;var f=fxd(),h="",streak=num(f.streak),td=today(),yd=today(1);
+ if(f.lastDaily!==td&&f.lastDaily!==yd)streak=0;
+ var P=plan();
+ if(on("plan")){h+=card("crown","v","Earn প্ল্যান","আপনার প্ল্যান: <b>"+esc(P.name)+"</b> · বোনাস ×"+mult(),
+  '<div class="chips2">'+FX.plans.map(function(p){var ok=num(U.refCount)>=num(p.refs);return '<div class="pl '+(p.name===P.name?"on":(ok?"":"lock"))+'"><b>'+esc(p.name)+'</b><span>'+(ok?"আনলকড":num(p.refs)+" রেফার লাগবে")+' · ×'+num(p.mult,1)+'</span></div>'}).join("")+'</div>')}
+ if(on("daily")){var got=f.lastDaily===td,days="";for(var i=1;i<=7;i++)days+='<i class="'+(i<=((streak-1)%7+1)&&streak>0?"on":"")+'">'+i+'</i>';
+  h+=card("calendar-check","g","ডেইলি চেক-ইন","প্রতিদিন ৳"+r4(num(FX.daily)*mult())+" · টানা "+streak+" দিন",'<div class="days">'+days+'</div><button class="fxb g" id="fxDaily" '+(got?"disabled":"")+'>'+(got?"আজকেরটা নেওয়া হয়েছে":"আজকের বোনাস নিন")+'</button>')}
+ if(on("streak")){var el=streak>0&&streak%7===0&&!(f.sb&&f.sb["s"+streak]);
+  h+=card("fire","r","স্ট্রিক বোনাস","টানা ৭ দিন ঢুকলে বাড়তি ৳"+r4(num(FX.streak)*mult()),'<button class="fxb" id="fxStreak" '+(el?"":"disabled")+'>'+(el?"বোনাস নিন":"স্ট্রিক "+(streak%7)+"/৭")+'</button>')}
+ if(on("spin")){var sp=f.lastSpin===td;
+  h+=card("dharmachakra","b","লাকি স্পিন","দিনে একবার ৳"+FX.spinMin+" – ৳"+FX.spinMax,'<div style="position:relative"><div class="wpin"></div><div class="wheel" id="fxWheel" style="transform:rotate('+deg+'deg)"></div></div><button class="fxb" id="fxSpin" '+(sp?"disabled":"")+'>'+(sp?"আজকের স্পিন শেষ":"স্পিন করুন")+'</button>')}
+ if(on("promo"))h+=card("ticket","b","প্রোমো কোড","কোড দিয়ে সাথে সাথে বোনাস নিন",'<div class="fxrow"><input id="fxCode" placeholder="CODE" autocomplete="off"><button class="fxb g" id="fxRedeem">রিডিম</button></div>');
+ if(on("level")){var te=num(U.totalEarned),li=0;LEVELS.forEach(function(l,i){if(te>=l.e)li=i});var nx=LEVELS[li+1];
+  h+=card("medal","v","লেভেল ও ব্যাজ","লেভেল "+(li+1)+" · <b>"+LEVELS[li].n+"</b>"+(nx?" · পরের লেভেলে আরও ৳"+r4(nx.e-te):" · সর্বোচ্চ লেভেল"),'<div class="lv">'+LEVELS.map(function(l,i){return '<i class="'+(i<=li?"on":"")+'"></i>'}).join("")+'</div>')}
+ if(on("mile")){h+=card("flag-checkered","g","রেফার মাইলস্টোন","মোট রেফার "+num(U.refCount)+" জন",FX.miles.map(function(m){var ok=num(U.refCount)>=num(m.refs),cl=f.ms&&f.ms["m"+m.refs];
+  return '<div class="mrow"><div class="m"><b>'+num(m.refs)+' রেফার</b><div class="fxd">বোনাস ৳'+num(m.bonus)+'</div></div>'+(cl?'<span class="fxd"><i class="fa-solid fa-check"></i> নেওয়া হয়েছে</span>':'<button class="fxb g" style="width:auto;padding:8px 14px" data-ms="'+num(m.refs)+'" '+(ok?"":"disabled")+'>নিন</button>')+'</div>'}).join(""))}
+ if(on("report")){var bars=[],mx=1,i2;for(i2=6;i2>=0;i2--){var d=today(i2),t=0;(HISTORY||[]).forEach(function(x){if(String(x.type)!=="withdraw"&&String(x.status||"done")==="done"&&new Date(num(x.time)+6*36e5).toISOString().slice(0,10)===d)t+=num(x.amount)});bars.push([d.slice(8),t]);mx=Math.max(mx,t)}
+  h+=card("chart-simple","b","আয়ের রিপোর্ট","গত ৭ দিনের আয়",'<div class="rbars">'+bars.map(function(x){return '<div><i style="height:'+Math.round(x[1]/mx*80)+'px"></i>'+x[0]+'</div>'}).join("")+'</div>')}
+ if(on("notif"))h+=card("bell","r","নোটিফিকেশন","অ্যাডমিনের সর্বশেষ নোটিশ",'<div id="fxNotes"><div class="fxd">লোড হচ্ছে…</div></div>');
+ if(on("theme"))h+=card("circle-half-stroke","v","থিম","ডার্ক ও লাইট মোড",'<button class="fxb" id="fxTheme">থিম বদলান</button>');
+ b.innerHTML=h;bind();loadNotes();
+};
+function bind(){
+ var q=function(id){return document.getElementById(id)};
+ if(q("fxDaily"))q("fxDaily").onclick=async function(){var f=fxd(),td=today(),btn=this;btn.disabled=true;
+  try{var r=await db.ref("users/"+UID+"/fx/lastDaily").transaction(function(v){return v===td?undefined:td});
+   if(!r.committed){toast("আজকেরটা নেওয়া হয়ে গেছে","err");return}
+   var st=f.lastDaily===today(1)?num(f.streak)+1:1;await db.ref("users/"+UID+"/fx/streak").set(st);
+   var amt=r4(num(FX.daily)*mult());await credit(amt,"ডেইলি চেক-ইন");toast("+৳"+amt+" ডেইলি বোনাস","ok");haptic("success")}catch(e){toast("ব্যর্থ, আবার চেষ্টা করুন","err")}};
+ if(q("fxStreak"))q("fxStreak").onclick=async function(){var s=num(fxd().streak);this.disabled=true;
+  try{var r=await db.ref("users/"+UID+"/fx/sb/s"+s).transaction(function(v){return v?undefined:true});
+   if(!r.committed)return toast("নেওয়া হয়ে গেছে","err");var amt=r4(num(FX.streak)*mult());await credit(amt,"স্ট্রিক বোনাস");toast("+৳"+amt+" স্ট্রিক বোনাস","ok")}catch(e){toast("ব্যর্থ","err")}};
+ if(q("fxSpin"))q("fxSpin").onclick=async function(){if(spinning)return;var td=today(),btn=this;btn.disabled=true;spinning=true;
+  try{var r=await db.ref("users/"+UID+"/fx/lastSpin").transaction(function(v){return v===td?undefined:td});
+   if(!r.committed){spinning=false;return toast("আজকের স্পিন শেষ","err")}
+   var amt=r4((FX.spinMin+Math.random()*(FX.spinMax-FX.spinMin))*mult());deg+=1440+Math.floor(Math.random()*360);q("fxWheel").style.transform="rotate("+deg+"deg)";
+   setTimeout(async function(){try{await credit(amt,"লাকি স্পিন");toast("আপনি জিতলেন ৳"+amt+"!","ok");haptic("success")}catch(e){toast("ব্যর্থ","err")}spinning=false},3300)}catch(e){spinning=false;toast("ব্যর্থ","err")}};
+ if(q("fxRedeem"))q("fxRedeem").onclick=async function(){var code=(q("fxCode").value||"").trim().toUpperCase().replace(/[.#$\[\]\/]/g,"");
+  if(!code)return toast("কোড লিখুন","err");this.disabled=true;var btn=this;
+  try{var sn=await db.ref("codes/"+code).once("value");if(!sn.exists()){btn.disabled=false;return toast("কোডটি সঠিক নয়","err")}
+   var rw=num(sn.val().reward),res=await db.ref("codes/"+code).transaction(function(c){if(!c)return;c.usedBy=c.usedBy||{};if(c.usedBy[UID])return;if(Object.keys(c.usedBy).length>=Math.max(1,num(c.limit,1)))return;c.usedBy[UID]=Date.now();return c});
+   if(!res.committed){btn.disabled=false;return toast("কোড ব্যবহার করা হয়েছে বা শেষ","err")}
+   await credit(rw,"প্রোমো কোড: "+code);q("fxCode").value="";toast("+৳"+rw+" বোনাস যোগ হয়েছে","ok")}catch(e){toast("ব্যর্থ","err")}btn.disabled=false};
+ document.querySelectorAll("[data-ms]").forEach(function(bt){bt.onclick=async function(){var n=num(this.getAttribute("data-ms")),m=FX.miles.filter(function(x){return num(x.refs)===n})[0];if(!m)return;this.disabled=true;
+  try{var r=await db.ref("users/"+UID+"/fx/ms/m"+n).transaction(function(v){return v?undefined:true});
+   if(!r.committed)return toast("নেওয়া হয়ে গেছে","err");await credit(num(m.bonus),n+" রেফার মাইলস্টোন");toast("+৳"+num(m.bonus)+" মাইলস্টোন বোনাস","ok")}catch(e){toast("ব্যর্থ","err")}}});
+ if(q("fxTheme"))q("fxTheme").onclick=function(){var d=document.body.getAttribute("data-theme")==="dark"?"light":"dark";document.body.setAttribute("data-theme",d);try{localStorage.setItem("fxTheme",d)}catch(e){}};
+}
+function loadNotes(){var box=document.getElementById("fxNotes");if(!box)return;
+ var draw=function(a){box.innerHTML=a.length?a.map(function(n){return '<div class="nrow"><i class="fa-solid fa-circle-info" style="color:#60A5FA"></i><div><b>'+esc(n.title||"নোটিশ")+'</b><div class="fxd">'+esc(n.body||"")+'</div></div></div>'}).join(""):'<div class="fxd">কোনো নোটিশ নেই</div>'};
+ if(NOTES)return draw(NOTES);
+ db.ref("notices").limitToLast(5).once("value").then(function(s){var a=[];s.forEach(function(c){a.push(c.val()||{})});NOTES=a.reverse();draw(NOTES)}).catch(function(){draw([])})}
+try{var t=localStorage.getItem("fxTheme");if(t)document.body.setAttribute("data-theme",t)}catch(e){}
+var go0=window.goPage||goPage;
+window.goPage=function(n){go0(n);if(n==="hub")hubRender()};
+var tries=0,iv=setInterval(function(){if(window.db||typeof db!=="undefined"){clearInterval(iv);
+ db.ref("config/features").on("value",function(s){var v=s.val()||{};OFFKEYS=v.off||{};["daily","streak","spinMin","spinMax"].forEach(function(k){if(v[k]!=null)FX[k]=num(v[k],FX[k])});
+  if(Array.isArray(v.plans)&&v.plans.length)FX.plans=v.plans;if(Array.isArray(v.miles))FX.miles=v.miles;
+  if(document.getElementById("page-hub").classList.contains("on"))hubRender()})}else if(++tries>100)clearInterval(iv)},300);
+setInterval(function(){if(document.getElementById("page-hub").classList.contains("on")&&!spinning&&!document.activeElement.matches("input"))hubRender()},4000);
+})();
+</script>
+</body>
+</html>
