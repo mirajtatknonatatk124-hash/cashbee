@@ -1528,7 +1528,7 @@ const DEF = {
   warnText: "সকল পেমেন্ট ম্যানুয়ালি যাচাই করে পাঠানো হয়। প্রতারণা করলে অ্যাকাউন্ট ব্লক করা হবে।",
   withdrawRequire: { enabled: false, minTasks: 0, taskIds: [] },
   tasks: [], uploadImage: "",
-  adZone: "", adLink: "", adReward: 0.5, dailyAdLimit: 10, adCountdown: 10
+  adZone: "", adLink: "", adReward: 0.5, dailyAdLimit: 10, adCountdown: 15
 };
 
 let CFG = Object.assign({}, DEF);
@@ -3669,20 +3669,40 @@ function renderAd() {
   if (zone && !adZoneLoaded) loadZone(zone);
 }
 
+let adZoneFailed = false;
 function loadZone(zone) {
   try {
-    if (document.querySelector('script[data-zone="' + zone + '"]')) { adZoneLoaded = true; return; }
+    if (window["show_" + zone]) { adZoneLoaded = true; return; }
+    if (document.querySelector('script[data-zone="' + zone + '"]')) return;
     const sc = document.createElement("script");
-    sc.src = "//libtl.com/sdk.js";
+    sc.src = "https://libtl.com/sdk.js";
+    sc.async = true;
     sc.dataset.zone = zone;
     sc.dataset.sdk = "show_" + zone;
+    sc.onload = () => { adZoneLoaded = true; adZoneFailed = false; };
+    sc.onerror = () => {
+      /* লোড না হলে আবার চেষ্টা করার সুযোগ রাখা হচ্ছে */
+      adZoneFailed = true; adZoneLoaded = false;
+      try { sc.remove(); } catch (e) {}
+    };
     document.body.appendChild(sc);
-    adZoneLoaded = true;
-  } catch (e) {}
+  } catch (e) { adZoneFailed = true; }
 }
 
-$("adBtn").addEventListener("click", () => {
-  if (!U) return;
+/* SDK আসা পর্যন্ত সর্বোচ্চ ৮ সেকেন্ড অপেক্ষা করে */
+async function waitAdFn(zone) {
+  for (let i = 0; i < 16; i++) {
+    const fn = window["show_" + zone];
+    if (typeof fn === "function") return fn;
+    if (adZoneFailed) { adZoneFailed = false; loadZone(zone); }
+    await sleep(500);
+  }
+  return null;
+}
+
+let adBusy = false;
+$("adBtn").addEventListener("click", async () => {
+  if (!U || adBusy) return;
   const limit = Math.max(1, num(CFG.dailyAdLimit, 10));
   if (adsToday() >= limit) return toast("আজকের লিমিট শেষ", "err");
 
@@ -3696,23 +3716,52 @@ $("adBtn").addEventListener("click", () => {
   const link = String(CFG.adLink || "").trim();
 
   if (zone) {
-    const fn = window["show_" + zone];
-    if (typeof fn === "function") {
-      haptic("light");
-      Promise.resolve(fn()).then(() => payAd()).catch(() => toast("অফার সম্পন্ন হয়নি", "err"));
-      return;
+    adBusy = true;
+    haptic("light");
+    $("adBtnTxt").textContent = "অ্যাড লোড হচ্ছে…";
+    try {
+      loadZone(zone);
+      const fn = await waitAdFn(zone);
+      if (!fn) {
+        /* SDK না এলে লিংক থাকলে সেটা দিয়ে চালানো হবে */
+        if (link) { adBusy = false; renderAd(); openLink(link); startAdCountdown(); return; }
+        toast("অ্যাড সার্ভার লোড হয়নি (ইন্টারনেট/অ্যাডব্লকার বা জোন আইডি চেক করুন)", "err");
+      } else {
+        /* ১৫ সেকেন্ডের সিস্টেম: অ্যাড দেখা শেষ + কমপক্ষে ১৫ সেকেন্ড পার হলে তবেই বোনাস */
+        const need = Math.max(15, num(CFG.adCountdown, 15)) * 1000;
+        const t0 = Date.now();
+        $("adBtn").disabled = true;
+        const tick = setInterval(() => {
+          const left = Math.max(0, Math.ceil((need - (Date.now() - t0)) / 1000));
+          $("adBtnTxt").textContent = left > 0 ? "অ্যাড দেখুন… " + left + "s" : "বোনাস যোগ হচ্ছে…";
+        }, 250);
+        let ok = true;
+        try { await fn(); } catch (e) { ok = false; }
+        if (ok) {
+          const rem = need - (Date.now() - t0);
+          if (rem > 0) await sleep(rem);
+          clearInterval(tick);
+          adBusy = false;
+          await payAd();
+          return;
+        }
+        clearInterval(tick);
+        toast("অ্যাড সম্পূর্ণ দেখা হয়নি বা এখন কোনো অ্যাড নেই, একটু পরে আবার চেষ্টা করুন", "err");
+      }
+    } catch (e) {
+      toast("অ্যাড চালু করা যায়নি", "err");
     }
-    loadZone(zone);
-    toast("অ্যাড লোড হচ্ছে, ৫ সেকেন্ড পর আবার চেষ্টা করুন", "err");
+    adBusy = false;
+    renderAd();
     return;
   }
 
   if (link) { openLink(link); startAdCountdown(); return; }
-  toast("অ্যাড কনফিগার করা নেই", "err");
+  toast("অ্যাড কনফিগার করা নেই (অ্যাডমিন প্যানেলে অ্যাড জোন/লিংক দিন)", "err");
 });
 
 function startAdCountdown() {
-  const total = Math.max(5, num(CFG.adCountdown, 10));
+  const total = Math.max(15, num(CFG.adCountdown, 15));
   adLeft = total;
   const btn = $("adBtn");
   btn.disabled = true;
