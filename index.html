@@ -995,27 +995,64 @@ box-shadow:0 0 28px rgba(59,130,246,.5);transition:transform 3.2s cubic-bezier(.
   .card,.acttile,.mcard,.fxc,.profbanner,.nav{animation:none;box-shadow:0 0 0 1px rgba(59,130,246,.5),0 0 14px rgba(255,59,92,.3)}
 }
 </style>
+<style id="vipboot">
+/* ===== VIP লোডিং পেজ (সোনালি-কালো) ===== */
+#boot{background:radial-gradient(760px 620px at 50% 36%,#2A2008 0,#0E0B05 58%,#050403 100%)!important}
+#boot::before{background:conic-gradient(from 0deg,rgba(245,196,81,.22),rgba(120,72,0,.08),rgba(255,224,138,.26),rgba(245,196,81,.22))!important;opacity:.5!important}
+#boot::after{background-image:linear-gradient(rgba(245,196,81,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(245,196,81,.07) 1px,transparent 1px)!important}
+.vb-wrap{position:relative;z-index:2;width:min(340px,86vw);text-align:center;animation:fadeUp .7s var(--ease)}
+.vb-crest{position:relative;width:152px;height:152px;margin:0 auto 28px}
+.vb-ring{position:absolute;border-radius:50%}
+.vb-ring.a{inset:0;border:2.5px solid transparent;border-top-color:#FFE08A;border-bottom-color:#B8862B;border-left-color:rgba(245,196,81,.25);animation:spin 2.2s linear infinite;filter:drop-shadow(0 0 8px rgba(245,196,81,.75))}
+.vb-ring.b{inset:15px;border:1.5px dashed rgba(245,196,81,.45);animation:spin 10s linear infinite reverse}
+.vb-orbit{position:absolute;inset:0;animation:spin 3.6s linear infinite}
+.vb-orbit i{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 16px 6px rgba(245,196,81,.9)}
+.vb-core{position:absolute;inset:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#3A2C0E,#0C0A05 72%);border:1.5px solid rgba(245,196,81,.65);box-shadow:0 0 42px rgba(245,196,81,.38),inset 0 0 22px rgba(245,196,81,.18)}
+.vb-core::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,224,138,.7);animation:bpRipple 2.2s ease-out infinite}
+.vb-core i{font-size:36px;background:linear-gradient(135deg,#FFF3C4,#F5C451 50%,#B8862B);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(245,196,81,.7));animation:floaty 2.4s ease-in-out infinite}
+.vb-wrap .bootname{font-size:30px!important;font-weight:800;letter-spacing:.8px;background:linear-gradient(100deg,#FFE08A 10%,#fff 40%,#F5C451 60%,#B8862B 90%)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:bootShine 3s linear infinite!important}
+.vb-badge{display:inline-flex;align-items:center;gap:8px;margin:12px 0 26px;padding:6px 18px;border-radius:99px;font:800 10px 'Space Grotesk',sans-serif;letter-spacing:3px;color:#2A1D00;background:linear-gradient(90deg,#B8862B,#FFE08A,#F5C451,#B8862B);background-size:300% 100%;animation:pxhue 3.5s linear infinite;box-shadow:0 8px 24px rgba(245,196,81,.35)}
+.vb-badge i{font-size:9px}
+.vb-bar{position:relative;height:9px;border-radius:9px;background:rgba(245,196,81,.12);border:1px solid rgba(245,196,81,.28)}
+.vb-bar .bfill{position:absolute;left:0;top:-1px;bottom:-1px;width:0%;border-radius:9px;background:linear-gradient(90deg,#8A6420,#F5C451 60%,#FFF1B8);box-shadow:0 0 18px rgba(245,196,81,.8);transition:width .35s ease-out}
+.vb-bar .bfill u{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.vb-bar .bfill u::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:bpSheen 1.4s ease-in-out infinite}
+.vb-bar .bfill::after{content:"";position:absolute;right:-6px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px rgba(245,196,81,.95)}
+.vb-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.vb-meta .bootsub{margin:0!important;font-size:12.5px!important;color:#E9D9A6!important;text-align:left;min-height:0}
+.vb-meta .bootpct{margin:0;font:800 20px 'Space Grotesk',sans-serif;color:#FFE08A;font-variant-numeric:tabular-nums}
+.vb-foot{display:flex;justify-content:space-between;gap:6px;margin-top:30px;padding-top:16px;border-top:1px solid rgba(245,196,81,.18)}
+.vb-foot span{flex:1;font-size:10.5px;color:#BFAE7A;line-height:1.4}
+.vb-foot i{display:block;margin-bottom:5px;font-size:15px;color:#F5C451}
+</style>
 </head>
 <body data-theme="dark">
 
 <!-- BOOT -->
 <div id="boot">
-  <div class="bootglow"></div>
   <div class="bootdust" id="bootDust"></div>
-  <div class="bootbox">
-    <div class="bootcrest">
-      <span class="r r1"></span><span class="r r2"></span><span class="r r3"></span>
-      <div class="bootcore"><i class="fa-solid fa-crown"></i></div>
+  <div class="vb-wrap">
+    <div class="vb-crest">
+      <span class="vb-ring a"></span><span class="vb-ring b"></span>
+      <span class="vb-orbit"><i></i></span>
+      <div class="vb-core"><i class="fa-solid fa-crown"></i></div>
     </div>
-    <div class="bootname" id="bootName">𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!</div>
-    <div class="bootvip">PREMIUM</div>
-    <div class="bootbar2"><div class="bfill" id="bootFill"><u></u></div></div>
-    <div class="bootpct"><span id="bootPct">0</span><small>%</small></div>
-    <div class="bootsub" id="bootSub">আপনার অ্যাকাউন্ট প্রস্তুত হচ্ছে…</div>
+    <div class="bootname" id="bootName">👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝</div>
+    <div class="vb-badge"><i class="fa-solid fa-gem"></i> VIP MEMBER ZONE <i class="fa-solid fa-gem"></i></div>
+    <div class="vb-bar"><div class="bfill" id="bootFill"><u></u></div></div>
+    <div class="vb-meta">
+      <span class="bootsub" id="bootSub">আপনার অ্যাকাউন্ট প্রস্তুত হচ্ছে…</span>
+      <span class="bootpct"><span id="bootPct">0</span>%</span>
+    </div>
+    <div class="vb-foot">
+      <span><i class="fa-solid fa-shield-halved"></i> ১০০% নিরাপদ</span>
+      <span><i class="fa-solid fa-bolt"></i> ইনস্ট্যান্ট বোনাস</span>
+      <span><i class="fa-solid fa-headset"></i> ২৪/৭ সাপোর্ট</span>
+    </div>
   </div>
 </div>
 <script>
-(function(){var m=["আপনার অ্যাকাউন্ট প্রস্তুত হচ্ছে…","নিরাপদ সংযোগ যাচাই হচ্ছে…","ব্যালেন্স ও টাস্ক লোড হচ্ছে…","প্রায় শেষ, একটু অপেক্ষা করুন…"],i=0,e=document.getElementById("bootSub");
+(function(){var m=["আপনার VIP অ্যাকাউন্ট প্রস্তুত হচ্ছে…","নিরাপদ সংযোগ যাচাই হচ্ছে…","ব্যালেন্স ও টাস্ক লোড হচ্ছে…","প্রায় শেষ, একটু অপেক্ষা করুন…"],i=0,e=document.getElementById("bootSub");
 var t=setInterval(function(){var b=document.getElementById("boot");if(!e||!b||b.style.display==="none"){clearInterval(t);return}
 i=(i+1)%m.length;e.style.opacity=0;setTimeout(function(){e.textContent=m[i];e.style.opacity=1},220)},1500)})();
 </script>
@@ -1024,7 +1061,7 @@ i=(i+1)%m.length;e.style.opacity=0;setTimeout(function(){e.textContent=m[i];e.st
 (function(){
 var b=document.getElementById("boot");if(!b)return;
 var fill=document.getElementById("bootFill"),pct=document.getElementById("bootPct"),dust=document.getElementById("bootDust");
-var cols=["#FF3B5C","#3B82F6","#22C55E","#fff"];
+var cols=["#FFE08A","#F5C451","#fff","#FBBF24"];
 for(var i=0;i<18;i++){var p=document.createElement("b"),z=2+Math.random()*3;
 p.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;background:"+cols[i%4]+";animation-duration:"+(6+Math.random()*7)+"s;animation-delay:"+(-Math.random()*10)+"s";dust.appendChild(p)}
 var v=0,t=null,closing=false;
@@ -1824,7 +1861,9 @@ function showOpenApp() {
 function chanChatId(c) {
   const raw = String((c && c.chatId) || "").trim();
   if (raw) {
-    if (/^-?\d+$/.test(raw)) return raw;
+    if (/^-100\d+$/.test(raw)) return raw;
+    if (/^\d{9,}$/.test(raw)) return "-100" + raw;   /* -100 ছাড়া দিলে নিজে যোগ হবে */
+    if (/^-\d+$/.test(raw)) return raw;
     const clean = raw.replace(/^@/, "").replace(/^https?:\/\/t\.me\//i, "").replace(/\/.*$/, "");
     if (clean) return "@" + clean;
   }
@@ -2780,15 +2819,23 @@ async function claimTelegram(id) {
   if (tgDone(t)) return toast("আগেই সম্পন্ন করেছেন");
   if (taskFull(t)) return toast("এই টাস্কের স্লট শেষ", "err");
 
-  const chat = String(t.chatId || "").trim();
-  if (!chat) return toast("চ্যানেল আইডি সেট করা হয়নি", "err");
+  /* চ্যানেল আইডি না থাকলে লিংক থেকে বের করা হয় */
+  const chat = chanChatId({ chatId: String(t.chatId || "").trim(), link: String(t.url || t.link || "").trim() });
+  if (!chat) {
+    haptic("err");
+    return toast("⚠️ এই টাস্কে চ্যানেল আইডি বা পাবলিক লিংক সেট নেই (অ্যাডমিনকে জানান)", "err");
+  }
 
   mini(true);
-  const joined = await isMemberStrict(chanChatId({ chatId: chat, link: chat }), UID);
+  const chk = await gateCheck(chat, UID);
   mini(false);
 
-  if (!joined) {
+  if (!chk.member) {
     haptic("err");
+    if (chk.reason) {
+      /* আসল কারণ দেখানো হচ্ছে — জয়েন করা থাকলেও বট চেক করতে না পারলে এখানে ধরা পড়বে */
+      return toast("⚠️ ভেরিফাই করা যাচ্ছে না: " + gateReasonText(chk.reason), "err");
+    }
     return toast("❗ আগে চ্যানেলে জয়েন করুন, তারপর বোনাস নিন", "err");
   }
 
