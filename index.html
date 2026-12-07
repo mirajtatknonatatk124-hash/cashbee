@@ -444,7 +444,7 @@ body[data-theme="light"] .reason{color:#B42318}
 .stepitem.on{border-color:rgba(45,212,191,.55);background:rgba(45,212,191,.09);
   box-shadow:0 10px 22px rgba(45,212,191,.13)}
 .stepitem.on .schk{background:linear-gradient(135deg,#2DD4BF,#F59E0B);border-color:transparent;color:#021110}
-.stepitem.dis{opacity:.42}
+.stepitem.dis{opacity:.42;cursor:pointer}
 .wsum{border-radius:13px;padding:11px;margin-bottom:11px;background:var(--soft);border:1px dashed var(--stroke)}
 .wsum .sr{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:11px}
 .wsum .sr span{color:var(--muted);font-weight:600}
@@ -952,6 +952,25 @@ box-shadow:0 0 28px rgba(59,130,246,.5);transition:transform 3.2s cubic-bezier(.
 @keyframes bpSheen{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
 @keyframes bpRise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.8}100%{transform:translateY(-105vh) scale(1.1);opacity:0}}
 </style>
+<style id="bootduo">
+/* লোডিং পেজ: দুই রঙ — নীল + সবুজ */
+#boot{background:radial-gradient(900px 640px at 50% 36%,#08235A 0,#04122E 60%,#020817 100%)!important}
+#boot::before{background:conic-gradient(from 0deg,rgba(37,99,235,.34),rgba(16,185,129,.30),rgba(37,99,235,.34))!important}
+.bootcrest::before{background:radial-gradient(circle,rgba(16,185,129,.32),transparent 68%)!important}
+.bootcrest .r1{border-top-color:#3B82F6!important;border-right-color:rgba(59,130,246,.3)!important;filter:drop-shadow(0 0 8px #3B82F6)!important}
+.bootcrest .r2{border-bottom-color:#10B981!important;border-left-color:rgba(16,185,129,.3)!important;filter:drop-shadow(0 0 8px #10B981)!important}
+.bootcrest .r3{border-top-color:#60A5FA!important;border-right-color:rgba(96,165,250,.3)!important;filter:drop-shadow(0 0 8px #60A5FA)!important}
+.bootcrest .r1::after{box-shadow:0 0 14px 4px #3B82F6!important}
+.bootcrest .r2::after{box-shadow:0 0 14px 4px #10B981!important}
+.bootcrest .r3::after{box-shadow:0 0 14px 4px #60A5FA!important}
+.bootcore{background:linear-gradient(145deg,#2563EB,#10B981)!important;box-shadow:0 0 40px rgba(37,99,235,.7),0 0 60px rgba(16,185,129,.35),inset 0 2px 6px rgba(255,255,255,.35)!important}
+.bootcore::after{border-color:rgba(110,231,183,.7)!important}
+.bootname{background:linear-gradient(100deg,#fff 10%,#93C5FD 38%,#fff 52%,#6EE7B7 78%)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.bootvip{background:linear-gradient(90deg,#2563EB,#10B981,#2563EB)!important;background-size:300% 100%!important}
+.bootbar2 .bfill{background:linear-gradient(90deg,#2563EB,#10B981)!important;box-shadow:0 0 18px rgba(16,185,129,.7)!important}
+.bootbar2 .bfill::after{box-shadow:0 0 14px 4px rgba(110,231,183,.9)!important}
+.bootsub{color:#A7C4E8!important}
+</style>
 <style id="gatepro">
 .gsheet{display:flex;flex-direction:column;overflow:hidden!important;max-height:88vh!important}
 .gsheet #gateList{flex:1 1 auto;min-height:0;overflow-y:auto;margin-bottom:10px;padding:2px}
@@ -995,64 +1014,27 @@ box-shadow:0 0 28px rgba(59,130,246,.5);transition:transform 3.2s cubic-bezier(.
   .card,.acttile,.mcard,.fxc,.profbanner,.nav{animation:none;box-shadow:0 0 0 1px rgba(59,130,246,.5),0 0 14px rgba(255,59,92,.3)}
 }
 </style>
-<style id="vipboot">
-/* ===== VIP লোডিং পেজ (সোনালি-কালো) ===== */
-#boot{background:radial-gradient(760px 620px at 50% 36%,#2A2008 0,#0E0B05 58%,#050403 100%)!important}
-#boot::before{background:conic-gradient(from 0deg,rgba(245,196,81,.22),rgba(120,72,0,.08),rgba(255,224,138,.26),rgba(245,196,81,.22))!important;opacity:.5!important}
-#boot::after{background-image:linear-gradient(rgba(245,196,81,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(245,196,81,.07) 1px,transparent 1px)!important}
-.vb-wrap{position:relative;z-index:2;width:min(340px,86vw);text-align:center;animation:fadeUp .7s var(--ease)}
-.vb-crest{position:relative;width:152px;height:152px;margin:0 auto 28px}
-.vb-ring{position:absolute;border-radius:50%}
-.vb-ring.a{inset:0;border:2.5px solid transparent;border-top-color:#FFE08A;border-bottom-color:#B8862B;border-left-color:rgba(245,196,81,.25);animation:spin 2.2s linear infinite;filter:drop-shadow(0 0 8px rgba(245,196,81,.75))}
-.vb-ring.b{inset:15px;border:1.5px dashed rgba(245,196,81,.45);animation:spin 10s linear infinite reverse}
-.vb-orbit{position:absolute;inset:0;animation:spin 3.6s linear infinite}
-.vb-orbit i{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 16px 6px rgba(245,196,81,.9)}
-.vb-core{position:absolute;inset:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#3A2C0E,#0C0A05 72%);border:1.5px solid rgba(245,196,81,.65);box-shadow:0 0 42px rgba(245,196,81,.38),inset 0 0 22px rgba(245,196,81,.18)}
-.vb-core::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,224,138,.7);animation:bpRipple 2.2s ease-out infinite}
-.vb-core i{font-size:36px;background:linear-gradient(135deg,#FFF3C4,#F5C451 50%,#B8862B);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(245,196,81,.7));animation:floaty 2.4s ease-in-out infinite}
-.vb-wrap .bootname{font-size:30px!important;font-weight:800;letter-spacing:.8px;background:linear-gradient(100deg,#FFE08A 10%,#fff 40%,#F5C451 60%,#B8862B 90%)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:bootShine 3s linear infinite!important}
-.vb-badge{display:inline-flex;align-items:center;gap:8px;margin:12px 0 26px;padding:6px 18px;border-radius:99px;font:800 10px 'Space Grotesk',sans-serif;letter-spacing:3px;color:#2A1D00;background:linear-gradient(90deg,#B8862B,#FFE08A,#F5C451,#B8862B);background-size:300% 100%;animation:pxhue 3.5s linear infinite;box-shadow:0 8px 24px rgba(245,196,81,.35)}
-.vb-badge i{font-size:9px}
-.vb-bar{position:relative;height:9px;border-radius:9px;background:rgba(245,196,81,.12);border:1px solid rgba(245,196,81,.28)}
-.vb-bar .bfill{position:absolute;left:0;top:-1px;bottom:-1px;width:0%;border-radius:9px;background:linear-gradient(90deg,#8A6420,#F5C451 60%,#FFF1B8);box-shadow:0 0 18px rgba(245,196,81,.8);transition:width .35s ease-out}
-.vb-bar .bfill u{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
-.vb-bar .bfill u::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:bpSheen 1.4s ease-in-out infinite}
-.vb-bar .bfill::after{content:"";position:absolute;right:-6px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px rgba(245,196,81,.95)}
-.vb-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
-.vb-meta .bootsub{margin:0!important;font-size:12.5px!important;color:#E9D9A6!important;text-align:left;min-height:0}
-.vb-meta .bootpct{margin:0;font:800 20px 'Space Grotesk',sans-serif;color:#FFE08A;font-variant-numeric:tabular-nums}
-.vb-foot{display:flex;justify-content:space-between;gap:6px;margin-top:30px;padding-top:16px;border-top:1px solid rgba(245,196,81,.18)}
-.vb-foot span{flex:1;font-size:10.5px;color:#BFAE7A;line-height:1.4}
-.vb-foot i{display:block;margin-bottom:5px;font-size:15px;color:#F5C451}
-</style>
 </head>
 <body data-theme="dark">
 
 <!-- BOOT -->
 <div id="boot">
+  <div class="bootglow"></div>
   <div class="bootdust" id="bootDust"></div>
-  <div class="vb-wrap">
-    <div class="vb-crest">
-      <span class="vb-ring a"></span><span class="vb-ring b"></span>
-      <span class="vb-orbit"><i></i></span>
-      <div class="vb-core"><i class="fa-solid fa-crown"></i></div>
+  <div class="bootbox">
+    <div class="bootcrest">
+      <span class="r r1"></span><span class="r r2"></span><span class="r r3"></span>
+      <div class="bootcore"><i class="fa-solid fa-crown"></i></div>
     </div>
-    <div class="bootname" id="bootName">👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝</div>
-    <div class="vb-badge"><i class="fa-solid fa-gem"></i> VIP MEMBER ZONE <i class="fa-solid fa-gem"></i></div>
-    <div class="vb-bar"><div class="bfill" id="bootFill"><u></u></div></div>
-    <div class="vb-meta">
-      <span class="bootsub" id="bootSub">আপনার অ্যাকাউন্ট প্রস্তুত হচ্ছে…</span>
-      <span class="bootpct"><span id="bootPct">0</span>%</span>
-    </div>
-    <div class="vb-foot">
-      <span><i class="fa-solid fa-shield-halved"></i> ১০০% নিরাপদ</span>
-      <span><i class="fa-solid fa-bolt"></i> ইনস্ট্যান্ট বোনাস</span>
-      <span><i class="fa-solid fa-headset"></i> ২৪/৭ সাপোর্ট</span>
-    </div>
+    <div class="bootname" id="bootName">𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!</div>
+    <div class="bootvip">PREMIUM</div>
+    <div class="bootbar2"><div class="bfill" id="bootFill"><u></u></div></div>
+    <div class="bootpct"><span id="bootPct">0</span><small>%</small></div>
+    <div class="bootsub" id="bootSub">আপনার অ্যাকাউন্ট প্রস্তুত হচ্ছে…</div>
   </div>
 </div>
 <script>
-(function(){var m=["আপনার VIP অ্যাকাউন্ট প্রস্তুত হচ্ছে…","নিরাপদ সংযোগ যাচাই হচ্ছে…","ব্যালেন্স ও টাস্ক লোড হচ্ছে…","প্রায় শেষ, একটু অপেক্ষা করুন…"],i=0,e=document.getElementById("bootSub");
+(function(){var m=["আপনার অ্যাকাউন্ট প্রস্তুত হচ্ছে…","নিরাপদ সংযোগ যাচাই হচ্ছে…","ব্যালেন্স ও টাস্ক লোড হচ্ছে…","প্রায় শেষ, একটু অপেক্ষা করুন…"],i=0,e=document.getElementById("bootSub");
 var t=setInterval(function(){var b=document.getElementById("boot");if(!e||!b||b.style.display==="none"){clearInterval(t);return}
 i=(i+1)%m.length;e.style.opacity=0;setTimeout(function(){e.textContent=m[i];e.style.opacity=1},220)},1500)})();
 </script>
@@ -1061,7 +1043,7 @@ i=(i+1)%m.length;e.style.opacity=0;setTimeout(function(){e.textContent=m[i];e.st
 (function(){
 var b=document.getElementById("boot");if(!b)return;
 var fill=document.getElementById("bootFill"),pct=document.getElementById("bootPct"),dust=document.getElementById("bootDust");
-var cols=["#FFE08A","#F5C451","#fff","#FBBF24"];
+var cols=["#FF3B5C","#3B82F6","#22C55E","#fff"];
 for(var i=0;i<18;i++){var p=document.createElement("b"),z=2+Math.random()*3;
 p.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;background:"+cols[i%4]+";animation-duration:"+(6+Math.random()*7)+"s;animation-delay:"+(-Math.random()*10)+"s";dust.appendChild(p)}
 var v=0,t=null,closing=false;
@@ -1513,7 +1495,7 @@ const DEF = {
   botUsername: "@Bd_Cash_Bee_Bot", botToken: "", notifyToken: "9061954851:AAGfMYIL5OttpQsUWdtR2BQqsp9_N1hH6f0",
   miniAppName: "shop",
   support: "https://t.me/BdMIRAJ_VAI", paymentChannel: "https://t.me/EARNX_ASHIK",
-  refReward: 20, refRules: "", minRefWithdraw: 0,
+  refReward: 20, refRules: "", minRefWithdraw: 0, refMinTasks: 5,
   minWithdraw: 50, maxWithdraw: 0,
   withdrawSteps: [{ amount: 50, fee: 5 }, { amount: 100, fee: 10 }, { amount: 500, fee: 25 }],
   feeMode: "cut",
@@ -1528,7 +1510,7 @@ const DEF = {
   warnText: "সকল পেমেন্ট ম্যানুয়ালি যাচাই করে পাঠানো হয়। প্রতারণা করলে অ্যাকাউন্ট ব্লক করা হবে।",
   withdrawRequire: { enabled: false, minTasks: 0, taskIds: [] },
   tasks: [], uploadImage: "",
-  adZone: "", adLink: "", adReward: 0.5, dailyAdLimit: 10, adCountdown: 15
+  adZone: "", adLink: "", adReward: 0.5, dailyAdLimit: 10, adCountdown: 10
 };
 
 let CFG = Object.assign({}, DEF);
@@ -1861,9 +1843,7 @@ function showOpenApp() {
 function chanChatId(c) {
   const raw = String((c && c.chatId) || "").trim();
   if (raw) {
-    if (/^-100\d+$/.test(raw)) return raw;
-    if (/^\d{9,}$/.test(raw)) return "-100" + raw;   /* -100 ছাড়া দিলে নিজে যোগ হবে */
-    if (/^-\d+$/.test(raw)) return raw;
+    if (/^-?\d+$/.test(raw)) return raw;
     const clean = raw.replace(/^@/, "").replace(/^https?:\/\/t\.me\//i, "").replace(/\/.*$/, "");
     if (clean) return "@" + clean;
   }
@@ -2229,6 +2209,7 @@ function bindMicro() {
   db.ref("users/" + UID + "/microSubs").on("value", s => {
     MICROSUBS = s.val() || {};
     renderTasks(); renderTaskHistory(); renderProfile();
+    if (U && U.refCredited !== true && U.refBy && GATE_DONE) maybeCreditReferral(CURRENT_USER);
   });
 }
 function bindTaskLog() {
@@ -2246,12 +2227,20 @@ function bindTaskCounts() {
 /* ============================================================
    REFERRAL CREDIT — ভেরিফাই ছাড়া কখনো নয়
    ============================================================ */
+function refTasksOk() {
+  const need = num(CFG.refMinTasks, 0);
+  return need <= 0 || doneTaskCount() >= need;
+}
+
 async function maybeCreditReferral(tgUser) {
   if (!U || !UID) return;
   if (U.refCredited === true) { clearStoredRef(); return; }
 
   const refId = String(U.refBy || startParam() || "");
   if (!refId || refId === UID) return;
+
+  /* নতুন ইউজার নির্ধারিত সংখ্যক টাস্ক শেষ না করলে রেফার বোনাস যাবে না */
+  if (!refTasksOk()) return;
 
   /* গেট চালু থাকলে ভেরিফাই ছাড়া বোনাস যাবে না */
   if (gateOn() && (GATE_DONE !== true || U.joinedVerified !== true)) return;
@@ -2346,7 +2335,7 @@ function startRefWatch(tgUser) {
 
   refWatchTimer = setInterval(async () => {
     refWatchTries++;
-    if (refWatchTries > 20) { clearInterval(refWatchTimer); refWatchTimer = null; return; }
+    if (refWatchTries > 20 && refTasksOk()) { clearInterval(refWatchTimer); refWatchTimer = null; return; }
     if (!U || !UID) return;
     if (U.refCredited === true) {
       clearInterval(refWatchTimer); refWatchTimer = null;
@@ -2354,6 +2343,7 @@ function startRefWatch(tgUser) {
       return;
     }
     if (gateOn() && (GATE_DONE !== true || U.joinedVerified !== true)) return;
+    if (!refTasksOk()) return;
     if (!U.refBy) {
       const r = startParam();
       if (r && r !== UID) {
@@ -2819,23 +2809,15 @@ async function claimTelegram(id) {
   if (tgDone(t)) return toast("আগেই সম্পন্ন করেছেন");
   if (taskFull(t)) return toast("এই টাস্কের স্লট শেষ", "err");
 
-  /* চ্যানেল আইডি না থাকলে লিংক থেকে বের করা হয় */
-  const chat = chanChatId({ chatId: String(t.chatId || "").trim(), link: String(t.url || t.link || "").trim() });
-  if (!chat) {
-    haptic("err");
-    return toast("⚠️ এই টাস্কে চ্যানেল আইডি বা পাবলিক লিংক সেট নেই (অ্যাডমিনকে জানান)", "err");
-  }
+  const chat = String(t.chatId || "").trim();
+  if (!chat) return toast("চ্যানেল আইডি সেট করা হয়নি", "err");
 
   mini(true);
-  const chk = await gateCheck(chat, UID);
+  const joined = await isMemberStrict(chanChatId({ chatId: chat, link: chat }), UID);
   mini(false);
 
-  if (!chk.member) {
+  if (!joined) {
     haptic("err");
-    if (chk.reason) {
-      /* আসল কারণ দেখানো হচ্ছে — জয়েন করা থাকলেও বট চেক করতে না পারলে এখানে ধরা পড়বে */
-      return toast("⚠️ ভেরিফাই করা যাচ্ছে না: " + gateReasonText(chk.reason), "err");
-    }
     return toast("❗ আগে চ্যানেলে জয়েন করুন, তারপর বোনাস নিন", "err");
   }
 
@@ -3399,6 +3381,8 @@ function wizDot(n, label) {
 function renderWizard() {
   const box = $("wizBox");
   if (!box) return;
+  const ae = document.activeElement;
+  if (ae && ae.id === "wizAcc") return;   // টাইপ করার সময় রি-রেন্ডার বন্ধ
 
   const step = wiz.step || 1;
   const head = '<div class="wizhead">' + wizDot(1, "মেথড") +
@@ -3438,7 +3422,7 @@ function renderWizard() {
         const c = calcW(s.amount, s.fee);
         const dis = c.total > bal || s.amount < minAll || (maxAll > 0 && s.amount > maxAll);
         return '<button class="stepitem ' + (wiz.stepKey === i ? "on" : "") +
-          (dis ? " dis" : "") + '" ' + (dis ? "disabled" : "") +
+          (dis ? " dis" : "") + '" ' +
           ' onclick="wizPickStep(' + i + ')">' +
           '<div class="samt num">' + money(s.amount) + "</div>" +
           '<div class="sinfo"><div class="a">চার্জ ' + money(s.fee) + "</div>" +
@@ -3498,7 +3482,12 @@ function wizPickStep(i) {
   if (!s) return;
   const c = calcW(s.amount, s.fee);
   const bal = r4(num(U && U.balance));
-  if (c.total > bal) return toast("ব্যালেন্স কম", "err");
+  const md = wiz.method ? methodByName(wiz.method) : null;
+  const minAll = Math.max(num(CFG.minWithdraw, 0), md ? num(md.min, 0) : 0);
+  const maxAll = num(CFG.maxWithdraw, 0);
+  if (s.amount < minAll) { haptic("err"); return toast("সর্বনিম্ন উত্তোলন " + money(minAll), "err"); }
+  if (maxAll > 0 && s.amount > maxAll) { haptic("err"); return toast("সর্বোচ্চ উত্তোলন " + money(maxAll), "err"); }
+  if (c.total > bal) { haptic("err"); return toast("ব্যালেন্স কম — আপনার ব্যালেন্স " + money(bal), "err"); }
   wiz.stepKey = i;
   renderWizard();
   haptic("light");
@@ -3509,7 +3498,7 @@ function wizNext() {
     if (!wiz.method) return toast("মেথড বাছুন", "err");
     wiz.step = 2;
   } else if (wiz.step === 2) {
-    if (wiz.stepKey === null) return toast("পরিমাণ বাছুন", "err");
+    if (wiz.stepKey === null || wiz.stepKey === undefined) return toast("পরিমাণ বাছুন", "err");
     wiz.step = 3;
   }
   renderWizard();
@@ -3669,39 +3658,20 @@ function renderAd() {
   if (zone && !adZoneLoaded) loadZone(zone);
 }
 
-let adZoneFailed = false;
 function loadZone(zone) {
   try {
-    if (window["show_" + zone]) { adZoneLoaded = true; return; }
-    if (document.querySelector('script[data-zone="' + zone + '"]')) return;
+    if (document.querySelector('script[data-zone="' + zone + '"]')) { adZoneLoaded = true; return; }
     const sc = document.createElement("script");
     sc.src = "//libtl.com/sdk.js";
     sc.dataset.zone = zone;
     sc.dataset.sdk = "show_" + zone;
-    sc.onload = () => { adZoneLoaded = true; adZoneFailed = false; };
-    sc.onerror = () => {
-      /* লোড না হলে আবার চেষ্টা করার সুযোগ রাখা হচ্ছে */
-      adZoneFailed = true; adZoneLoaded = false;
-      try { sc.remove(); } catch (e) {}
-    };
     document.body.appendChild(sc);
-  } catch (e) { adZoneFailed = true; }
+    adZoneLoaded = true;
+  } catch (e) {}
 }
 
-/* SDK আসা পর্যন্ত সর্বোচ্চ ৮ সেকেন্ড অপেক্ষা করে */
-async function waitAdFn(zone) {
-  for (let i = 0; i < 16; i++) {
-    const fn = window["show_" + zone];
-    if (typeof fn === "function") return fn;
-    if (adZoneFailed) { adZoneFailed = false; loadZone(zone); }
-    await sleep(500);
-  }
-  return null;
-}
-
-let adBusy = false;
-$("adBtn").addEventListener("click", async () => {
-  if (!U || adBusy) return;
+$("adBtn").addEventListener("click", () => {
+  if (!U) return;
   const limit = Math.max(1, num(CFG.dailyAdLimit, 10));
   if (adsToday() >= limit) return toast("আজকের লিমিট শেষ", "err");
 
@@ -3714,64 +3684,24 @@ $("adBtn").addEventListener("click", async () => {
   const zone = String(CFG.adZone || "").trim();
   const link = String(CFG.adLink || "").trim();
 
-  /* ডাইরেক্ট লিংক সেট থাকলে সেটাই আগে: লিংক খুলবে → ১৫ সেকেন্ড গণনা → বোনাস নিন */
-  if (link) { haptic("light"); openLink(link); startAdCountdown(); return; }
-
   if (zone) {
-    adBusy = true;
-    haptic("light");
-    $("adBtnTxt").textContent = "অ্যাড লোড হচ্ছে…";
-    try {
-      loadZone(zone);
-      const fn = await waitAdFn(zone);
-      if (!fn) {
-        /* SDK না এলে লিংক থাকলে সেটা দিয়ে চালানো হবে */
-        if (link) { adBusy = false; renderAd(); openLink(link); startAdCountdown(); return; }
-        toast("অ্যাড সার্ভার লোড হয়নি (ইন্টারনেট/অ্যাডব্লকার বা জোন আইডি চেক করুন)", "err");
-      } else {
-        /* ১৫ সেকেন্ডের সিস্টেম: অ্যাড দেখা শেষ + কমপক্ষে ১৫ সেকেন্ড পার হলে তবেই বোনাস */
-        const need = Math.max(15, num(CFG.adCountdown, 15)) * 1000;
-        const t0 = Date.now();
-        $("adBtn").disabled = true;
-        const tick = setInterval(() => {
-          const left = Math.max(0, Math.ceil((need - (Date.now() - t0)) / 1000));
-          $("adBtnTxt").textContent = left > 0 ? "অ্যাড দেখুন… " + left + "s" : "বোনাস যোগ হচ্ছে…";
-        }, 250);
-        let ok = true, lastErr = "";
-        const errTxt = e => { try { return String((e && (e.message || e.reason || e.error)) || (typeof e === "string" ? e : JSON.stringify(e)) || "").slice(0, 60); } catch (x) { return ""; } };
-        const t1 = Date.now();
-        try { await fn(); } catch (e) { ok = false; lastErr = errTxt(e); }
-        /* অ্যাড সঙ্গে সঙ্গে ফেইল করলে (৪ সেকেন্ডের মধ্যে) একবার আবার চেষ্টা */
-        if (!ok && (Date.now() - t1) < 4000) {
-          await sleep(1200);
-          ok = true;
-          try { await fn(); } catch (e) { ok = false; lastErr = errTxt(e); }
-        }
-        if (ok) {
-          const rem = need - (Date.now() - t0);
-          if (rem > 0) await sleep(rem);
-          clearInterval(tick);
-          adBusy = false;
-          await payAd();
-          return;
-        }
-        clearInterval(tick);
-        toast("অ্যাড সম্পূর্ণ দেখা হয়নি বা এখন কোনো অ্যাড নেই" + (lastErr ? " [" + lastErr + "]" : "") + " — একটু পরে আবার চেষ্টা করুন", "err");
-      }
-    } catch (e) {
-      toast("অ্যাড চালু করা যায়নি", "err");
+    const fn = window["show_" + zone];
+    if (typeof fn === "function") {
+      haptic("light");
+      Promise.resolve(fn()).then(() => payAd()).catch(() => toast("অফার সম্পন্ন হয়নি", "err"));
+      return;
     }
-    adBusy = false;
-    renderAd();
+    loadZone(zone);
+    toast("অ্যাড লোড হচ্ছে, ৫ সেকেন্ড পর আবার চেষ্টা করুন", "err");
     return;
   }
 
   if (link) { openLink(link); startAdCountdown(); return; }
-  toast("অ্যাড কনফিগার করা নেই (অ্যাডমিন প্যানেলে অ্যাড জোন/লিংক দিন)", "err");
+  toast("অ্যাড কনফিগার করা নেই", "err");
 });
 
 function startAdCountdown() {
-  const total = Math.max(15, num(CFG.adCountdown, 15));
+  const total = Math.max(5, num(CFG.adCountdown, 10));
   adLeft = total;
   const btn = $("adBtn");
   btn.disabled = true;
