@@ -3714,6 +3714,9 @@ $("adBtn").addEventListener("click", async () => {
   const zone = String(CFG.adZone || "").trim();
   const link = String(CFG.adLink || "").trim();
 
+  /* ডাইরেক্ট লিংক সেট থাকলে সেটাই আগে: লিংক খুলবে → ১৫ সেকেন্ড গণনা → বোনাস নিন */
+  if (link) { haptic("light"); openLink(link); startAdCountdown(); return; }
+
   if (zone) {
     adBusy = true;
     haptic("light");
