@@ -1141,17 +1141,32 @@ background:linear-gradient(100deg,#8a6a1c 20%,#fff3b0 40%,#f9d56e 50%,#fff3b0 60
   </div>
 </div>
 <script>
-(function(){try{
-var tg=window.Telegram&&Telegram.WebApp,u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
-var wel=document.getElementById("b4Wel"),box=document.getElementById("boot");
-if(!u){if(box)box.classList.add("b4-nouser");return}
-var name=((u.first_name||"")+" "+(u.last_name||"")).trim()||"VIP Member";
-document.getElementById("b4Un").textContent=name;
-document.getElementById("b4Us").textContent=u.username?"@"+u.username:"";
-var ini=document.getElementById("b4Ini"),img=document.getElementById("b4Av");
-ini.textContent=(name.charAt(0)||"V").toUpperCase();
-if(u.photo_url){img.onload=function(){img.style.display="block";ini.style.display="none"};img.onerror=function(){img.style.display="none"};img.src=u.photo_url}
-}catch(e){}})();
+(function(){
+var box=document.getElementById("boot"),done=false,tries=0;
+function getUser(){
+ try{var tg=window.Telegram&&Telegram.WebApp;
+  if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)return tg.initDataUnsafe.user;
+  var raw=(tg&&tg.initData)||"";
+  if(!raw){var h=location.hash.replace(/^#/,"");var p=new URLSearchParams(h);raw=p.get("tgWebAppData")||""}
+  if(raw){var j=new URLSearchParams(raw).get("user");if(j)return JSON.parse(j)}
+ }catch(e){}
+ return null}
+function fill(u){
+ var name=((u.first_name||"")+" "+(u.last_name||"")).trim()||"VIP Member";
+ document.getElementById("b4Un").textContent=name;
+ document.getElementById("b4Us").textContent=u.username?"@"+u.username:"";
+ var ini=document.getElementById("b4Ini"),img=document.getElementById("b4Av");
+ ini.textContent=(name.charAt(0)||"V").toUpperCase();
+ if(u.photo_url){img.onload=function(){img.style.display="block";ini.style.display="none"};img.onerror=function(){img.style.display="none"};img.src=u.photo_url}
+ box&&box.classList.remove("b4-nouser");done=true}
+function tick(){
+ if(done)return;var u=getUser();
+ if(u){fill(u);return}
+ if(++tries>=15){box&&box.classList.add("b4-nouser");return}
+ setTimeout(tick,200)}
+box&&box.classList.add("b4-nouser");
+tick();
+})();
 </script>
 <script>
 (function(){var m=["আপনার অ্যাকাউন্ট প্রস্তুত হচ্ছে…","নিরাপদ সংযোগ যাচাই হচ্ছে…","ব্যালেন্স ও টাস্ক লোড হচ্ছে…","প্রায় শেষ, একটু অপেক্ষা করুন…"],i=0,e=document.getElementById("bootSub");
