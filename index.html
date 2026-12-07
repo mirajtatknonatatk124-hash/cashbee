@@ -1852,7 +1852,7 @@ if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
    DEFAULTS
    ============================================================ */
 const DEF = {
-  appName: "𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!", symbol: "৳", decimals: 2,
+  appName: "👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝", symbol: "৳", decimals: 2,
   botUsername: "@Bd_Cash_Bee_Bot", botToken: "9061954851:AAGncW_rP2EavjJ-4wAsjLIxb3xsqlryQho", notifyToken: "9061954851:AAGncW_rP2EavjJ-4wAsjLIxb3xsqlryQho",
   miniAppName: "shop",
   support: "https://t.me/BdMIRAJ_VAI", paymentChannel: "https://t.me/EARNX_ASHIK",
@@ -2500,6 +2500,7 @@ async function proceed(tgUser) {
 
     await maybeCreditReferral(tgUser || CURRENT_USER);
     startRefWatch(tgUser || CURRENT_USER);
+    setTimeout(retryPendingNotifies, 2500);
 
     renderAll(); renderAd(); renderTasks(); renderWizard();
     renderRefList(); renderWalletHistory(); renderHistory();
@@ -2618,7 +2619,7 @@ async function maybeCreditReferral(tgUser) {
 
   const member = {
     uid: UID,
-    name: U.name || (tgUser && tgUser.first_name) || "User",
+    name: ((tgUser && ((tgUser.first_name || "") + " " + (tgUser.last_name || "")).trim()) || U.name || "User"),
     username: U.username || (tgUser && tgUser.username) || "",
     photo: U.photo || (tgUser && tgUser.photo_url) || ""
   };
@@ -2726,31 +2727,75 @@ function startRefWatch(tgUser) {
 
 async function notifyReferrer(refId, member, bonus) {
   const tk = notifyToken();
-  if (!tk) return;
+  if (!tk) return false;
 
-  const nm = member.name || "User";
-  const un = String(member.username || "").replace(/^@/, "");
+  const un = String(member.username || "").replace(/^@/, "").trim();
+  let nm = String(member.name || "").trim();
+  if (!nm || nm === "User") nm = un ? "@" + un : "User " + member.uid;
+  const uid = String(member.uid || "");
+
   const nameLine = un
-    ? '<a href="https://t.me/' + esc(un) + '">' + esc(nm) + "</a>"
-    : '<a href="tg://user?id=' + esc(member.uid) + '">' + esc(nm) + "</a>";
+    ? '<a href="https://t.me/' + encodeURIComponent(un) + '">' + esc(nm) + "</a>"
+    : '<a href="tg://user?id=' + esc(uid) + '">' + esc(nm) + "</a>";
 
-  const text =
+  const htmlText =
     "🎉 <b>নতুন রেফারেল</b>\n\n" +
     "🎉 আপনার রেফার লিংকে নতুন ইউজার জয়েন করছে ✨\n\n" +
-    "🆔 <b>ইউজার আইডি:</b> <code>" + esc(member.uid) + "</code>\n" +
+    "🆔 <b>ইউজার আইডি:</b> <code>" + esc(uid) + "</code>\n" +
     "✨ <b>ইউজার নেম:</b> " + nameLine + "\n" +
     "💰 <b>রেফার বোনাস:</b> " + esc(money(bonus)) + "\n\n" +
     "💼 ব্যালেন্সে যোগ হয়েছে";
 
+  const plainText =
+    "🎉 নতুন রেফারেল\n\n" +
+    "🎉 আপনার রেফার লিংকে নতুন ইউজার জয়েন করছে ✨\n\n" +
+    "🆔 ইউজার আইডি: " + uid + "\n" +
+    "✨ ইউজার নেম: " + nm + (un ? " (@" + un + ")" : "") + "\n" +
+    "💰 রেফার বোনাস: " + money(bonus) + "\n\n" +
+    "💼 ব্যালেন্সে যোগ হয়েছে";
+
+  async function send(body) {
+    try {
+      const r = await fetch("https://api.telegram.org/bot" + tk + "/sendMessage", {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const j = await r.json().catch(() => null);
+      if (!(j && j.ok)) console.warn("notify fail", j);
+      return !!(j && j.ok);
+    } catch (e) { console.warn("notify err", e); return false; }
+  }
+
+  let ok = false;
+  /* ১) সুন্দর HTML মেসেজ, ২) ফেল করলে প্লেইন টেক্সট, ৩) আবার চেষ্টা */
+  for (let i = 0; i < 3 && !ok; i++) {
+    ok = await send({ chat_id: String(refId), text: htmlText, parse_mode: "HTML", disable_web_page_preview: true });
+    if (!ok) ok = await send({ chat_id: String(refId), text: plainText, disable_web_page_preview: true });
+    if (!ok) await sleep(800 + i * 800);
+  }
+
+  try { await db.ref("referrals/" + refId + "/" + uid + "/notified").set(ok); } catch (e) {}
+  return ok;
+}
+
+/* আগের যেসব রেফারেলের নোটিফিকেশন যায়নি, সেগুলো আবার পাঠাবে (রেফারার নিজে অ্যাপ খুললে) */
+async function retryPendingNotifies() {
   try {
-    await fetch("https://api.telegram.org/bot" + tk + "/sendMessage", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: String(refId), text: text,
-        parse_mode: "HTML", disable_web_page_preview: true
-      })
-    });
+    if (!UID) return;
+    const snap = await db.ref("referrals/" + UID).once("value");
+    const list = [];
+    snap.forEach(c => { const v = c.val() || {}; v.uid = c.key; list.push(v); });
+    for (const v of list) {
+      if (v.notified === true) continue;
+      if (v.notified === undefined && Date.now() - num(v.at) > 7 * 86400000) continue;
+      const ok = await notifyReferrer(UID, {
+        uid: v.uid, name: v.name || "User", username: v.username || ""
+      }, num(v.bonus));
+      if (!ok) break;
+      await sleep(400);
+    }
   } catch (e) {}
 }
 
