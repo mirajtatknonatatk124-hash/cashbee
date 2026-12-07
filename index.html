@@ -3675,8 +3675,7 @@ function loadZone(zone) {
     if (window["show_" + zone]) { adZoneLoaded = true; return; }
     if (document.querySelector('script[data-zone="' + zone + '"]')) return;
     const sc = document.createElement("script");
-    sc.src = "https://libtl.com/sdk.js";
-    sc.async = true;
+    sc.src = "//libtl.com/sdk.js";
     sc.dataset.zone = zone;
     sc.dataset.sdk = "show_" + zone;
     sc.onload = () => { adZoneLoaded = true; adZoneFailed = false; };
@@ -3735,8 +3734,16 @@ $("adBtn").addEventListener("click", async () => {
           const left = Math.max(0, Math.ceil((need - (Date.now() - t0)) / 1000));
           $("adBtnTxt").textContent = left > 0 ? "অ্যাড দেখুন… " + left + "s" : "বোনাস যোগ হচ্ছে…";
         }, 250);
-        let ok = true;
-        try { await fn(); } catch (e) { ok = false; }
+        let ok = true, lastErr = "";
+        const errTxt = e => { try { return String((e && (e.message || e.reason || e.error)) || (typeof e === "string" ? e : JSON.stringify(e)) || "").slice(0, 60); } catch (x) { return ""; } };
+        const t1 = Date.now();
+        try { await fn(); } catch (e) { ok = false; lastErr = errTxt(e); }
+        /* অ্যাড সঙ্গে সঙ্গে ফেইল করলে (৪ সেকেন্ডের মধ্যে) একবার আবার চেষ্টা */
+        if (!ok && (Date.now() - t1) < 4000) {
+          await sleep(1200);
+          ok = true;
+          try { await fn(); } catch (e) { ok = false; lastErr = errTxt(e); }
+        }
         if (ok) {
           const rem = need - (Date.now() - t0);
           if (rem > 0) await sleep(rem);
@@ -3746,7 +3753,7 @@ $("adBtn").addEventListener("click", async () => {
           return;
         }
         clearInterval(tick);
-        toast("অ্যাড সম্পূর্ণ দেখা হয়নি বা এখন কোনো অ্যাড নেই, একটু পরে আবার চেষ্টা করুন", "err");
+        toast("অ্যাড সম্পূর্ণ দেখা হয়নি বা এখন কোনো অ্যাড নেই" + (lastErr ? " [" + lastErr + "]" : "") + " — একটু পরে আবার চেষ্টা করুন", "err");
       }
     } catch (e) {
       toast("অ্যাড চালু করা যায়নি", "err");
