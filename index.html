@@ -1028,6 +1028,56 @@ box-shadow:0 0 28px rgba(59,130,246,.5);transition:transform 3.2s cubic-bezier(.
 .bootbar2{background:rgba(167,139,250,.14)!important;border-color:rgba(167,139,250,.28)!important}
 .bootsub{color:#D8C8F5!important}
 </style>
+<style id="rzcss">
+.rz-hero{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px;border-radius:22px;color:#fff;position:relative;overflow:hidden;
+ background:linear-gradient(135deg,#7C3AED,#EC4899 55%,#F59E0B);box-shadow:0 18px 40px rgba(124,58,237,.35)}
+.rz-hero::after{content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:shine 4s ease-in-out infinite}
+.rz-hl small,.rz-hr small{display:block;font-size:11px;opacity:.85}.rz-hl b{font-size:24px;font-weight:700}
+.rz-hr{text-align:right}.rz-hr b{font:700 34px 'Space Grotesk',sans-serif;line-height:1}
+.rz-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 14px}
+.rz-tile{position:relative;padding:10px 2px 8px;border-radius:16px;background:linear-gradient(160deg,var(--card-a),var(--card-b));border:1px solid var(--stroke);
+ display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9.5px;color:var(--muted);text-align:center;line-height:1.15}
+.rz-tile i{font-size:17px;color:var(--gold)}
+.rz-tile.rd{border-color:rgba(52,211,153,.6);box-shadow:0 0 14px rgba(52,211,153,.25);color:var(--ink)}
+.rz-tile.rd::after{content:"";position:absolute;top:6px;right:7px;width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 8px #34D399}
+.rz-card{position:relative;overflow:hidden;margin-bottom:12px;padding:14px;border-radius:20px;background:linear-gradient(160deg,var(--card-a),var(--card-b));border:1px solid var(--stroke);box-shadow:var(--shadow);animation:fadeUp .4s var(--ease)}
+.rz-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--c1),var(--c2))}
+.rz-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rz-i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:19px;color:#fff;flex-shrink:0;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.rz-t{font-weight:700;font-size:15px}.rz-d{font-size:11.5px;color:var(--muted);line-height:1.4}.rz-d b{color:var(--ink)}
+.rz-bd{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:9.5px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.rz-btn{width:100%;padding:12px;border-radius:14px;font-weight:700;font-size:13.5px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.rz-btn.sm{width:auto;padding:8px 16px;font-size:12.5px;flex-shrink:0}
+.rz-btn:disabled{filter:grayscale(.6);box-shadow:none}
+.rz-row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.rz-row input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--stroke);background:var(--input-bg);color:var(--ink);font:600 13px 'Space Grotesk',sans-serif;text-transform:uppercase}
+.rz-bar{height:9px;border-radius:9px;background:var(--track);overflow:hidden;margin:2px 0 10px}.rz-bar.s{height:6px;margin:5px 0 3px}
+.rz-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .6s var(--ease)}
+.rz-boxes,.rz-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rz-nums{grid-template-columns:repeat(5,1fr);gap:8px}
+.rz-bx{height:78px;border-radius:16px;display:grid;place-items:center;font-size:30px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 10px 22px rgba(0,0,0,.3);animation:floaty 3s ease-in-out infinite}
+.rz-bx:nth-child(2){animation-delay:.4s}.rz-bx:nth-child(3){animation-delay:.8s}
+.rz-bx.open{animation:none;background:var(--soft);color:var(--gold);font-size:16px;border:1px solid var(--stroke)}.rz-bx:disabled:not(.open){opacity:.45;animation:none}
+.rz-nm{height:46px;border-radius:14px;font:700 18px 'Space Grotesk',sans-serif;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}.rz-nm:disabled{opacity:.4}
+.rz-note{margin-top:10px;text-align:center;font-size:12px;color:var(--muted)}.rz-note.w{color:var(--green);font-weight:600}
+.rz-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
+.rz-day{padding:7px 0;border-radius:11px;text-align:center;background:var(--soft);border:1px solid var(--stroke)}
+.rz-day small{display:block;font-size:8.5px;color:var(--muted)}.rz-day b{font:700 12px 'Space Grotesk',sans-serif}
+.rz-day.ok{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-color:transparent}.rz-day.ok small{color:rgba(255,255,255,.85)}
+.rz-day.now{border-color:var(--c1);box-shadow:0 0 12px var(--c1)}
+.rz-ar{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--stroke)}.rz-ar:first-of-type{border-top:0}
+.rz-am{flex:1;min-width:0}.rz-am b{font-size:13px}.rz-am small{font-size:10.5px;color:var(--muted)}.rz-done{color:var(--green);font-size:22px}
+.rz-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.rz-stats div{padding:10px 4px;border-radius:14px;text-align:center;background:var(--soft);border:1px solid var(--stroke)}
+.rz-stats b{display:block;font:700 14px 'Space Grotesk',sans-serif}.rz-stats span{font-size:10.5px;color:var(--muted)}
+.rz-bars{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:92px;font-size:9.5px;color:var(--muted);text-align:center}
+.rz-bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.rz-bars i{width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--c1),var(--c2))}
+.rz-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.rz-chip{padding:10px;border-radius:14px;background:var(--soft);border:1px solid var(--stroke);display:flex;flex-direction:column;gap:1px}
+.rz-chip span{font:700 15px 'Space Grotesk',sans-serif;color:var(--gold)}.rz-chip small{font-size:10.5px;color:var(--muted)}
+.rz-chip.on{border-color:var(--c1);box-shadow:0 0 14px rgba(168,85,247,.35)}.rz-chip.lock{opacity:.5}
+.rz-of{padding:10px 12px;margin-bottom:8px;border-radius:14px;background:var(--soft);border:1px solid var(--stroke)}.rz-of b{font-size:13px}
+</style>
 </head>
 <body data-theme="dark">
 
@@ -1229,8 +1279,8 @@ new MutationObserver(function(){
         <div><div class="at1">সাপোর্ট</div><div class="at2">সাহায্য নিন</div></div>
       </button>
       <button class="acttile t-cyan hubtile" onclick="goPage('hub')" style="grid-column:1/-1">
-        <div class="aic"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-        <div><div class="at1">ফিচার হাব <span class="hubnew">NEW</span></div><div class="at2">ডেইলি বোনাস, স্পিন, প্রোমো কোড, Earn প্ল্যান ও আরও</div></div>
+        <div class="aic"><i class="fa-solid fa-gift"></i></div>
+        <div><div class="at1">রিওয়ার্ড জোন <span class="hubnew">NEW</span></div><div class="at2">লাকি বক্স, মাইনিং, মিশন, ট্রফি ও আরও ১০টি ফিচার</div></div>
       </button>
     </div>
 
@@ -1346,7 +1396,7 @@ new MutationObserver(function(){
     <div class="pxpay">
       <span class="pxjoin"><i class="fa-solid fa-crown"></i> PREMIUM JOIN</span>
       <div class="pxt">আপনি টাকা তুলতে পারবেন, ভাই!</div>
-      <div class="pxs">ডলারে উত্তোলন করুন — <b>Binance</b> ও <b>xRocket</b> এর মাধ্যমে</div>
+      <div class="pxs"><b>বিকাশ, নগদ, রকেট</b> ও <b>ডলারে (Binance, xRocket)</b> উত্তোলন করুন</div>
       <div class="pxm"><span class="bk"><i class="fa-solid fa-circle-dollar-to-slot"></i> Binance</span><span class="ng"><i class="fa-solid fa-rocket"></i> xRocket</span></div>
     </div>
 
@@ -1362,7 +1412,7 @@ new MutationObserver(function(){
 
   <section class="page" id="page-hub">
     <div class="hubhead"><button class="hubback" onclick="goPage('home')"><i class="fa-solid fa-arrow-left"></i></button>
-      <div><div class="hubt">ফিচার হাব</div><div class="hubs">বোনাস, প্ল্যান ও আরও অনেক কিছু</div></div></div>
+      <div><div class="hubt">রিওয়ার্ড জোন</div><div class="hubs">১০টি নতুন ফিচার · বোনাস, মিশন ও আরও</div></div></div>
     <div id="hubBox"></div>
   </section>
 
@@ -1515,8 +1565,11 @@ const DEF = {
   feeMode: "cut",
   withdrawNote: "পেমেন্ট ২৪–৭২ ঘণ্টার মধ্যে প্রসেস করা হয়।",
   methods: [
-    { name: "Binance", image: "", placeholder: "Binance Pay ID / USDT (TRC20) ঠিকানা", min: 50 },
-    { name: "xRocket", image: "", placeholder: "xRocket ইউজারনেম / USDT ঠিকানা", min: 50 }
+    { name: "বিকাশ", image: "", placeholder: "01XXXXXXXXX", min: 0, cur: "BDT" },
+    { name: "নগদ", image: "", placeholder: "01XXXXXXXXX", min: 0, cur: "BDT" },
+    { name: "রকেট", image: "", placeholder: "01XXXXXXXXX", min: 0, cur: "BDT" },
+    { name: "Binance", image: "", placeholder: "Binance Pay ID / USDT (TRC20) ঠিকানা", min: 0, cur: "USD" },
+    { name: "xRocket", image: "", placeholder: "xRocket ইউজারনেম / USDT ঠিকানা", min: 0, cur: "USD" }
   ],
   channelsEnabled: true,
   channels: [{ name: "BD TASK ZONE", link: "https://t.me/BD_TASK_ZONE", chatId: "-1003854111904" }],
@@ -1524,7 +1577,7 @@ const DEF = {
   warnText: "সকল পেমেন্ট ম্যানুয়ালি যাচাই করে পাঠানো হয়। প্রতারণা করলে অ্যাকাউন্ট ব্লক করা হবে।",
   withdrawRequire: { enabled: false, minTasks: 0, taskIds: [] },
   tasks: [], uploadImage: "",
-  adZone: "", adLink: "", adReward: 0.5, dailyAdLimit: 10, adCountdown: 10
+  gigaId: "", adReward: 0.5, dailyAdLimit: 10
 };
 
 let CFG = Object.assign({}, DEF);
@@ -1552,6 +1605,13 @@ const sym = () => CFG.symbol || "৳";
 const money = v => sym() + fmt(v);
 const usdv = v => (num(v,0) / Math.max(0.0001, num(CFG && CFG.usdRate, 120)));
 const usd = v => "$" + usdv(v).toFixed(2);
+function methodCur(name) {
+  const m = (CFG.methods || []).find(x => x.name === name);
+  if (m && (m.cur === "USD" || m.cur === "BDT")) return m.cur;
+  return /binance|xrocket|usdt|crypto|paypal|payeer/i.test(String(name || "")) ? "USD" : "BDT";
+}
+const payTxt = (v, name) => methodCur(name) === "USD" ? usd(v) : money(v);
+function effMax(minAll) { const mx = num(CFG.maxWithdraw, 0); return (mx > 0 && mx < minAll) ? 0 : mx; }
 const verifyToken = () => String(CFG.botToken || FALLBACK_VERIFY_TOKEN || "").trim();
 const notifyToken = () => String(CFG.notifyToken || CFG.botToken || FALLBACK_NOTIFY_TOKEN || "").trim();
 const botName = () => String(CFG.botUsername || "").replace(/^@/, "").trim();
@@ -1794,7 +1854,7 @@ function normalise(v) {
   const c = Object.assign({}, DEF, v);
   if (!Array.isArray(c.channels)) c.channels = [];
   if (!Array.isArray(c.methods) || !c.methods.length) c.methods = DEF.methods.slice();
-  c.methods = (Array.isArray(c.methods) ? c.methods : []).filter(m => m && !/^(বিকাশ|নগদ|bkash|nagad)$/i.test(String(m.name || "").trim()));
+  c.methods = (Array.isArray(c.methods) ? c.methods : []).filter(m => m && m.name);
   if (!c.methods.length) c.methods = DEF.methods.slice();
   if (!(num(c.usdRate, 0) > 0)) c.usdRate = DEF.usdRate;
   if (!Array.isArray(c.withdrawSteps) || !c.withdrawSteps.length) c.withdrawSteps = DEF.withdrawSteps.slice();
@@ -3434,7 +3494,7 @@ function renderWizard() {
     const md = wiz.method ? methodByName(wiz.method) : null;
     const mMin = md ? num(md.min, 0) : 0;
     const minAll = Math.max(num(CFG.minWithdraw, 0), mMin);
-    const maxAll = num(CFG.maxWithdraw, 0);
+    const maxAll = effMax(minAll);
 
     body = '<div class="wizbal"><span>আপনার ব্যালেন্স</span><b>' + money(bal) + "</b></div>" +
       '<div class="stepbox2">' + stepsList().map((s, i) => {
@@ -3445,7 +3505,7 @@ function renderWizard() {
           ' onclick="wizPickStep(' + i + ')">' +
           '<div class="samt num">' + money(s.amount) + "</div>" +
           '<div class="sinfo"><div class="a">চার্জ ' + money(s.fee) + "</div>" +
-          '<div class="b">পাবেন ' + usd(c.payout) + "</div></div>" +
+          '<div class="b">পাবেন ' + payTxt(c.payout, wiz.method) + "</div></div>" +
           '<div class="schk"><i class="fa-solid fa-check"></i></div>' +
         "</button>";
       }).join("") + "</div>" +
@@ -3463,11 +3523,11 @@ function renderWizard() {
     const c = calcW(s.amount, s.fee);
     const bal = r4(num(U && U.balance));
     const md = wiz.method ? methodByName(wiz.method) : null;
-    const ph = (md && md.placeholder) || "ওয়ালেট ঠিকানা / আইডি";
+    const ph = (md && md.placeholder) || (methodCur(wiz.method) === "USD" ? "ওয়ালেট ঠিকানা / আইডি" : "01XXXXXXXXX");
 
     body = '<div class="wizbal"><span>আপনার ব্যালেন্স</span><b>' + money(bal) + "</b></div>" +
-      '<div class="field"><label>ওয়ালেট / পেমেন্ট আইডি (' + esc(wiz.method || "") + ")</label>" +
-        '<input id="wizAcc" inputmode="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="' + esc(ph) + '" ' +
+      '<div class="field"><label>' + (methodCur(wiz.method) === "USD" ? "ওয়ালেট / পেমেন্ট আইডি" : "পেমেন্ট নম্বর") + ' (' + esc(wiz.method || "") + ")</label>" +
+        '<input id="wizAcc" inputmode="' + (methodCur(wiz.method) === "USD" ? "text" : "numeric") + '" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="' + esc(ph) + '" ' +
         'value="' + esc(wiz.account || "") + '" oninput="wiz.account=this.value"></div>' +
       '<div class="wsum">' +
         '<div class="sr"><span>উত্তোলন</span><b>' + money(c.amount) + "</b></div>" +
@@ -3475,8 +3535,8 @@ function renderWizard() {
         '<div class="sr tot"><span>' +
           (String(CFG.feeMode) === "add" ? "মোট কাটবে" : "ব্যালেন্স থেকে কাটবে") +
           "</span><b>" + money(c.total) + "</b></div>" +
-        '<div class="sr recv"><span>আপনি পাবেন (USDT)</span><b>' + usd(c.payout) + "</b></div>" +
-        '<div class="sr"><span>রেট</span><b>$1 = ' + money(num(CFG.usdRate, 120)) + "</b></div>" +
+        '<div class="sr recv"><span>আপনি পাবেন' + (methodCur(wiz.method) === "USD" ? " (USDT)" : "") + '</span><b>' + payTxt(c.payout, wiz.method) + "</b></div>" +
+        (methodCur(wiz.method) === "USD" ? '<div class="sr"><span>রেট</span><b>$1 = ' + money(num(CFG.usdRate, 120)) + "</b></div>" : "") +
       "</div>" +
       '<div style="display:flex;gap:8px">' +
         '<button class="primary grey" style="flex:0 0 40%" onclick="wizBack()">' +
@@ -3504,7 +3564,7 @@ function wizPickStep(i) {
   const bal = r4(num(U && U.balance));
   const md = wiz.method ? methodByName(wiz.method) : null;
   const minAll = Math.max(num(CFG.minWithdraw, 0), md ? num(md.min, 0) : 0);
-  const maxAll = num(CFG.maxWithdraw, 0);
+  const maxAll = effMax(minAll);
   if (s.amount < minAll) { haptic("err"); return toast("সর্বনিম্ন উত্তোলন " + money(minAll), "err"); }
   if (maxAll > 0 && s.amount > maxAll) { haptic("err"); return toast("সর্বোচ্চ উত্তোলন " + money(maxAll), "err"); }
   if (c.total > bal) { haptic("err"); return toast("ব্যালেন্স কম — আপনার ব্যালেন্স " + money(bal), "err"); }
@@ -3569,7 +3629,8 @@ async function submitWithdraw() {
   wiz.account = acc;
 
   if (!wiz.method) { wiz.step = 1; renderWizard(); return toast("মেথড বাছুন", "err"); }
-  if (acc.replace(/\s/g, "").length < 5) return toast("সঠিক ওয়ালেট / আইডি দিন", "err");
+  if (methodCur(wiz.method) === "USD") { if (acc.replace(/\s/g, "").length < 5) return toast("সঠিক ওয়ালেট / আইডি দিন", "err"); }
+  else if (acc.replace(/\D/g, "").length < 6) return toast("সঠিক নম্বর দিন", "err");
 
   const req = meetsTaskRequirement();
   if (!req.ok) { haptic("err"); return toast(req.msg || "টাস্ক শর্ত পূরণ হয়নি", "err"); }
@@ -3612,7 +3673,8 @@ async function submitWithdraw() {
       id: wid, hid: hRef.key, uid: UID,
       name: U.name || "User", username: U.username || "", photo: U.photo || "",
       amount: c.amount, fee: c.fee, total: c.total, payout: c.payout,
-      currency: "USD", usd: Math.round(usdv(c.payout) * 100) / 100, rate: num(CFG.usdRate, 120),
+      currency: methodCur(wiz.method),
+      usd: methodCur(wiz.method) === "USD" ? Math.round(usdv(c.payout) * 100) / 100 : null, rate: num(CFG.usdRate, 120),
       method: wiz.method, account: acc,
       status: "pending", refunded: false, reason: "", time: Date.now()
     });
@@ -3627,7 +3689,7 @@ async function submitWithdraw() {
     wiz = { step: 1, method: null, stepKey: null, account: "" };
     renderWizard();
     mini(false);
-    toast("অনুরোধ জমা হয়েছে · " + usd(c.payout) + " পাবেন", "ok");
+    toast("অনুরোধ জমা হয়েছে · " + payTxt(c.payout, wiz.method) + " পাবেন", "ok");
     haptic("ok");
     healWithdrawals();
   } catch (e) {
@@ -3643,7 +3705,7 @@ async function submitWithdraw() {
 /* ============================================================
    AD SYSTEM
    ============================================================ */
-let adZoneLoaded = false;
+let gigaLoaded = false, gigaBusy = false;
 
 function adsToday() {
   if (!U) return 0;
@@ -3652,12 +3714,13 @@ function adsToday() {
   return num(ads.count, 0);
 }
 
+function gigaId() { return String(CFG.gigaId || "").trim(); }
+
 function renderAd() {
-  const zone = String(CFG.adZone || "").trim();
-  const link = String(CFG.adLink || "").trim();
+  const gid = gigaId();
   const card = $("adCard");
 
-  if (!zone && !link) { card.classList.add("hide"); return; }
+  if (!gid) { card.classList.add("hide"); return; }
   card.classList.remove("hide");
 
   $("adRewardTxt").textContent = money(CFG.adReward);
@@ -3671,76 +3734,52 @@ function renderAd() {
   if (done >= limit) {
     btn.disabled = true;
     $("adBtnTxt").textContent = "আজকের লিমিট শেষ";
-  } else if (adTimer === null) {
+  } else if (!gigaBusy) {
     btn.disabled = false;
     $("adBtnTxt").textContent = "Click here";
   }
 
-  if (zone && !adZoneLoaded) loadZone(zone);
+  if (!gigaLoaded) loadGiga(gid);
 }
 
-function loadZone(zone) {
-  try {
-    if (document.querySelector('script[data-zone="' + zone + '"]')) { adZoneLoaded = true; return; }
+/* GigaPub — প্রধান সার্ভার ব্যর্থ হলে ব্যাকআপ সার্ভার */
+function loadGiga(id) {
+  if (gigaLoaded) return;
+  gigaLoaded = true;
+  const hosts = ["https://ad.gigapub.tech", "https://ru-ad.gigapub.tech"];
+  let i = 0;
+  (function next() {
     const sc = document.createElement("script");
-    sc.src = "//libtl.com/sdk.js";
-    sc.dataset.zone = zone;
-    sc.dataset.sdk = "show_" + zone;
-    document.body.appendChild(sc);
-    adZoneLoaded = true;
-  } catch (e) {}
+    sc.async = true;
+    sc.src = hosts[i] + "/script?id=" + encodeURIComponent(id);
+    sc.onerror = () => { sc.remove(); if (++i < hosts.length) next(); else gigaLoaded = false; };
+    document.head.appendChild(sc);
+  })();
 }
 
 $("adBtn").addEventListener("click", () => {
-  if (!U) return;
+  if (!U || gigaBusy) return;
   const limit = Math.max(1, num(CFG.dailyAdLimit, 10));
   if (adsToday() >= limit) return toast("আজকের লিমিট শেষ", "err");
 
-  if ($("adBtn").dataset.claim === "1") {
-    $("adBtn").dataset.claim = "";
-    payAd();
+  const gid = gigaId();
+  if (!gid) return toast("অ্যাড কনফিগার করা নেই", "err");
+
+  if (typeof window.showGiga !== "function") {
+    loadGiga(gid);
+    toast("অ্যাড লোড হচ্ছে, কয়েক সেকেন্ড পর আবার চেষ্টা করুন", "err");
     return;
   }
 
-  const zone = String(CFG.adZone || "").trim();
-  const link = String(CFG.adLink || "").trim();
-
-  if (zone) {
-    const fn = window["show_" + zone];
-    if (typeof fn === "function") {
-      haptic("light");
-      Promise.resolve(fn()).then(() => payAd()).catch(() => toast("অফার সম্পন্ন হয়নি", "err"));
-      return;
-    }
-    loadZone(zone);
-    toast("অ্যাড লোড হচ্ছে, ৫ সেকেন্ড পর আবার চেষ্টা করুন", "err");
-    return;
-  }
-
-  if (link) { openLink(link); startAdCountdown(); return; }
-  toast("অ্যাড কনফিগার করা নেই", "err");
+  gigaBusy = true;
+  $("adBtn").disabled = true;
+  $("adBtnTxt").textContent = "অ্যাড চলছে…";
+  haptic("light");
+  Promise.resolve(window.showGiga())
+    .then(() => payAd())
+    .catch(() => toast("অ্যাড সম্পন্ন হয়নি, আবার চেষ্টা করুন", "err"))
+    .finally(() => { gigaBusy = false; renderAd(); });
 });
-
-function startAdCountdown() {
-  const total = Math.max(5, num(CFG.adCountdown, 10));
-  adLeft = total;
-  const btn = $("adBtn");
-  btn.disabled = true;
-  $("adBtnTxt").textContent = "অপেক্ষা করুন " + adLeft + "s";
-
-  if (adTimer) clearInterval(adTimer);
-  adTimer = setInterval(() => {
-    adLeft--;
-    if (adLeft <= 0) {
-      clearInterval(adTimer); adTimer = null;
-      btn.disabled = false;
-      $("adBtnTxt").textContent = "বোনাস নিন";
-      btn.dataset.claim = "1";
-      return;
-    }
-    $("adBtnTxt").textContent = "অপেক্ষা করুন " + adLeft + "s";
-  }, 1000);
-}
 
 async function payAd() {
   if (!U) return;
@@ -3904,81 +3943,110 @@ if(b.tagName==="BUTTON"&&/primary|btn/.test(b.className)&&!/grey/.test(b.classNa
 </script>
 <script id="hubjs">
 (function(){
-var OFFKEYS={},FX={daily:1,streak:5,spinMin:.5,spinMax:5,
- plans:[{name:"Bronze",refs:0,mult:1},{name:"Silver",refs:5,mult:1.25},{name:"Gold",refs:15,mult:1.5},{name:"Diamond",refs:40,mult:2}],
- miles:[{refs:5,bonus:10},{refs:10,bonus:25},{refs:25,bonus:70},{refs:50,bonus:150}]};
-var LEVELS=[{n:"Starter",e:0},{n:"Bronze",e:100},{n:"Silver",e:500},{n:"Gold",e:2000},{n:"Diamond",e:5000}];
-var spinning=false,deg=0,NOTES=null;
-function on(k){return !OFFKEYS[k]}
+var DEFX={off:{},box:{min:.5,max:3},mine:{hours:4,reward:.3},cal:[.5,.5,1,1,1.5,2,5],mission:{target:3,reward:2},guess:{win:5,consol:.2},
+ vip:[{name:"Bronze",refs:0,mult:1},{name:"Silver",refs:5,mult:1.1},{name:"Gold",refs:15,mult:1.25},{name:"Diamond",refs:40,mult:1.5}],
+ ach:[{id:"a1",title:"৫টি টাস্ক সম্পন্ন",type:"tasks",target:5,reward:2},{id:"a2",title:"১০ জন রেফার",type:"refs",target:10,reward:10},{id:"a3",title:"মোট আয় ১০০",type:"earned",target:100,reward:10},{id:"a4",title:"৫০ জন রেফার",type:"refs",target:50,reward:50}],
+ offers:[{title:"স্বাগতম!",body:"প্রতিদিন রিওয়ার্ড জোনে ঢুকে ফ্রি বোনাস নিন।"}]};
+var FX=JSON.parse(JSON.stringify(DEFX));
+var KEYS=["box","mine","cal","mission","gift","ach","guess","dash","vip","offers"];
+var boxSt=null,guessSt=null,working=false;
+function on(k){return !FX.off[k]}
 function today(o){return new Date(Date.now()+6*36e5-(o||0)*864e5).toISOString().slice(0,10)}
-function fxd(){return (U&&U.fx)||{}}
-function plan(){var r=num(U&&U.refCount),p=FX.plans[0];FX.plans.forEach(function(x){if(r>=num(x.refs))p=x});return p||{name:"Bronze",mult:1}}
-function mult(){return on("plan")?Math.max(1,num(plan().mult,1)):1}
+function f2(){return (U&&U.fx2)||{}}
+function vip(){var r=num(U&&U.refCount),p=FX.vip[0];FX.vip.forEach(function(x){if(r>=num(x.refs))p=x});return p||{name:"Bronze",mult:1,refs:0}}
+function mult(){return on("vip")?Math.max(1,num(vip().mult,1)):1}
+function rnd(a,b){return r4(a+Math.random()*Math.max(0,b-a))}
 async function credit(amt,note){amt=r4(amt);
  await db.ref("users/"+UID).transaction(function(u){if(!u)return u;u.balance=r4(num(u.balance)+amt);u.totalEarned=r4(num(u.totalEarned)+amt);return u});
  try{await db.ref("users/"+UID+"/history").push({type:"bonus",note:note,amount:amt,status:"done",time:Date.now()})}catch(e){}}
-function card(ic,col,t,d,body){return '<div class="fxc"><div class="fxh"><div class="fxi '+col+'"><i class="fa-solid fa-'+ic+'"></i></div><div><div class="fxt">'+t+'</div><div class="fxd">'+d+'</div></div></div>'+body+'</div>'}
+async function once(path,fn){var r=await db.ref("users/"+UID+"/fx2/"+path).transaction(fn);return !!(r&&r.committed)}
+function todayCount(){var td=today(),c=0;(typeof HISTORY!=="undefined"?HISTORY:[]).forEach(function(x){var t=String(x.type);if(t==="withdraw"||t==="bonus"||t==="referral")return;if(String(x.status||"done")!=="done"||num(x.amount)<=0)return;if(new Date(num(x.time)+6*36e5).toISOString().slice(0,10)===td)c++});return c}
+function achVal(a){if(a.type==="refs")return num(U.refCount);if(a.type==="earned")return num(U.totalEarned);try{return num(doneTaskCount())}catch(e){return 0}}
+function achLabel(a){return a.type==="refs"?"রেফার":(a.type==="earned"?"আয়":"টাস্ক")}
+function leftTxt(ms){var s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);s=s%60;return (h?h+"ঘ ":"")+m+"মি "+s+"সে"}
+function card(id,c1,c2,ic,t,d,body,badge){return '<div class="rz-card" id="rz-'+id+'" style="--c1:'+c1+';--c2:'+c2+'"><div class="rz-h"><div class="rz-i"><i class="fa-solid fa-'+ic+'"></i></div><div class="rz-tx"><div class="rz-t">'+t+(badge?' <span class="rz-bd">'+badge+'</span>':'')+'</div><div class="rz-d">'+d+'</div></div></div>'+body+'</div>'}
+function dayStats(){var td=today(),t=0,w=0,bars=[],mx=1,i;
+ for(i=6;i>=0;i--){var d=today(i),s=0;(typeof HISTORY!=="undefined"?HISTORY:[]).forEach(function(x){if(String(x.type)!=="withdraw"&&String(x.status||"done")==="done"&&num(x.amount)>0&&new Date(num(x.time)+6*36e5).toISOString().slice(0,10)===d)s+=num(x.amount)});bars.push([d.slice(8),s]);w+=s;if(i===0)t=s;mx=Math.max(mx,s)}
+ return {t:t,w:w,bars:bars,mx:mx}}
 window.hubRender=function(){
- var b=$("hubBox");if(!b||!U)return;var f=fxd(),h="",streak=num(f.streak),td=today(),yd=today(1);
- if(f.lastDaily!==td&&f.lastDaily!==yd)streak=0;
- var P=plan();
- if(on("plan")){h+=card("crown","v","Earn প্ল্যান","আপনার প্ল্যান: <b>"+esc(P.name)+"</b> · বোনাস ×"+mult(),
-  '<div class="chips2">'+FX.plans.map(function(p){var ok=num(U.refCount)>=num(p.refs);return '<div class="pl '+(p.name===P.name?"on":(ok?"":"lock"))+'"><b>'+esc(p.name)+'</b><span>'+(ok?"আনলকড":num(p.refs)+" রেফার লাগবে")+' · ×'+num(p.mult,1)+'</span></div>'}).join("")+'</div>')}
- if(on("daily")){var got=f.lastDaily===td,days="";for(var i=1;i<=7;i++)days+='<i class="'+(i<=((streak-1)%7+1)&&streak>0?"on":"")+'">'+i+'</i>';
-  h+=card("calendar-check","g","ডেইলি চেক-ইন","প্রতিদিন ৳"+r4(num(FX.daily)*mult())+" · টানা "+streak+" দিন",'<div class="days">'+days+'</div><button class="fxb g" id="fxDaily" '+(got?"disabled":"")+'>'+(got?"আজকেরটা নেওয়া হয়েছে":"আজকের বোনাস নিন")+'</button>')}
- if(on("streak")){var el=streak>0&&streak%7===0&&!(f.sb&&f.sb["s"+streak]);
-  h+=card("fire","r","স্ট্রিক বোনাস","টানা ৭ দিন ঢুকলে বাড়তি ৳"+r4(num(FX.streak)*mult()),'<button class="fxb" id="fxStreak" '+(el?"":"disabled")+'>'+(el?"বোনাস নিন":"স্ট্রিক "+(streak%7)+"/৭")+'</button>')}
- if(on("spin")){var sp=f.lastSpin===td;
-  h+=card("dharmachakra","b","লাকি স্পিন","দিনে একবার ৳"+FX.spinMin+" – ৳"+FX.spinMax,'<div style="position:relative"><div class="wpin"></div><div class="wheel" id="fxWheel" style="transform:rotate('+deg+'deg)"></div></div><button class="fxb" id="fxSpin" '+(sp?"disabled":"")+'>'+(sp?"আজকের স্পিন শেষ":"স্পিন করুন")+'</button>')}
- if(on("promo"))h+=card("ticket","b","প্রোমো কোড","কোড দিয়ে সাথে সাথে বোনাস নিন",'<div class="fxrow"><input id="fxCode" placeholder="CODE" autocomplete="off"><button class="fxb g" id="fxRedeem">রিডিম</button></div>');
- if(on("level")){var te=num(U.totalEarned),li=0;LEVELS.forEach(function(l,i){if(te>=l.e)li=i});var nx=LEVELS[li+1];
-  h+=card("medal","v","লেভেল ও ব্যাজ","লেভেল "+(li+1)+" · <b>"+LEVELS[li].n+"</b>"+(nx?" · পরের লেভেলে আরও ৳"+r4(nx.e-te):" · সর্বোচ্চ লেভেল"),'<div class="lv">'+LEVELS.map(function(l,i){return '<i class="'+(i<=li?"on":"")+'"></i>'}).join("")+'</div>')}
- if(on("mile")){h+=card("flag-checkered","g","রেফার মাইলস্টোন","মোট রেফার "+num(U.refCount)+" জন",FX.miles.map(function(m){var ok=num(U.refCount)>=num(m.refs),cl=f.ms&&f.ms["m"+m.refs];
-  return '<div class="mrow"><div class="m"><b>'+num(m.refs)+' রেফার</b><div class="fxd">বোনাস ৳'+num(m.bonus)+'</div></div>'+(cl?'<span class="fxd"><i class="fa-solid fa-check"></i> নেওয়া হয়েছে</span>':'<button class="fxb g" style="width:auto;padding:8px 14px" data-ms="'+num(m.refs)+'" '+(ok?"":"disabled")+'>নিন</button>')+'</div>'}).join(""))}
- if(on("report")){var bars=[],mx=1,i2;for(i2=6;i2>=0;i2--){var d=today(i2),t=0;(HISTORY||[]).forEach(function(x){if(String(x.type)!=="withdraw"&&String(x.status||"done")==="done"&&new Date(num(x.time)+6*36e5).toISOString().slice(0,10)===d)t+=num(x.amount)});bars.push([d.slice(8),t]);mx=Math.max(mx,t)}
-  h+=card("chart-simple","b","আয়ের রিপোর্ট","গত ৭ দিনের আয়",'<div class="rbars">'+bars.map(function(x){return '<div><i style="height:'+Math.round(x[1]/mx*80)+'px"></i>'+x[0]+'</div>'}).join("")+'</div>')}
- if(on("notif"))h+=card("bell","r","নোটিফিকেশন","অ্যাডমিনের সর্বশেষ নোটিশ",'<div id="fxNotes"><div class="fxd">লোড হচ্ছে…</div></div>');
- if(on("theme"))h+=card("circle-half-stroke","v","থিম","ডার্ক ও লাইট মোড",'<button class="fxb" id="fxTheme">থিম বদলান</button>');
- b.innerHTML=h;bind();loadNotes();
-};
+ var b=$("hubBox");if(!b||!U)return;var f=f2(),td=today(),yd=today(1),now=Date.now(),h="",tiles="",ready=0,cards="";
+ function tile(k,ic,lb,rd){tiles+='<button class="rz-tile'+(rd?" rd":"")+'" data-go="'+k+'"><i class="fa-solid fa-'+ic+'"></i><span>'+lb+'</span></button>';if(rd)ready++}
+ var V=vip();
+ if(on("box")){var bd=f.box===td;tile("box","gift","লাকি বক্স",!bd);
+  var bx="";for(var i=0;i<3;i++){var op=boxSt&&boxSt.day===td&&boxSt.i===i;bx+='<button class="rz-bx'+(op?" open":"")+'" data-box="'+i+'" '+(bd?"disabled":"")+'>'+(op?'<b>'+money(boxSt.amt)+'</b>':'<i class="fa-solid fa-gift"></i>')+'</button>'}
+  cards+=card("box","#F59E0B","#EF4444","gift","লাকি বক্স","প্রতিদিন ১টি বক্স খুলুন · "+money(FX.box.min*mult())+" – "+money(FX.box.max*mult()),'<div class="rz-boxes">'+bx+'</div>'+(bd&&!(boxSt&&boxSt.day===td)?'<div class="rz-note">আজকের বক্স নেওয়া হয়েছে</div>':""),bd?"শেষ":"আজ")}
+ if(on("mine")){var last=num(f.mine),ms=Math.max(1,num(FX.mine.hours,4))*36e5,el=now-last,rd=!last||el>=ms;tile("mine","hammer","ফ্রি মাইনিং",rd);
+  cards+=card("mine","#06B6D4","#3B82F6","hammer","ফ্রি মাইনিং","প্রতি "+num(FX.mine.hours,4)+" ঘণ্টায় "+money(FX.mine.reward*mult())+" ক্লেইম করুন",'<div class="rz-bar"><i id="rzMineBar" style="width:'+(rd?100:Math.min(100,el/ms*100))+'%"></i></div><button class="rz-btn" id="rzMine" '+(rd?"":"disabled")+'>'+(rd?"ক্লেইম করুন":'<span id="rzMineT" data-end="'+(last+ms)+'">'+leftTxt(last+ms-now)+'</span>')+'</button>',rd?"রেডি":"")}
+ if(on("cal")){var cd=f.cal||{},got=cd.last===td,st=num(cd.streak);if(cd.last!==td&&cd.last!==yd)st=0;var dn=got?((st-1)%7+1):(st%7),nowK=got?-1:(st%7)+1,cl="";
+  for(var k=1;k<=7;k++){var idx=(k-1)%FX.cal.length,rw=num(FX.cal[idx]),done=k<=dn;
+   var isT=k===nowK;cl+='<div class="rz-day'+(done?" ok":"")+(isT?" now":"")+'"><small>দিন '+k+'</small><b>'+r4(rw*mult())+'</b></div>'}
+  tile("cal","calendar-check","৭ দিনের ক্যালেন্ডার",!got);
+  cards+=card("cal","#10B981","#059669","calendar-check","৭ দিনের রিওয়ার্ড","টানা ঢুকলে বোনাস বাড়ে · স্ট্রিক "+st+" দিন",'<div class="rz-days">'+cl+'</div><button class="rz-btn" id="rzCal" '+(got?"disabled":"")+'>'+(got?"আজকেরটা নেওয়া হয়েছে":"আজকের রিওয়ার্ড নিন")+'</button>',got?"":"আজ")}
+ if(on("mission")){var tg=Math.max(1,num(FX.mission.target,3)),cn=todayCount(),md=f.mission===td,ok=cn>=tg&&!md;tile("mission","bullseye","ডেইলি মিশন",ok);
+  cards+=card("mission","#8B5CF6","#6366F1","bullseye","ডেইলি মিশন","আজ "+tg+"টি আয়ের কাজ করুন · বোনাস "+money(FX.mission.reward*mult()),'<div class="rz-bar"><i style="width:'+Math.min(100,cn/tg*100)+'%"></i></div><div class="rz-row"><span class="rz-d">'+Math.min(cn,tg)+' / '+tg+' সম্পন্ন</span><button class="rz-btn sm" id="rzMission" '+(ok?"":"disabled")+'>'+(md?"নেওয়া হয়েছে":"বোনাস নিন")+'</button></div>',ok?"রেডি":"")}
+ if(on("gift")){tile("gift","ticket","গিফট কোড",false);
+  cards+=card("gift","#EC4899","#F43F5E","ticket","গিফট কোড","কোড দিয়ে সাথে সাথে বোনাস নিন",'<div class="rz-row"><input id="rzCode" placeholder="CODE" autocomplete="off"><button class="rz-btn sm" id="rzRedeem">রিডিম</button></div>')}
+ if(on("ach")){var al="",ac=0;FX.ach.forEach(function(a){var v=achVal(a),tgt=Math.max(1,num(a.target,1)),cl2=f.ach&&f.ach[a.id],can=!cl2&&v>=tgt;if(can)ac++;
+   al+='<div class="rz-ar"><div class="rz-am"><b>'+esc(a.title||"")+'</b><div class="rz-bar s"><i style="width:'+Math.min(100,v/tgt*100)+'%"></i></div><small>'+Math.min(r4(v),tgt)+' / '+tgt+' '+achLabel(a)+'</small></div>'+(cl2?'<span class="rz-done"><i class="fa-solid fa-circle-check"></i></span>':'<button class="rz-btn sm" data-ach="'+esc(a.id)+'" '+(can?"":"disabled")+'>'+money(num(a.reward))+'</button>')+'</div>'});
+  tile("ach","trophy","ট্রফি রুম",ac>0);
+  cards+=card("ach","#F59E0B","#D97706","trophy","ট্রফি রুম","লক্ষ্য পূরণ করুন, বড় বোনাস জিতুন",al||'<div class="rz-note">কোনো ট্রফি নেই</div>',ac?ac+"টি রেডি":"")}
+ if(on("guess")){var gd=f.guess===td;tile("guess","dice","লাকি নম্বর",!gd);var gb="";for(var n=1;n<=5;n++)gb+='<button class="rz-nm" data-guess="'+n+'" '+(gd?"disabled":"")+'>'+n+'</button>';
+  cards+=card("guess","#F43F5E","#F59E0B","dice","লাকি নম্বর","১–৫ এর একটি নম্বর বাছুন · মিললে "+money(FX.guess.win*mult())+", না মিললেও "+money(FX.guess.consol*mult()),'<div class="rz-nums">'+gb+'</div>'+(guessSt&&guessSt.day===td?'<div class="rz-note '+(guessSt.win?"w":"")+'">'+esc(guessSt.msg)+'</div>':(gd?'<div class="rz-note">আজকের চেষ্টা শেষ</div>':"")),gd?"শেষ":"আজ")}
+ if(on("dash")){var S=dayStats();tile("dash","chart-line","আয় ড্যাশবোর্ড",false);
+  cards+=card("dash","#3B82F6","#06B6D4","chart-line","আয় ড্যাশবোর্ড","আপনার আয়ের সারাংশ",'<div class="rz-stats"><div><b>'+money(S.t)+'</b><span>আজ</span></div><div><b>'+money(S.w)+'</b><span>৭ দিন</span></div><div><b>'+money(num(U.totalEarned))+'</b><span>মোট</span></div></div><div class="rz-bars">'+S.bars.map(function(x){return '<div><i style="height:'+Math.max(3,Math.round(x[1]/S.mx*70))+'px"></i>'+x[0]+'</div>'}).join("")+'</div>')}
+ if(on("vip")){tile("vip","crown","VIP ক্লাব",false);var nx=null;FX.vip.forEach(function(x){if(!nx&&num(x.refs)>num(U.refCount))nx=x});
+  cards+=card("vip","#A855F7","#EC4899","crown","VIP ক্লাব","আপনার লেভেল: <b>"+esc(V.name)+"</b> · সব বোনাস ×"+num(V.mult,1),'<div class="rz-chips">'+FX.vip.map(function(p){var okk=num(U.refCount)>=num(p.refs);return '<div class="rz-chip '+(p.name===V.name?"on":(okk?"":"lock"))+'"><b>'+esc(p.name)+'</b><span>×'+num(p.mult,1)+'</span><small>'+(okk?"আনলকড":num(p.refs)+" রেফার")+'</small></div>'}).join("")+'</div>'+(nx?'<div class="rz-note">পরের লেভেলে আরও '+(num(nx.refs)-num(U.refCount))+' জন রেফার বাকি</div>':'<div class="rz-note w">আপনি সর্বোচ্চ লেভেলে আছেন 🎉</div>'))}
+ if(on("offers")){tile("offers","bullhorn","অফার বোর্ড",false);
+  cards+=card("offers","#14B8A6","#22C55E","bullhorn","অফার বোর্ড","অ্যাডমিনের সর্বশেষ অফার ও ঘোষণা",FX.offers.length?FX.offers.map(function(o){return '<div class="rz-of"><b>'+esc(o.title||"")+'</b><div class="rz-d">'+esc(o.body||"")+'</div></div>'}).join(""):'<div class="rz-note">এখন কোনো অফার নেই</div>')}
+ h='<div class="rz-hero"><div class="rz-hl"><small>VIP লেভেল</small><b>'+esc(V.name)+'</b></div><div class="rz-hr"><b>'+ready+'</b><small>রিওয়ার্ড নেওয়ার জন্য রেডি</small></div></div><div class="rz-tiles">'+tiles+'</div>'+cards;
+ b.innerHTML=h;bind()};
 function bind(){
- var q=function(id){return document.getElementById(id)};
- if(q("fxDaily"))q("fxDaily").onclick=async function(){var f=fxd(),td=today(),btn=this;btn.disabled=true;
-  try{var r=await db.ref("users/"+UID+"/fx/lastDaily").transaction(function(v){return v===td?undefined:td});
-   if(!r.committed){toast("আজকেরটা নেওয়া হয়ে গেছে","err");return}
-   var st=f.lastDaily===today(1)?num(f.streak)+1:1;await db.ref("users/"+UID+"/fx/streak").set(st);
-   var amt=r4(num(FX.daily)*mult());await credit(amt,"ডেইলি চেক-ইন");toast("+৳"+amt+" ডেইলি বোনাস","ok");haptic("success")}catch(e){toast("ব্যর্থ, আবার চেষ্টা করুন","err")}};
- if(q("fxStreak"))q("fxStreak").onclick=async function(){var s=num(fxd().streak);this.disabled=true;
-  try{var r=await db.ref("users/"+UID+"/fx/sb/s"+s).transaction(function(v){return v?undefined:true});
-   if(!r.committed)return toast("নেওয়া হয়ে গেছে","err");var amt=r4(num(FX.streak)*mult());await credit(amt,"স্ট্রিক বোনাস");toast("+৳"+amt+" স্ট্রিক বোনাস","ok")}catch(e){toast("ব্যর্থ","err")}};
- if(q("fxSpin"))q("fxSpin").onclick=async function(){if(spinning)return;var td=today(),btn=this;btn.disabled=true;spinning=true;
-  try{var r=await db.ref("users/"+UID+"/fx/lastSpin").transaction(function(v){return v===td?undefined:td});
-   if(!r.committed){spinning=false;return toast("আজকের স্পিন শেষ","err")}
-   var amt=r4((FX.spinMin+Math.random()*(FX.spinMax-FX.spinMin))*mult());deg+=1440+Math.floor(Math.random()*360);q("fxWheel").style.transform="rotate("+deg+"deg)";
-   setTimeout(async function(){try{await credit(amt,"লাকি স্পিন");toast("আপনি জিতলেন ৳"+amt+"!","ok");haptic("success")}catch(e){toast("ব্যর্থ","err")}spinning=false},3300)}catch(e){spinning=false;toast("ব্যর্থ","err")}};
- if(q("fxRedeem"))q("fxRedeem").onclick=async function(){var code=(q("fxCode").value||"").trim().toUpperCase().replace(/[.#$\[\]\/]/g,"");
-  if(!code)return toast("কোড লিখুন","err");this.disabled=true;var btn=this;
+ var q=function(s){return document.querySelector(s)};
+ document.querySelectorAll(".rz-tile").forEach(function(t){t.onclick=function(){var e=document.getElementById("rz-"+this.getAttribute("data-go"));if(e)e.scrollIntoView({behavior:"smooth",block:"center"});haptic("light")}});
+ document.querySelectorAll("[data-box]").forEach(function(bt){bt.onclick=async function(){if(working)return;working=true;var i=num(this.getAttribute("data-box")),td=today();
+  try{if(!await once("box",function(v){return v===td?undefined:td})){working=false;return toast("আজকের বক্স নেওয়া হয়েছে","err")}
+   var amt=r4(rnd(num(FX.box.min),num(FX.box.max))*mult());boxSt={day:td,i:i,amt:amt};await credit(amt,"লাকি বক্স");toast("বক্স থেকে পেলেন "+money(amt),"ok");haptic("success")}catch(e){toast("ব্যর্থ, আবার চেষ্টা করুন","err")}working=false;hubRender()}});
+ if(q("#rzMine"))q("#rzMine").onclick=async function(){if(working)return;working=true;var hrs=Math.max(1,num(FX.mine.hours,4))*36e5,now=Date.now();
+  try{if(!await once("mine",function(v){return(v&&now-num(v)<hrs)?undefined:now})){working=false;return toast("এখনো সময় হয়নি","err")}
+   var amt=r4(num(FX.mine.reward)*mult());await credit(amt,"ফ্রি মাইনিং");toast("+"+money(amt)+" মাইনিং বোনাস","ok");haptic("success")}catch(e){toast("ব্যর্থ","err")}working=false;hubRender()};
+ if(q("#rzCal"))q("#rzCal").onclick=async function(){if(working)return;working=true;var td=today(),yd=today(1),c=f2().cal||{};
+  try{if(!await once("cal/last",function(v){return v===td?undefined:td})){working=false;return toast("আজকেরটা নেওয়া হয়েছে","err")}
+   var st=c.last===yd?num(c.streak)+1:1;await db.ref("users/"+UID+"/fx2/cal/streak").set(st);
+   var amt=r4(num(FX.cal[(st-1)%FX.cal.length])*mult());await credit(amt,"ডেইলি রিওয়ার্ড (দিন "+((st-1)%7+1)+")");toast("+"+money(amt)+" রিওয়ার্ড","ok");haptic("success")}catch(e){toast("ব্যর্থ","err")}working=false;hubRender()};
+ if(q("#rzMission"))q("#rzMission").onclick=async function(){if(working)return;working=true;var td=today();
+  try{if(todayCount()<Math.max(1,num(FX.mission.target,3))){working=false;return toast("মিশন এখনো শেষ হয়নি","err")}
+   if(!await once("mission",function(v){return v===td?undefined:td})){working=false;return toast("নেওয়া হয়ে গেছে","err")}
+   var amt=r4(num(FX.mission.reward)*mult());await credit(amt,"ডেইলি মিশন");toast("+"+money(amt)+" মিশন বোনাস","ok");haptic("success")}catch(e){toast("ব্যর্থ","err")}working=false;hubRender()};
+ if(q("#rzRedeem"))q("#rzRedeem").onclick=async function(){var code=(q("#rzCode").value||"").trim().toUpperCase().replace(/[.#$\[\]\/]/g,"");
+  if(!code)return toast("কোড লিখুন","err");var btn=this;btn.disabled=true;
   try{var sn=await db.ref("codes/"+code).once("value");if(!sn.exists()){btn.disabled=false;return toast("কোডটি সঠিক নয়","err")}
    var rw=num(sn.val().reward),res=await db.ref("codes/"+code).transaction(function(c){if(!c)return;c.usedBy=c.usedBy||{};if(c.usedBy[UID])return;if(Object.keys(c.usedBy).length>=Math.max(1,num(c.limit,1)))return;c.usedBy[UID]=Date.now();return c});
    if(!res.committed){btn.disabled=false;return toast("কোড ব্যবহার করা হয়েছে বা শেষ","err")}
-   await credit(rw,"প্রোমো কোড: "+code);q("fxCode").value="";toast("+৳"+rw+" বোনাস যোগ হয়েছে","ok")}catch(e){toast("ব্যর্থ","err")}btn.disabled=false};
- document.querySelectorAll("[data-ms]").forEach(function(bt){bt.onclick=async function(){var n=num(this.getAttribute("data-ms")),m=FX.miles.filter(function(x){return num(x.refs)===n})[0];if(!m)return;this.disabled=true;
-  try{var r=await db.ref("users/"+UID+"/fx/ms/m"+n).transaction(function(v){return v?undefined:true});
-   if(!r.committed)return toast("নেওয়া হয়ে গেছে","err");await credit(num(m.bonus),n+" রেফার মাইলস্টোন");toast("+৳"+num(m.bonus)+" মাইলস্টোন বোনাস","ok")}catch(e){toast("ব্যর্থ","err")}}});
- if(q("fxTheme"))q("fxTheme").onclick=function(){var d=document.body.getAttribute("data-theme")==="dark"?"light":"dark";document.body.setAttribute("data-theme",d);try{localStorage.setItem("fxTheme",d)}catch(e){}};
+   await credit(rw,"গিফট কোড: "+code);q("#rzCode").value="";toast("+"+money(rw)+" বোনাস যোগ হয়েছে","ok")}catch(e){toast("ব্যর্থ","err")}btn.disabled=false};
+ document.querySelectorAll("[data-ach]").forEach(function(bt){bt.onclick=async function(){if(working)return;var id=this.getAttribute("data-ach"),a=FX.ach.filter(function(x){return String(x.id)===id})[0];if(!a)return;
+  if(achVal(a)<Math.max(1,num(a.target,1)))return toast("লক্ষ্য পূরণ হয়নি","err");working=true;
+  try{if(!await once("ach/"+id.replace(/[.#$\[\]\/]/g,""),function(v){return v?undefined:true})){working=false;return toast("নেওয়া হয়ে গেছে","err")}
+   await credit(num(a.reward),"ট্রফি: "+(a.title||""));toast("+"+money(num(a.reward))+" ট্রফি বোনাস","ok");haptic("success")}catch(e){toast("ব্যর্থ","err")}working=false;hubRender()}});
+ document.querySelectorAll("[data-guess]").forEach(function(bt){bt.onclick=async function(){if(working)return;working=true;var n=num(this.getAttribute("data-guess")),td=today();
+  try{if(!await once("guess",function(v){return v===td?undefined:td})){working=false;return toast("আজকের চেষ্টা শেষ","err")}
+   var roll=1+Math.floor(Math.random()*5),win=roll===n,amt=r4(num(win?FX.guess.win:FX.guess.consol)*mult());
+   guessSt={day:td,win:win,msg:win?"🎉 মিলে গেছে! নম্বর ছিল "+roll+" · আপনি পেলেন "+money(amt):"নম্বর ছিল "+roll+" · সান্ত্বনা বোনাস "+money(amt)};
+   await credit(amt,win?"লাকি নম্বর জয়":"লাকি নম্বর");toast(win?"অভিনন্দন! "+money(amt):"+"+money(amt),"ok");haptic(win?"success":"light")}catch(e){toast("ব্যর্থ","err")}working=false;hubRender()}});
 }
-function loadNotes(){var box=document.getElementById("fxNotes");if(!box)return;
- var draw=function(a){box.innerHTML=a.length?a.map(function(n){return '<div class="nrow"><i class="fa-solid fa-circle-info" style="color:#60A5FA"></i><div><b>'+esc(n.title||"নোটিশ")+'</b><div class="fxd">'+esc(n.body||"")+'</div></div></div>'}).join(""):'<div class="fxd">কোনো নোটিশ নেই</div>'};
- if(NOTES)return draw(NOTES);
- db.ref("notices").limitToLast(5).once("value").then(function(s){var a=[];s.forEach(function(c){a.push(c.val()||{})});NOTES=a.reverse();draw(NOTES)}).catch(function(){draw([])})}
-try{var t=localStorage.getItem("fxTheme");if(t)document.body.setAttribute("data-theme",t)}catch(e){}
+function merge(v){v=v||{};var o=JSON.parse(JSON.stringify(DEFX));
+ FX.off=(v.off&&typeof v.off==="object")?v.off:{};
+ ["box","mine","mission","guess"].forEach(function(k){FX[k]=Object.assign({},o[k],(v[k]&&typeof v[k]==="object")?v[k]:{})});
+ FX.cal=(Array.isArray(v.cal)&&v.cal.length)?v.cal.map(function(x){return num(x,0)}):o.cal;
+ FX.vip=(Array.isArray(v.vip)&&v.vip.length)?v.vip:o.vip;
+ FX.ach=Array.isArray(v.ach)?v.ach:o.ach;
+ FX.offers=Array.isArray(v.offers)?v.offers:o.offers}
 var go0=window.goPage||goPage;
 window.goPage=function(n){go0(n);if(n==="hub")hubRender()};
 var tries=0,iv=setInterval(function(){if(window.db||typeof db!=="undefined"){clearInterval(iv);
- db.ref("config/features").on("value",function(s){var v=s.val()||{};OFFKEYS=v.off||{};["daily","streak","spinMin","spinMax"].forEach(function(k){if(v[k]!=null)FX[k]=num(v[k],FX[k])});
-  if(Array.isArray(v.plans)&&v.plans.length)FX.plans=v.plans;if(Array.isArray(v.miles))FX.miles=v.miles;
-  if(document.getElementById("page-hub").classList.contains("on"))hubRender()})}else if(++tries>100)clearInterval(iv)},300);
-setInterval(function(){if(document.getElementById("page-hub").classList.contains("on")&&!spinning&&!document.activeElement.matches("input"))hubRender()},4000);
+ db.ref("config/features2").on("value",function(s){merge(s.val());if(document.getElementById("page-hub").classList.contains("on")&&!working)hubRender()})}else if(++tries>100)clearInterval(iv)},300);
+setInterval(function(){var pg=document.getElementById("page-hub");if(!pg||!pg.classList.contains("on"))return;
+ var t=document.getElementById("rzMineT");if(t){var end=num(t.getAttribute("data-end"));if(Date.now()>=end){if(!working)hubRender()}else t.textContent=leftTxt(end-Date.now())}},1000);
+setInterval(function(){var pg=document.getElementById("page-hub");if(pg&&pg.classList.contains("on")&&!working&&!(document.activeElement&&document.activeElement.matches("input")))hubRender()},6000);
 })();
 </script>
 </body>
