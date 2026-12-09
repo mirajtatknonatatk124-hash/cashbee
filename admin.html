@@ -387,9 +387,25 @@ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #
 .nbox{border-radius:16px!important;background:linear-gradient(135deg,#EFF4FF,#F0FDF4)!important;border:1px solid #BFD3FF!important}
 .empty{color:#94A3B8}.empty i{background:linear-gradient(135deg,#FF3B5C,#3B82F6,#22C55E);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
+<style id="splashnew">
+#pxSplash{background:radial-gradient(900px 640px at 50% 36%,#0d3b2e 0,#04130f 66%)!important}
+#pxSplash::before{background:conic-gradient(from 0deg,rgba(240,185,11,.22),rgba(16,185,129,.26),rgba(42,171,238,.2),rgba(240,185,11,.22))!important}
+#pxSplash .cr span:nth-child(1){border-top-color:#F0B90B!important;border-right-color:rgba(240,185,11,.3)!important;filter:drop-shadow(0 0 8px #F0B90B)!important}
+#pxSplash .cr span:nth-child(1)::after{box-shadow:0 0 14px 4px #F0B90B!important}
+#pxSplash .cr span:nth-child(2){border-bottom-color:#10B981!important;border-left-color:rgba(16,185,129,.3)!important;filter:drop-shadow(0 0 8px #10B981)!important}
+#pxSplash .cr span:nth-child(2)::after{box-shadow:0 0 14px 4px #10B981!important}
+#pxSplash .cr span:nth-child(3){border-top-color:#2AABEE!important;border-right-color:rgba(42,171,238,.3)!important;filter:drop-shadow(0 0 8px #2AABEE)!important}
+#pxSplash .cr span:nth-child(3)::after{box-shadow:0 0 14px 4px #2AABEE!important}
+#pxSplash .cr i{background:linear-gradient(145deg,#F0B90B,#059669)!important;color:#fff!important}
+#pxSplash h2{background:linear-gradient(100deg,#fff 10%,#FDE68A 40%,#fff 55%,#6EE7B7 85%)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+#pxSplash em{background:linear-gradient(90deg,#F0B90B,#10B981)!important;color:#04130f!important}
+#pxSplash .pb{background:rgba(110,231,183,.12)!important;border-color:rgba(110,231,183,.25)!important}
+#pxSplash .pb b{background:linear-gradient(90deg,#F0B90B,#10B981,#2AABEE)!important}
+#pxSplash .st{color:#A7E3CC!important}
+</style>
 </head>
 <body>
-<div id="pxSplash"><div class="dust" id="pxDust"></div><div class="bx"><div class="cr"><span></span><span></span><span></span><i class="fa-solid fa-sliders"></i></div><h2>Admin Panel</h2><em>PREMIUM</em><div class="pb"><b id="pxFill"><u></u></b></div><div class="pc"><span id="pxPct">0</span><small>%</small></div><div class="st" id="pxSt">প্যানেল প্রস্তুত হচ্ছে…</div></div></div>
+<div id="pxSplash"><div class="dust" id="pxDust"></div><div class="bx"><div class="cr"><span></span><span></span><span></span><i class="fa-solid fa-user-shield"></i></div><h2>BD CASH BEE</h2><em>ADMIN CONTROL</em><div class="pb"><b id="pxFill"><u></u></b></div><div class="pc"><span id="pxPct">0</span><small>%</small></div><div class="st" id="pxSt">প্যানেল প্রস্তুত হচ্ছে…</div></div></div>
 
 <div id="toast"></div>
 <div id="load"><div class="sp"></div></div>
@@ -617,6 +633,7 @@ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #
           <div class="f"><label>মিনিমাম</label><input type="number" step="0.01" id="c_minWithdraw"></div>
           <div class="f"><label>ম্যাক্সিমাম (0=আনলিমিটেড)</label><input type="number" step="0.01" id="c_maxWithdraw"></div>
         </div>
+        <div class="f"><label>ডলার রেট (১ $ = কত ৳)</label><input type="number" step="0.01" id="c_usdRate"></div>
         <div class="f"><label>চার্জ</label>
           <select id="c_feeMode">
             <option value="cut">পরিমাণ থেকে কাটা হবে</option>
@@ -804,8 +821,9 @@ const DEF = {
   minWithdraw:50, maxWithdraw:0,
   withdrawSteps:[{amount:50,fee:5},{amount:100,fee:10},{amount:500,fee:25}],
   feeMode:"cut", withdrawNote:"পেমেন্ট ২৪–৭২ ঘণ্টার মধ্যে প্রসেস করা হয়।",
-  methods:[{name:"বিকাশ",image:"",placeholder:"01XXXXXXXXX",min:50},
-           {name:"নগদ",image:"",placeholder:"01XXXXXXXXX",min:50}],
+  methods:[{name:"Binance",image:"",placeholder:"Binance Pay ID / USDT (TRC20) ঠিকানা",min:50},
+           {name:"xRocket",image:"",placeholder:"xRocket ইউজারনেম / USDT ঠিকানা",min:50}],
+  usdRate:120,
   channelsEnabled:true,
   channels:[{name:"BD TASK ZONE",link:"https://t.me/BD_TASK_ZONE",chatId:"-1003854111904"}],
   multiAccount:true, maintenance:false, noticeEnabled:true,
@@ -861,7 +879,9 @@ function legacyCopy(v){
 function normalise(v){
   var c=Object.assign({},DEF,v||{});
   if(!Array.isArray(c.channels)||!c.channels.length) c.channels=DEF.channels.slice();
+  if(Array.isArray(c.methods)) c.methods=c.methods.filter(function(m){ return m&&!/^(বিকাশ|নগদ|bkash|nagad)$/i.test(String(m.name||"").trim()); });
   if(!Array.isArray(c.methods)||!c.methods.length) c.methods=DEF.methods.slice();
+  if(!(num(c.usdRate,0)>0)) c.usdRate=DEF.usdRate;
   if(!Array.isArray(c.withdrawSteps)||!c.withdrawSteps.length) c.withdrawSteps=DEF.withdrawSteps.slice();
   if(!Array.isArray(c.tasks)) c.tasks=[];
   if(!c.withdrawRequire||typeof c.withdrawRequire!=="object") c.withdrawRequire={enabled:false,minTasks:0,taskIds:[]};
@@ -929,7 +949,7 @@ async function loadConfig(){
 function derive(){
   TASKS=(CFG.tasks||[]).map(function(t){ return Object.assign({},t); });
   METHODS=(CFG.methods||[]).map(function(m){
-    return {name:m.name||"",image:m.image||"",placeholder:m.placeholder||"01XXXXXXXXX",min:num(m.min,0)}; });
+    return {name:m.name||"",image:m.image||"",placeholder:m.placeholder||"ওয়ালেট ঠিকানা / আইডি",min:num(m.min,0)}; });
   STEPS=(CFG.withdrawSteps||[]).map(function(s){ return {amount:num(s.amount,0),fee:num(s.fee,0)}; });
   CHANNELS=(CFG.channels||[]).map(function(c){
     return {name:c.name||"",link:c.link||"",chatId:c.chatId||""}; });
@@ -1057,6 +1077,7 @@ function fillAll(){
   $("c_refRules").value=CFG.refRules||"";
   $("c_minWithdraw").value=num(CFG.minWithdraw,0);
   $("c_maxWithdraw").value=num(CFG.maxWithdraw,0);
+  $("c_usdRate").value=num(CFG.usdRate,120);
   $("c_feeMode").value=CFG.feeMode==="add"?"add":"cut";
   $("c_withdrawNote").value=CFG.withdrawNote||"";
   $("c_channelsEnabled").checked=CFG.channelsEnabled!==false;
@@ -1096,7 +1117,7 @@ function saveTokens(){ savePatch({botToken:($("c_botToken").value||"").trim(),
 function saveReferral(){ savePatch({refReward:num($("c_refReward").value,0),
   minRefWithdraw:num($("c_minRefWithdraw").value,0),refMinTasks:num($("c_refMinTasks").value,0),refRules:$("c_refRules").value},"রেফার সেটিং সেভ হয়েছে"); }
 function saveWithdrawSettings(){ savePatch({minWithdraw:num($("c_minWithdraw").value,0),
-  maxWithdraw:num($("c_maxWithdraw").value,0),feeMode:$("c_feeMode").value,
+  maxWithdraw:num($("c_maxWithdraw").value,0),usdRate:Math.max(0.01,num($("c_usdRate").value,120)),feeMode:$("c_feeMode").value,
   withdrawNote:$("c_withdrawNote").value},"উত্তোলন সেটিং সেভ হয়েছে"); }
 function saveAds(){ savePatch({adZone:$("c_adZone").value.trim(),adLink:$("c_adLink").value.trim(),
   adReward:num($("c_adReward").value,0),dailyAdLimit:Math.max(1,num($("c_dailyAdLimit").value,10)),
@@ -1222,10 +1243,10 @@ function runDanger(word){
 var mIdx=null,mImg="";
 function openMethodEditor(i){
   mIdx=(typeof i==="number")?i:null;
-  var m=mIdx===null?{name:"",image:"",placeholder:"01XXXXXXXXX",min:num(CFG.minWithdraw,0)}:METHODS[mIdx];
+  var m=mIdx===null?{name:"",image:"",placeholder:"ওয়ালেট ঠিকানা / আইডি",min:num(CFG.minWithdraw,0)}:METHODS[mIdx];
   mImg=m.image||""; var has=!!mImg;
   openSheet(mIdx===null?"নতুন মেথড":"মেথড সম্পাদনা",
-    '<div class="f"><label>নাম</label><input id="mName" value="'+esc(m.name)+'" placeholder="বিকাশ"></div>'
+    '<div class="f"><label>নাম</label><input id="mName" value="'+esc(m.name)+'" placeholder="Binance / xRocket / অন্য কিছু"></div>'
     +'<div class="f"><label>মেথড ছবি</label>'
     +'<div class="pick" onclick="document.getElementById(\'fMethodImg\').click()">'
     +'<div class="pv"><img id="mPrev" class="'+(has?"":"hide")+'" src="'+esc(mImg)+'" alt="">'
@@ -1233,8 +1254,8 @@ function openMethodEditor(i){
     +'<div class="pt"><b>গ্যালারি থেকে ছবি</b><span id="mSt">⚡ ফাস্ট</span></div>'
     +'<button class="pdel" data-act="clearMImg"><i class="fa-solid fa-trash"></i></button></div>'
     +'<input type="file" id="fMethodImg" accept="image/*" class="hide" onchange="pickMethodImage(this)"></div>'
-    +'<div class="f"><label>প্লেসহোল্ডার</label><input id="mPh" value="'+esc(m.placeholder)+'"></div>'
-    +'<div class="f"><label>সর্বনিম্ন</label><input type="number" step="0.01" id="mMin" value="'+num(m.min,0)+'"></div>'
+    +'<div class="f"><label>ইউজারকে যা দেখাবে (ওয়ালেট/আইডি হিন্ট)</label><input id="mPh" value="'+esc(m.placeholder)+'"></div>'
+    +'<div class="f"><label>সর্বনিম্ন (৳ হিসাবে)</label><input type="number" step="0.01" id="mMin" value="'+num(m.min,0)+'"></div>'
     +'<button class="btn grn" onclick="saveMethod()"><i class="fa-solid fa-check"></i> সেভ</button>');
 }
 function pickMethodImage(input){
@@ -1251,7 +1272,7 @@ function clearMImg(){ mImg=""; var p=$("mPrev"),ic=$("mIc");
   if(p){ p.classList.add("hide"); p.removeAttribute("src"); } if(ic) ic.style.display=""; }
 async function saveMethod(){
   var name=($("mName").value||"").trim(); if(!name) return toast("নাম দিন","err");
-  var obj={name:name,image:mImg,placeholder:($("mPh").value||"").trim()||"01XXXXXXXXX",min:num($("mMin").value,0)};
+  var obj={name:name,image:mImg,placeholder:($("mPh").value||"").trim()||"ওয়ালেট ঠিকানা / আইডি",min:num($("mMin").value,0)};
   if(mIdx===null) METHODS.push(obj); else METHODS[mIdx]=obj;
   closeSheet(); await savePatch({methods:METHODS},"মেথড সেভ হয়েছে"); drawMethods();
 }
@@ -1635,7 +1656,7 @@ function wdRow(w){
     +'</div>'
     +'<div class="t2">'+esc(String(w.uid))
     +'<button class="copy" data-act="copyText" data-txt="'+esc(String(w.uid))+'"><i class="fa-regular fa-copy"></i></button>'
-    +' · '+short(w.time)+' · চার্জ '+money(num(w.fee,0))+' · পাবে '+money(payout)+'</div>'
+    +' · '+short(w.time)+' · চার্জ '+money(num(w.fee,0))+' · পাবে '+(w.usd!=null?'$'+num(w.usd,0).toFixed(2)+' ('+money(payout)+')':money(payout))+'</div>'
     +reason+'</div>'
     +'<div class="amt out">−'+money(total)+'</div>'
     +'<div class="acts full">'+acts+'</div></div>';
@@ -1673,7 +1694,7 @@ async function approveWd(key){
     if(w.hid&&w.uid){ try{ await db.ref("users/"+w.uid+"/history/"+w.hid).update({status:"done",reason:""}); }catch(e){} }
     busy(false);
     await sendBot(w.uid,"✅ <b>আপনার উত্তোলন পরিশোধিত হয়েছে!</b>\n\n"
-      +"💰 <b>পরিমাণ:</b> "+esc(money(num(w.payout!=null?w.payout:w.amount,0)))+"\n"
+      +"💰 <b>পরিমাণ:</b> "+esc(w.usd!=null?"$"+num(w.usd,0).toFixed(2)+" USDT":money(num(w.payout!=null?w.payout:w.amount,0)))+"\n"
       +"🏦 <b>মেথড:</b> "+esc(w.method||"")+" · "+esc(String(w.account||"")));
     toast("পেইড হিসেবে মার্ক হয়েছে","ok");
   }catch(e){ busy(false); toast("ব্যর্থ","err"); }
@@ -2167,10 +2188,10 @@ if(b.tagName==="BUTTON"&&/primary|btn/.test(b.className)&&!/grey/.test(b.classNa
 (function(){
 var sp=document.getElementById("pxSplash");if(!sp)return;
 var fill=document.getElementById("pxFill"),pct=document.getElementById("pxPct"),st=document.getElementById("pxSt"),dust=document.getElementById("pxDust");
-var cols=["#FF3B5C","#3B82F6","#22C55E","#fff"];
+var cols=["#F0B90B","#10B981","#2AABEE","#fff"];
 for(var i=0;i<18;i++){var p=document.createElement("b"),z=2+Math.random()*3;
 p.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;background:"+cols[i%4]+";animation-duration:"+(6+Math.random()*7)+"s;animation-delay:"+(-Math.random()*10)+"s";dust.appendChild(p)}
-var msgs=["প্যানেল প্রস্তুত হচ্ছে…","ডাটাবেস সংযোগ হচ্ছে…","ইউজার ও টাস্ক লোড হচ্ছে…","প্রায় শেষ…"],mi=0;
+var msgs=["অ্যাডমিন প্যানেল খুলছে…","সুরক্ষিত সংযোগ হচ্ছে…","ইউজার, টাস্ক ও উত্তোলন লোড হচ্ছে…","প্রায় শেষ…"],mi=0;
 var mt=setInterval(function(){mi=(mi+1)%msgs.length;st.style.opacity=0;setTimeout(function(){st.textContent=msgs[mi];st.style.opacity=1},220)},1300);
 var t0=Date.now(),v=0,done=false;
 function paint(){var n=Math.min(100,Math.round(v));fill.style.width=n+"%";pct.textContent=n}

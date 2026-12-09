@@ -821,7 +821,7 @@ background:linear-gradient(90deg,#FF3B5C,#3B82F6,#22C55E,#FF3B5C);background-siz
 .pxt{margin-top:10px;font-size:17px;font-weight:700}.pxs{margin-top:4px;font-size:12.5px;color:var(--muted)}.pxs b{color:var(--ink)}
 .pxm{display:flex;gap:8px;justify-content:center;margin-top:12px}
 .pxm span{padding:6px 18px;border-radius:12px;font-weight:700;font-size:13px;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.3)}
-.pxm .bk{background:linear-gradient(135deg,#E2136E,#FF3B5C)}.pxm .ng{background:linear-gradient(135deg,#F6921E,#EF4444)}
+.pxm .bk{background:linear-gradient(135deg,#F0B90B,#C99400);color:#1a1300}.pxm .ng{background:linear-gradient(135deg,#2AABEE,#6366F1)}
 </style>
 <style id="premium2">
 @keyframes pxin{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
@@ -1014,6 +1014,20 @@ box-shadow:0 0 28px rgba(59,130,246,.5);transition:transform 3.2s cubic-bezier(.
   .card,.acttile,.mcard,.fxc,.profbanner,.nav{animation:none;box-shadow:0 0 0 1px rgba(59,130,246,.5),0 0 14px rgba(255,59,92,.3)}
 }
 </style>
+<style id="bootnew">
+#boot{background:radial-gradient(900px 640px at 50% 34%,#2a1458 0,#0b0618 70%)!important}
+.bootglow{background:radial-gradient(circle,rgba(251,191,36,.34),rgba(244,114,182,.16) 52%,transparent 72%)!important}
+.bootcrest .r1{border-top-color:#FBBF24!important;border-right-color:rgba(251,191,36,.3)!important}
+.bootcrest .r2{border-bottom-color:#F472B6!important;border-left-color:rgba(244,114,182,.3)!important}
+.bootcrest .r3{border-top-color:#A78BFA!important;border-right-color:rgba(167,139,250,.3)!important}
+.bootcore{background:linear-gradient(135deg,#F59E0B,#EC4899)!important;box-shadow:0 0 42px rgba(251,191,36,.6)!important}
+.bootname{background:linear-gradient(100deg,#fff 10%,#FDE68A 45%,#F9A8D4 80%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;letter-spacing:1.5px}
+.bootvip{background:linear-gradient(90deg,#FBBF24,#F472B6)!important;color:#1b0b2e!important}
+.bootbar2 .bfill{background:linear-gradient(90deg,#F59E0B,#F472B6,#A78BFA)!important;box-shadow:0 0 18px rgba(244,114,182,.7)!important}
+.bootbar2 .bfill::after{box-shadow:0 0 14px 4px rgba(253,230,138,.95)!important}
+.bootbar2{background:rgba(167,139,250,.14)!important;border-color:rgba(167,139,250,.28)!important}
+.bootsub{color:#D8C8F5!important}
+</style>
 </head>
 <body data-theme="dark">
 
@@ -1026,11 +1040,11 @@ box-shadow:0 0 28px rgba(59,130,246,.5);transition:transform 3.2s cubic-bezier(.
       <span class="r r1"></span><span class="r r2"></span><span class="r r3"></span>
       <div class="bootcore"><i class="fa-solid fa-crown"></i></div>
     </div>
-    <div class="bootname" id="bootName">𝐋𝐨𝐚𝐝𝐢𝐧𝐠...!</div>
+    <div class="bootname" id="bootName">👑 BD CASH BEE 🐝</div>
     <div class="bootvip">PREMIUM</div>
     <div class="bootbar2"><div class="bfill" id="bootFill"><u></u></div></div>
     <div class="bootpct"><span id="bootPct">0</span><small>%</small></div>
-    <div class="bootsub" id="bootSub">আপনার অ্যাকাউন্ট প্রস্তুত হচ্ছে…</div>
+    <div class="bootsub" id="bootSub">আপনার ডলার ওয়ালেট প্রস্তুত হচ্ছে…</div>
   </div>
 </div>
 <script>
@@ -1332,8 +1346,8 @@ new MutationObserver(function(){
     <div class="pxpay">
       <span class="pxjoin"><i class="fa-solid fa-crown"></i> PREMIUM JOIN</span>
       <div class="pxt">আপনি টাকা তুলতে পারবেন, ভাই!</div>
-      <div class="pxs"><b>নগদ</b> ও <b>বিকাশে</b> সহজে উত্তোলন করুন</div>
-      <div class="pxm"><span class="bk"><i class="fa-solid fa-mobile-screen"></i> বিকাশ</span><span class="ng"><i class="fa-solid fa-mobile-screen"></i> নগদ</span></div>
+      <div class="pxs">ডলারে উত্তোলন করুন — <b>Binance</b> ও <b>xRocket</b> এর মাধ্যমে</div>
+      <div class="pxm"><span class="bk"><i class="fa-solid fa-circle-dollar-to-slot"></i> Binance</span><span class="ng"><i class="fa-solid fa-rocket"></i> xRocket</span></div>
     </div>
 
     <div class="wcard">
@@ -1496,13 +1510,13 @@ const DEF = {
   miniAppName: "shop",
   support: "https://t.me/BdMIRAJ_VAI", paymentChannel: "https://t.me/EARNX_ASHIK",
   refReward: 20, refRules: "", minRefWithdraw: 0, refMinTasks: 5,
-  minWithdraw: 50, maxWithdraw: 0,
+  minWithdraw: 50, maxWithdraw: 0, usdRate: 120,
   withdrawSteps: [{ amount: 50, fee: 5 }, { amount: 100, fee: 10 }, { amount: 500, fee: 25 }],
   feeMode: "cut",
   withdrawNote: "পেমেন্ট ২৪–৭২ ঘণ্টার মধ্যে প্রসেস করা হয়।",
   methods: [
-    { name: "বিকাশ", image: "", placeholder: "01XXXXXXXXX", min: 50 },
-    { name: "নগদ", image: "", placeholder: "01XXXXXXXXX", min: 50 }
+    { name: "Binance", image: "", placeholder: "Binance Pay ID / USDT (TRC20) ঠিকানা", min: 50 },
+    { name: "xRocket", image: "", placeholder: "xRocket ইউজারনেম / USDT ঠিকানা", min: 50 }
   ],
   channelsEnabled: true,
   channels: [{ name: "BD TASK ZONE", link: "https://t.me/BD_TASK_ZONE", chatId: "-1003854111904" }],
@@ -1536,6 +1550,8 @@ const decN = () => Math.min(8, Math.max(0, num(CFG.decimals, 2)));
 const fmt = v => num(v).toFixed(decN());
 const sym = () => CFG.symbol || "৳";
 const money = v => sym() + fmt(v);
+const usdv = v => (num(v,0) / Math.max(0.0001, num(CFG && CFG.usdRate, 120)));
+const usd = v => "$" + usdv(v).toFixed(2);
 const verifyToken = () => String(CFG.botToken || FALLBACK_VERIFY_TOKEN || "").trim();
 const notifyToken = () => String(CFG.notifyToken || CFG.botToken || FALLBACK_NOTIFY_TOKEN || "").trim();
 const botName = () => String(CFG.botUsername || "").replace(/^@/, "").trim();
@@ -1778,6 +1794,9 @@ function normalise(v) {
   const c = Object.assign({}, DEF, v);
   if (!Array.isArray(c.channels)) c.channels = [];
   if (!Array.isArray(c.methods) || !c.methods.length) c.methods = DEF.methods.slice();
+  c.methods = (Array.isArray(c.methods) ? c.methods : []).filter(m => m && !/^(বিকাশ|নগদ|bkash|nagad)$/i.test(String(m.name || "").trim()));
+  if (!c.methods.length) c.methods = DEF.methods.slice();
+  if (!(num(c.usdRate, 0) > 0)) c.usdRate = DEF.usdRate;
   if (!Array.isArray(c.withdrawSteps) || !c.withdrawSteps.length) c.withdrawSteps = DEF.withdrawSteps.slice();
   if (!Array.isArray(c.tasks)) c.tasks = [];
   if (!c.withdrawRequire || typeof c.withdrawRequire !== "object")
@@ -3426,7 +3445,7 @@ function renderWizard() {
           ' onclick="wizPickStep(' + i + ')">' +
           '<div class="samt num">' + money(s.amount) + "</div>" +
           '<div class="sinfo"><div class="a">চার্জ ' + money(s.fee) + "</div>" +
-          '<div class="b">পাবেন ' + money(c.payout) + "</div></div>" +
+          '<div class="b">পাবেন ' + usd(c.payout) + "</div></div>" +
           '<div class="schk"><i class="fa-solid fa-check"></i></div>' +
         "</button>";
       }).join("") + "</div>" +
@@ -3444,11 +3463,11 @@ function renderWizard() {
     const c = calcW(s.amount, s.fee);
     const bal = r4(num(U && U.balance));
     const md = wiz.method ? methodByName(wiz.method) : null;
-    const ph = (md && md.placeholder) || "01XXXXXXXXX";
+    const ph = (md && md.placeholder) || "ওয়ালেট ঠিকানা / আইডি";
 
     body = '<div class="wizbal"><span>আপনার ব্যালেন্স</span><b>' + money(bal) + "</b></div>" +
-      '<div class="field"><label>পেমেন্ট নম্বর (' + esc(wiz.method || "") + ")</label>" +
-        '<input id="wizAcc" inputmode="numeric" placeholder="' + esc(ph) + '" ' +
+      '<div class="field"><label>ওয়ালেট / পেমেন্ট আইডি (' + esc(wiz.method || "") + ")</label>" +
+        '<input id="wizAcc" inputmode="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="' + esc(ph) + '" ' +
         'value="' + esc(wiz.account || "") + '" oninput="wiz.account=this.value"></div>' +
       '<div class="wsum">' +
         '<div class="sr"><span>উত্তোলন</span><b>' + money(c.amount) + "</b></div>" +
@@ -3456,7 +3475,8 @@ function renderWizard() {
         '<div class="sr tot"><span>' +
           (String(CFG.feeMode) === "add" ? "মোট কাটবে" : "ব্যালেন্স থেকে কাটবে") +
           "</span><b>" + money(c.total) + "</b></div>" +
-        '<div class="sr recv"><span>আপনি পাবেন</span><b>' + money(c.payout) + "</b></div>" +
+        '<div class="sr recv"><span>আপনি পাবেন (USDT)</span><b>' + usd(c.payout) + "</b></div>" +
+        '<div class="sr"><span>রেট</span><b>$1 = ' + money(num(CFG.usdRate, 120)) + "</b></div>" +
       "</div>" +
       '<div style="display:flex;gap:8px">' +
         '<button class="primary grey" style="flex:0 0 40%" onclick="wizBack()">' +
@@ -3549,7 +3569,7 @@ async function submitWithdraw() {
   wiz.account = acc;
 
   if (!wiz.method) { wiz.step = 1; renderWizard(); return toast("মেথড বাছুন", "err"); }
-  if (acc.replace(/\D/g, "").length < 6) return toast("সঠিক নম্বর দিন", "err");
+  if (acc.replace(/\s/g, "").length < 5) return toast("সঠিক ওয়ালেট / আইডি দিন", "err");
 
   const req = meetsTaskRequirement();
   if (!req.ok) { haptic("err"); return toast(req.msg || "টাস্ক শর্ত পূরণ হয়নি", "err"); }
@@ -3592,6 +3612,7 @@ async function submitWithdraw() {
       id: wid, hid: hRef.key, uid: UID,
       name: U.name || "User", username: U.username || "", photo: U.photo || "",
       amount: c.amount, fee: c.fee, total: c.total, payout: c.payout,
+      currency: "USD", usd: Math.round(usdv(c.payout) * 100) / 100, rate: num(CFG.usdRate, 120),
       method: wiz.method, account: acc,
       status: "pending", refunded: false, reason: "", time: Date.now()
     });
@@ -3606,7 +3627,7 @@ async function submitWithdraw() {
     wiz = { step: 1, method: null, stepKey: null, account: "" };
     renderWizard();
     mini(false);
-    toast("অনুরোধ জমা হয়েছে · " + money(c.payout) + " পাবেন", "ok");
+    toast("অনুরোধ জমা হয়েছে · " + usd(c.payout) + " পাবেন", "ok");
     haptic("ok");
     healWithdrawals();
   } catch (e) {
