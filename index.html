@@ -1129,6 +1129,62 @@ body[data-hoff~="withdraw"] [data-h="withdraw"],body[data-hoff~="lb"] [data-h="l
 .bootname{font-size:26px!important;text-shadow:0 4px 24px rgba(251,191,36,.35)}
 .bootsub{color:#E0D4FA!important}
 </style>
+<style id="vipskin">
+@keyframes vGold{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes vGlow{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.0),0 10px 24px rgba(251,146,60,.35)}50%{box-shadow:0 0 0 5px rgba(251,191,36,.16),0 12px 30px rgba(251,146,60,.55)}}
+@keyframes vPulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,0),0 10px 24px rgba(16,185,129,.4)}50%{box-shadow:0 0 0 5px rgba(52,211,153,.18),0 12px 30px rgba(16,185,129,.6)}}
+/* ============ রেফার / টিম পেজ: রয়েল পার্পল + গোল্ড ============ */
+.refhero{background:radial-gradient(120% 100% at 0% 0%,rgba(168,85,247,.45),transparent 60%),radial-gradient(120% 100% at 100% 100%,rgba(251,191,36,.30),transparent 60%),linear-gradient(160deg,#1b0b3a,#0b0620)!important;
+ border:1px solid rgba(251,191,36,.45)!important;box-shadow:0 22px 50px rgba(88,28,135,.5),inset 0 0 40px rgba(251,191,36,.06)!important;color:#fff}
+.refhero::before{background:conic-gradient(from 0deg,rgba(251,191,36,.45),rgba(168,85,247,.45),rgba(236,72,153,.35),rgba(251,191,36,.45))!important}
+.refring .rg{background:conic-gradient(from 0deg,#FDE047,#F59E0B,#A855F7,#EC4899,#FDE047)!important}
+.refring .ri{background:linear-gradient(140deg,#FDE047,#F59E0B 55%,#EA580C)!important;color:#3b1d00!important;border-color:#1b0b3a!important;box-shadow:0 0 26px rgba(251,191,36,.6)}
+.refreceive{color:#F5E9FF!important}
+.refamount .rc{color:#FDE68A!important}
+.refamount .rv{background:linear-gradient(100deg,#FFF7C2,#FBBF24 45%,#F472B6 90%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;text-shadow:none}
+.refper{color:#D8B4FE!important}
+.reflinkbox input{background:rgba(0,0,0,.4)!important;border:1px solid rgba(251,191,36,.4)!important;color:#FDE68A!important}
+.rbtn{background:rgba(251,191,36,.12)!important;border:1px solid rgba(251,191,36,.45)!important;color:#FDE68A!important}
+.rbtn.main{position:relative;overflow:hidden;background:linear-gradient(135deg,#FDE047,#F59E0B 55%,#EA580C)!important;border:0!important;color:#3b1d00!important;font-weight:700;width:auto;padding:0 14px;animation:vGlow 2.4s ease-in-out infinite}
+.rbtn.main::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:pxsheen 3s ease-in-out infinite}
+.refrules{background:rgba(168,85,247,.16)!important;border:1px solid rgba(216,180,254,.35)!important}
+.refrules .rt{color:#FDE68A!important}.refrules .rb{color:#F5E9FF!important}
+.stats3 .stbox{position:relative;overflow:hidden;border-radius:18px!important;background:linear-gradient(160deg,rgba(88,28,135,.55),rgba(11,6,32,.85))!important;border:1px solid rgba(251,191,36,.4)!important;box-shadow:0 12px 26px rgba(88,28,135,.35)!important}
+.stats3 .stbox::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#FDE047,#F59E0B,#EC4899)}
+.stats3 .stbox b{color:#FDE68A!important}.stats3 .stbox span{color:#D8B4FE!important}
+/* ============ টাস্ক: জয়েন ও বোনাস বাটন ============ */
+.tcard .tbtn.ghost,.microcard .tbtn.ghost{background:linear-gradient(110deg,#FDE047,#F59E0B,#EA580C,#F59E0B,#FDE047)!important;background-size:250% 100%!important;color:#3b1d00!important;
+ padding:10px 18px!important;font-size:12px!important;border-radius:99px!important;box-shadow:0 10px 24px rgba(245,158,11,.45)!important;animation:vGold 3.5s linear infinite,vGlow 2.4s ease-in-out infinite;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.tcard .tbtn.ghost::after,.microcard .tbtn.ghost::after{display:block!important}
+.tcard .tbtn.ghost i,.microcard .tbtn.ghost i{color:#0c4a6e;font-size:14px;margin-right:2px}
+.tcard .tbtn:not(.ghost):not(.wait):not(.done):not(.full):not(.green),.microcard .tbtn:not(.ghost):not(.wait):not(.done):not(.full):not(.green){background:linear-gradient(135deg,#34D399,#059669 60%,#0E7490)!important;color:#fff!important;
+ padding:10px 18px!important;font-size:12px!important;border-radius:99px!important;animation:vPulse 2.4s ease-in-out infinite}
+.tcard .tbtn.green,.microcard .tbtn.green{background:linear-gradient(135deg,#A855F7,#EC4899)!important;border-radius:99px!important;padding:10px 18px!important;box-shadow:0 10px 24px rgba(168,85,247,.45)!important}
+.tcard::before{background:linear-gradient(180deg,#FDE047,#F59E0B,#A855F7)!important;box-shadow:0 0 16px rgba(251,191,36,.7)!important}
+.tcard.so::before{background:linear-gradient(180deg,#A855F7,#EC4899)!important;box-shadow:0 0 16px rgba(168,85,247,.7)!important}
+.tcard{border:1px solid rgba(251,191,36,.22)!important}
+.tcard .pf,.tcard .tprog i{background:linear-gradient(90deg,#FDE047,#F59E0B,#EC4899)!important}
+/* ============ ওয়ালেট / উত্তোলন: ব্ল্যাক গোল্ড কার্ড ============ */
+.pxpay{background:linear-gradient(135deg,#1c1304 0%,#0a0a0f 45%,#2a1a05 100%)!important;border:1px solid rgba(251,191,36,.55)!important;border-radius:24px!important;padding:20px 16px 18px!important;
+ box-shadow:0 22px 50px rgba(0,0,0,.55),inset 0 0 50px rgba(251,191,36,.07)!important;color:#fff}
+.pxpay::before{content:"";position:absolute;left:16px;top:16px;width:38px;height:28px;border-radius:7px;background:linear-gradient(135deg,#FDE68A,#D97706);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25),inset 0 7px 0 -3px rgba(0,0,0,.15)}
+.pxpay::after{content:"";position:absolute;top:-50%;bottom:-50%;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);animation:pxsheen 5s ease-in-out infinite;pointer-events:none}
+.pxjoin{background:linear-gradient(90deg,#FDE047,#F59E0B,#FDE047)!important;background-size:250% 100%!important;color:#3b1d00!important;animation:vGold 3s linear infinite!important;box-shadow:0 6px 18px rgba(245,158,11,.45)}
+.pxt{color:#FFF7C2!important;text-shadow:0 2px 14px rgba(251,191,36,.4)}.pxs{color:#E7D7A8!important}.pxs b{color:#FDE68A!important}
+.pxm span{border-radius:99px!important;padding:7px 16px!important}
+.wcard{border:1px solid rgba(251,191,36,.3)!important;background:linear-gradient(165deg,rgba(40,28,8,.55),rgba(10,10,16,.85))!important}
+.wdot.on span{background:linear-gradient(135deg,#FDE047,#F59E0B)!important;color:#3b1d00!important;box-shadow:0 0 18px rgba(251,191,36,.8)!important}
+.wdot.on b{color:#FDE68A!important}
+.wline.on{background:linear-gradient(90deg,#FDE047,#F59E0B)!important}
+.mcard.on{border-color:#FBBF24!important;background:linear-gradient(160deg,rgba(251,191,36,.28),rgba(234,88,12,.12))!important;box-shadow:0 0 0 3px rgba(251,191,36,.25),0 14px 30px rgba(245,158,11,.4)!important}
+.stepitem.on{border-color:#FBBF24!important;background:linear-gradient(160deg,rgba(251,191,36,.25),rgba(234,88,12,.1))!important;box-shadow:0 0 0 3px rgba(251,191,36,.22),0 12px 28px rgba(245,158,11,.35)!important}
+.stepitem.on .schk{background:linear-gradient(135deg,#FDE047,#F59E0B)!important;color:#3b1d00!important;box-shadow:0 0 14px rgba(251,191,36,.8)!important}
+.stepitem .samt{background:linear-gradient(100deg,#fff,#FDE68A 60%,#FBBF24)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.wizbal{background:linear-gradient(135deg,rgba(251,191,36,.28),rgba(168,85,247,.2))!important;border:1px solid rgba(251,191,36,.4)!important}
+.wizbal b{color:#FFF7C2!important}.wizbal span{color:#E7D7A8!important}
+.wcard .primary:not(.grey):not(.green){background:linear-gradient(135deg,#FDE047,#F59E0B 55%,#EA580C)!important;color:#3b1d00!important;font-weight:700;box-shadow:0 12px 26px rgba(245,158,11,.45)!important;animation:vGlow 2.4s ease-in-out infinite}
+.wcard .primary.green{background:linear-gradient(135deg,#34D399,#059669)!important;color:#fff!important;box-shadow:0 12px 26px rgba(16,185,129,.45)!important}
+</style>
 </head>
 <body data-theme="dark">
 
@@ -3832,7 +3888,15 @@ $("adBtn").addEventListener("click", () => {
   haptic("light");
   Promise.resolve(window.showGiga())
     .then(() => payAd())
-    .catch(() => toast("অ্যাড সম্পন্ন হয়নি, আবার চেষ্টা করুন", "err"))
+    .catch(e => {
+      let why = "";
+      try {
+        why = typeof e === "string" ? e : (e && (e.message || e.error || e.reason || e.description)) || JSON.stringify(e) || "";
+      } catch (_) {}
+      why = String(why || "").replace(/\s+/g, " ").slice(0, 70);
+      try { console.log("GigaPub error:", e); } catch (_) {}
+      toast("অ্যাড সম্পন্ন হয়নি" + (why && why !== "{}" ? " · " + why : " · অ্যাড পাওয়া যায়নি"), "err");
+    })
     .finally(() => { gigaBusy = false; renderAd(); });
 });
 
@@ -4007,7 +4071,7 @@ var KEYS=["box","mine","cal","mission","gift","ach","guess","dash","vip","offers
 var boxSt=null,guessSt=null,working=false;
 function on(k){return !FX.off[k]}
 function today(o){return new Date(Date.now()+6*36e5-(o||0)*864e5).toISOString().slice(0,10)}
-function f2(){return (U&&U.fx2)||{}}
+function f2(){return (U&&U.fx&&U.fx.b)||{}}
 function vip(){var r=num(U&&U.refCount),p=FX.vip[0];FX.vip.forEach(function(x){if(r>=num(x.refs))p=x});return p||{name:"Bronze",mult:1,refs:0}}
 var extraFn=function(){return 1};
 function mult(){return (on("vip")?Math.max(1,num(vip().mult,1)):1)*extraFn()}
@@ -4015,7 +4079,7 @@ function rnd(a,b){return r4(a+Math.random()*Math.max(0,b-a))}
 async function credit(amt,note){amt=r4(amt);
  await db.ref("users/"+UID).transaction(function(u){if(!u)return u;u.balance=r4(num(u.balance)+amt);u.totalEarned=r4(num(u.totalEarned)+amt);return u});
  try{await db.ref("users/"+UID+"/history").push({type:"bonus",note:note,amount:amt,status:"done",time:Date.now()})}catch(e){}}
-async function once(path,fn){var r=await db.ref("users/"+UID+"/fx2/"+path).transaction(fn);return !!(r&&r.committed)}
+async function once(path,fn){var r=await db.ref("users/"+UID+"/fx/b/"+path).transaction(fn);return !!(r&&r.committed)}
 function todayCount(){var td=today(),c=0;(typeof HISTORY!=="undefined"?HISTORY:[]).forEach(function(x){var t=String(x.type);if(t==="withdraw"||t==="bonus"||t==="referral")return;if(String(x.status||"done")!=="done"||num(x.amount)<=0)return;if(new Date(num(x.time)+6*36e5).toISOString().slice(0,10)===td)c++});return c}
 function achVal(a){if(a.type==="refs")return num(U.refCount);if(a.type==="earned")return num(U.totalEarned);try{return num(doneTaskCount())}catch(e){return 0}}
 function achLabel(a){return a.type==="refs"?"রেফার":(a.type==="earned"?"আয়":"টাস্ক")}
@@ -4067,7 +4131,7 @@ function bind(){
    var amt=r4(num(FX.mine.reward)*mult());await credit(amt,"ফ্রি মাইনিং");toast("+"+money(amt)+" মাইনিং বোনাস","ok");haptic("success")}catch(e){toast("ব্যর্থ","err")}working=false;hubRender()};
  if(q("#rzCal"))q("#rzCal").onclick=async function(){if(working)return;working=true;var td=today(),yd=today(1),c=f2().cal||{};
   try{if(!await once("cal/last",function(v){return v===td?undefined:td})){working=false;return toast("আজকেরটা নেওয়া হয়েছে","err")}
-   var st=c.last===yd?num(c.streak)+1:1;await db.ref("users/"+UID+"/fx2/cal/streak").set(st);
+   var st=c.last===yd?num(c.streak)+1:1;await db.ref("users/"+UID+"/fx/b/cal/streak").set(st);
    var amt=r4(num(FX.cal[(st-1)%FX.cal.length])*mult());await credit(amt,"ডেইলি রিওয়ার্ড (দিন "+((st-1)%7+1)+")");toast("+"+money(amt)+" রিওয়ার্ড","ok");haptic("success")}catch(e){toast("ব্যর্থ","err")}working=false;hubRender()};
  if(q("#rzMission"))q("#rzMission").onclick=async function(){if(working)return;working=true;var td=today();
   try{if(todayCount()<Math.max(1,num(FX.mission.target,3))){working=false;return toast("মিশন এখনো শেষ হয়নি","err")}
@@ -4124,8 +4188,8 @@ var N=JSON.parse(JSON.stringify(DEFN)),doing=false,loaded=false,st={},shown=fals
 function bd(){return new Date(Date.now()+6*36e5)}
 function hr(){return bd().getUTCHours()}
 function inWin(a,b){var h=hr();a=num(a);b=num(b);return a<b?(h>=a&&h<b):(h>=a||h<b)}
-function f3(){return (U&&U.fx3)||{}}
-async function one(path,fn){var r=await db.ref("users/"+UID+"/fx3/"+path).transaction(fn);return !!(r&&r.committed)}
+function f3(){return (U&&U.fx&&U.fx.c)||{}}
+async function one(path,fn){var r=await db.ref("users/"+UID+"/fx/c/"+path).transaction(fn);return !!(r&&r.committed)}
 function dly(){var td=R.today();return function(v){return v===td?undefined:td}}
 function yes(){return function(v){return v?undefined:true}}
 function leftT(ms){var s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+" ঘণ্টা ":"")+m+" মিনিট"}
@@ -4141,7 +4205,7 @@ function render2(){
  var f=f3(),td=R.today(),mk=td.slice(0,7),tiles="",cards="",ready=0,on=R.on,card=R.card,m=R.mult();
  function tile(k,ic,lb,rd){tiles+='<button class="rz-tile'+(rd?" rd":"")+'" data-go2="'+k+'"><i class="fa-solid fa-'+ic+'"></i><span>'+lb+'</span></button>';if(rd)ready++}
  function btn(id,txt,dis,extra){return '<button class="rz-btn" id="'+id+'" '+(dis?"disabled":"")+' '+(extra||"")+'>'+txt+'</button>'}
- if(st.rec!==td&&!(f.days&&f.days[mk]&&f.days[mk][td.slice(8)])){st.rec=td;db.ref("users/"+UID+"/fx3/days/"+mk+"/"+td.slice(8)).set(true).catch(function(){})}
+ if(st.rec!==td&&!(f.days&&f.days[mk]&&f.days[mk][td.slice(8)])){st.rec=td;db.ref("users/"+UID+"/fx/c/days/"+mk+"/"+td.slice(8)).set(true).catch(function(){})}
  /* 1 ওয়েলকাম */
  if(on("welcome")){var wd=!!f.welcome;tile("welcome","hand-holding-dollar","ওয়েলকাম",!wd);
   cards+=card("x-welcome","#10B981","#F59E0B","hand-holding-dollar","ওয়েলকাম বোনাস","নতুন সদস্যদের একবারের উপহার · "+money(N.welcome.reward),btn("x_welcome",wd?"নেওয়া হয়েছে":"বোনাস নিন",wd),wd?"":"NEW")}
