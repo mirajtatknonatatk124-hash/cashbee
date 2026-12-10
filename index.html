@@ -1695,8 +1695,8 @@ const DEF = {
   miniAppName: "shop",
   support: "https://t.me/BdMIRAJ_VAI", paymentChannel: "https://t.me/EARNX_ASHIK",
   refReward: 20, refRules: "", minRefWithdraw: 0, refMinTasks: 5,
-  minWithdraw: 50, maxWithdraw: 0, usdRate: 120,
-  withdrawSteps: [{ amount: 50, fee: 5 }, { amount: 100, fee: 10 }, { amount: 500, fee: 25 }],
+  minWithdraw: 55, maxWithdraw: 0, usdRate: 120,
+  withdrawSteps: [{ amount: 55, fee: 5 }, { amount: 105, fee: 5 }, { amount: 205, fee: 5 }],
   feeMode: "cut",
   withdrawNote: "পেমেন্ট ২৪–৭২ ঘণ্টার মধ্যে প্রসেস করা হয়।",
   methods: [
@@ -4647,5 +4647,804 @@ applyTheme("light");
   document.getElementById("mjBot").onclick=mjChat;
 })();
 </script>
+<!-- ===== AJKER KAJ UI: রেফার, ওয়ালেট, ডেইলি রিওয়ার্ড, ব্যালেন্স ===== -->
+<style id="ajStyle">
+#page-team .refhero,#page-team .stats3,#page-team>.sect,#page-team #refList,#page-team>.mjCard,
+#page-wallet .balcard,#page-wallet .pxpay,#page-wallet .wcard,#page-wallet>.sect,#page-wallet #wdHist,#page-wallet>.mjCard{display:none!important}
+.ajc{background:#fff;border:2px solid #DDF3E4;border-radius:26px;padding:16px;margin:0 0 14px;box-shadow:0 8px 22px rgba(22,101,52,.08);color:#10261A}
+.ajh{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:#14532D;margin:6px 4px 12px}
+.ajh i{color:#22C55E}
+/* ব্যালেন্স পিল */
+#mjPill{display:flex!important;align-items:center;gap:10px;background:#fff!important;color:#15803D!important;border-radius:30px!important;padding:6px 20px 6px 8px!important;font-weight:700;font-size:17px;box-shadow:0 4px 12px rgba(0,0,0,.14);border:0}
+#mjPill .ajci{width:34px;height:34px;border-radius:50%;background:#22C55E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+/* রেফার ব্যানার */
+.ajban{display:grid;grid-template-columns:96px 1fr;gap:10px;background:linear-gradient(135deg,#6EE7A0,#16A34A);border:3px solid #fff;border-radius:26px;padding:14px;margin:0 0 14px;box-shadow:0 8px 22px rgba(22,101,52,.18);position:relative}
+.ajlogo{width:88px;height:88px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.ajlogo b{font-size:13px;color:#15803D;font-style:italic;margin-top:3px}
+.ajbanr{background:#fff;border-radius:20px;padding:12px 12px 10px;grid-column:1/3;color:#14532D}
+.ajbt{font-size:17px;font-weight:700}.ajbt span{font-size:30px;color:#16A34A;margin:0 2px}
+.ajbrow{display:flex;align-items:center;gap:10px;margin-top:6px}
+.ajpill{background:#22C55E;color:#fff;border-radius:16px;padding:8px 14px;font-weight:700;font-size:15px;text-align:center;flex:0 0 auto}
+.ajbrow>i{color:#F59E0B;font-size:26px}
+.ajamt{flex:1;background:linear-gradient(135deg,#16A34A,#15803D);border:3px solid #fff;border-radius:18px;color:#fff;text-align:center;padding:6px;font-size:34px;font-weight:700;line-height:1.1;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.ajamt small{display:block;font-size:19px;font-weight:600}
+.ajonly{grid-column:1/3;background:#fff;border:2px solid #FACC15;border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:600;color:#14532D;text-align:center}
+.ajgift{position:absolute;left:14px;top:92px;font-size:44px;line-height:1;transform:rotate(-8deg)}
+.ajbanr{margin-top:0}
+.ajtag{display:inline-block;background:#F0FDF4;border:1.5px solid #BBF7D0;color:#15803D;border-radius:20px;padding:7px 14px;font-weight:700;font-size:14px;margin:0 auto 14px}
+.ajtgbtn{width:100%;border:0;border-radius:18px;padding:18px;background:linear-gradient(135deg,#29A9EB,#0A78C8);color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 8px 18px rgba(10,120,200,.28)}
+.ajtgbtn i{font-size:30px}
+.ajlink{display:flex;align-items:center;gap:10px;border:2px solid #DDF3E4;border-radius:18px;padding:6px 6px 6px 14px;margin-top:14px;background:#F6FDF8}
+.ajlink i.l{color:#16A34A;font-size:20px}
+.ajlink span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:15px}
+.ajlink button{border:0;background:#22C55E;color:#fff;border-radius:14px;padding:14px 22px;font-weight:700;font-size:16px}
+.ajst3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.ajst3>div{background:#fff;border:2px solid #DDF3E4;border-radius:22px;padding:14px 8px;text-align:center;box-shadow:0 6px 16px rgba(22,101,52,.07)}
+.ajst3 span{display:block;font-size:13.5px;color:#4F6B5A;font-weight:600}
+.ajst3 b{display:block;font-size:24px;color:#16A34A;margin-top:6px}
+.ajgh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:16px;color:#14532D}
+.ajgh em{font-style:normal;background:#F0FDF4;border:1.5px solid #BBF7D0;border-radius:20px;padding:4px 12px;font-size:13px;color:#15803D}
+.ajbars{display:flex;justify-content:space-between;gap:6px;background:#F6FDF8;border:1.5px solid #DDF3E4;border-radius:20px;padding:12px 8px 10px;margin-top:12px}
+.ajbar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#4F6B5A;font-weight:600}
+.ajbar .t{height:120px;width:22px;background:#E6F6EB;border-radius:12px;display:flex;align-items:flex-end;overflow:hidden}
+.ajbar .t i{display:block;width:100%;min-height:10px;border-radius:12px;background:#22C55E}
+.ajprog{display:flex;justify-content:space-between;margin-top:10px;font-weight:600;font-size:14px;color:#4F6B5A}
+.ajprog b{color:#B45309}
+.ajtrack{height:12px;border-radius:8px;background:#E6F6EB;margin:8px 0 12px;overflow:hidden}
+.ajtrack i{display:block;height:100%;background:linear-gradient(90deg,#22C55E,#16A34A);border-radius:8px}
+.ajlock{width:100%;border:0;border-radius:16px;padding:15px;background:#E6FBF6;color:#15803D;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.ajlock.go{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#3B2A00}
+.ajchip{background:linear-gradient(135deg,#FDE68A,#FBBF24);color:#7C4A03;border-radius:20px;padding:6px 16px;font-weight:700;font-size:15px}
+.ajrefrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #E6F6EB}
+.ajrefrow .av{width:38px;height:38px;border-radius:50%;background:#DCFCE7;color:#15803D;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden}
+.ajrefrow .av img{width:100%;height:100%;object-fit:cover}
+.ajrefrow .m{flex:1;min-width:0;font-weight:600}.ajrefrow .m small{display:block;color:#7E9787;font-weight:400}
+.ajrefrow .a{color:#16A34A;font-weight:700}
+.ajempty{text-align:center;color:#4F6B5A;font-weight:500;padding:18px 6px 8px;line-height:1.7}
+.ajsync{display:flex;align-items:center;gap:8px}
+.ajsync .s{border:1.5px solid #BBF7D0;background:#F0FDF4;color:#15803D;border-radius:20px;padding:5px 12px;font-weight:700;font-size:13px}
+.ajsync button{width:42px;height:42px;border-radius:50%;border:1.5px solid #BBF7D0;background:#F0FDF4;color:#16A34A;font-size:17px}
+/* ওয়ালেট */
+.ajchips{display:flex;gap:8px}
+.ajwchip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #CDEFD8;background:#F0FDF4;color:#15803D;border-radius:22px;padding:8px 14px;font-weight:700;font-size:15px}
+.ajbal{display:flex;align-items:baseline;gap:6px;margin:16px 0 14px;color:#14532D}
+.ajbal small{font-size:24px;font-weight:700}.ajbal b{font-size:50px;line-height:1.1;font-weight:700}
+.ajtwo{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1.5px solid #E6F6EB;padding-top:14px}
+.ajbox{border:2px solid #DDF3E4;border-radius:20px;padding:14px;background:#fff}
+.ajbox span{display:block;font-size:14px;color:#4F6B5A;font-weight:600}
+.ajbox b{display:block;font-size:23px;color:#14532D;margin-top:6px}
+.ajnote{display:flex;gap:12px;align-items:center;background:#FFFBEB;border:2px solid #FDE68A;border-radius:22px;padding:14px;margin:0 0 16px;color:#B45309;font-weight:700;font-size:15.5px;line-height:1.55}
+.ajnote>i{font-size:26px;flex:0 0 auto}
+.ajmeth{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.ajm{position:relative;background:#fff;border:2px solid #E5F6EA;border-radius:26px;padding:24px 10px 14px;text-align:center;font-weight:700;font-size:20px;box-shadow:0 6px 16px rgba(22,101,52,.07);color:#15803D}
+.ajm.on{border-color:#16A34A;border-width:3px}
+.ajm .ic{width:96px;height:96px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.ajm .ic img{width:100%;height:100%;object-fit:contain}
+.ajm .ck{display:none;position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:#22C55E;color:#fff;align-items:center;justify-content:center;font-size:18px}
+.ajm.on .ck{display:flex}
+.ajm.ng{color:#F97316}
+.ajreq{display:flex;flex-wrap:wrap;gap:8px;border:1.5px solid #DDF3E4;border-radius:20px;padding:12px;margin-bottom:14px;background:#F6FDF8}
+.ajreq span{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #CDEFD8;background:#fff;border-radius:20px;padding:7px 14px;font-weight:700;font-size:14px;color:#14532D}
+.ajlab{display:block;font-weight:700;font-size:16.5px;color:#10261A;margin:6px 2px 8px}
+.ajin{display:flex;align-items:center;gap:12px;border:2px solid #DDF3E4;border-radius:20px;padding:0 16px;background:#F6FDF8;margin-bottom:12px}
+.ajin>i,.ajin>b{color:#16A34A;font-size:24px;font-weight:700}
+.ajin input{flex:1;min-width:0;border:0;background:transparent;outline:0;padding:20px 0;font-size:20px;color:#10261A;font-family:inherit}
+.ajin input::placeholder{color:#8AA394}
+.ajq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.ajq button{border:2px solid #DDF3E4;background:#F6FDF8;color:#14532D;border-radius:18px;padding:14px 4px;font-weight:700;font-size:17px;font-family:inherit}
+.ajcash{width:100%;border:0;border-radius:22px;padding:20px;background:linear-gradient(180deg,#FFC21A,#F59E0B);color:#3B2A00;font-weight:700;font-size:21px;font-family:inherit;box-shadow:0 8px 20px rgba(245,158,11,.38)}
+.ajcash:disabled{opacity:.6}
+.ajhh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ajhh h3{display:flex;align-items:center;gap:10px;font-size:19px;color:#14532D}
+.ajhh h3 i{color:#22C55E}
+.ajf{display:flex;gap:8px}
+.ajf button{border:1.5px solid #CDEFD8;background:#F0FDF4;color:#15803D;border-radius:20px;padding:7px 16px;font-weight:700;font-size:14px;font-family:inherit}
+.ajf button.on{background:#16A34A;border-color:#16A34A;color:#fff}
+.ajhrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #E6F6EB}
+.ajhrow .m{flex:1;min-width:0;font-weight:700}.ajhrow .m small{display:block;color:#7E9787;font-weight:400}
+.ajhrow .a{text-align:right;font-weight:700;color:#14532D}
+.ajhrow .a em{display:block;font-style:normal;font-size:12px;border-radius:12px;padding:2px 10px;margin-top:3px}
+.ajhrow .a em.p{background:#FEF3C7;color:#B45309}.ajhrow .a em.d{background:#DCFCE7;color:#15803D}.ajhrow .a em.r{background:#FEE2E2;color:#B91C1C}
+/* পপআপ */
+.ajov{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.58);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px}
+.ajmod{width:100%;max-width:420px;background:#fff;border:3px solid #DDF3E4;border-radius:30px;padding:26px 20px 22px;text-align:center;color:#10261A}
+.ajgi{width:100px;height:100px;border-radius:50%;background:#EAFBF0;border:2px solid #CDEFD8;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;color:#16A34A;font-size:44px}
+.ajmod h2{font-size:23px;color:#14532D;margin-bottom:16px}
+.ajdays{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.ajd{border:2px solid #DDF3E4;border-radius:18px;padding:12px 2px;font-weight:700;font-size:15px;color:#14532D}
+.ajd small{display:block;font-size:13px;color:#4F6B5A;font-weight:600}
+.ajd.on{border:3px solid #16A34A;background:#EAFBF0}
+.ajmod p{font-size:15.5px;font-weight:600;color:#14532D;line-height:1.6;margin-bottom:18px}
+.ajok{width:100%;border:0;border-radius:20px;padding:18px;background:linear-gradient(135deg,#34D26A,#16A34A);color:#fff;font-weight:700;font-size:19px;font-family:inherit}
+.ajok.y{background:linear-gradient(180deg,#FFC21A,#F59E0B);color:#3B2A00}
+</style>
+
+<script>
+(function(){
+  var BN="০১২৩৪৫৬৭৮৯";
+  function g(id){return document.getElementById(id)}
+  function bn(v){return String(v).replace(/\d/g,function(d){return BN[d]})}
+  function nf(v,dec){var n=num(v),s=dec===undefined?(n%1?n.toFixed(2):String(n)):n.toFixed(dec),p=s.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return p.join(".")}
+  function bm(v,dec){return sym()+bn(nf(v,dec))}
+  function dayOf(ms){return new Date(ms+6*3600*1000).toISOString().slice(0,10)}
+  var S={method:null,filter:"all",busy:false,inited:false};
+
+  /* ---------- ছোট পপআপ ---------- */
+  function pop(html){close();var d=document.createElement("div");d.className="ajov";d.id="ajPop";d.innerHTML='<div class="ajmod">'+html+'</div>';
+    d.addEventListener("click",function(e){if(e.target===d)close()});document.body.appendChild(d);return d}
+  function close(){var d=g("ajPop");if(d)d.remove()}
+  window.ajClose=close;
+
+  /* ---------- ডেইলি রিওয়ার্ড ---------- */
+  function rewards(){var r=CFG.dailyRewards;return(Array.isArray(r)&&r.length>=7)?r.slice(0,7).map(Number):[3,4,5,6,7,10,15]}
+  function dailyModal(streak,claimedNow,amt){
+    var R=rewards(),h='<div class="ajgi"><i class="fa-solid fa-gift"></i></div><h2>৭ দিনের ডেইলি রিওয়ার্ড</h2><div class="ajdays">';
+    for(var d=1;d<=7;d++){var on=d<=streak;
+      h+='<div class="ajd'+(on?" on":"")+'">'+(on?'<span style="color:#16A34A">✓</span>':'<small>দিন '+bn(d)+'</small>')+'<div>'+sym()+bn(R[d-1])+'</div></div>'}
+    h+='</div><p>'+(claimedNow?'আজকের চেক-ইন সম্পন্ন! রাত ১২:০০ টার পর নতুন দিন আনলক হবে।':'আজকের চেক-ইন সম্পন্ন! রাত ১২:০০ টার পর নতুন দিন আনলক হবে।')+'</p><button class="ajok" onclick="ajClose()">ঠিক আছে</button>';
+    pop(h)}
+  async function dailyClaim(){
+    if(!U||!UID)return;
+    var key=dayKey(),yest=dayOf(Date.now()-864e5),res={streak:0,amt:0,already:false},R=rewards();
+    var tr;
+    try{
+      tr=await db.ref("users/"+UID).transaction(function(u){
+        if(!u)return u;
+        var d=u.ajDaily||{};
+        if(d.last===key){res={streak:num(d.streak,1),amt:0,already:true};return}
+        var st=(d.last===yest)?num(d.streak)+1:1;if(st>7)st=1;
+        var a=R[st-1];
+        u.ajDaily={last:key,streak:st};
+        u.balance=r4(num(u.balance)+a);u.totalEarned=r4(num(u.totalEarned)+a);
+        res={streak:st,amt:a,already:false};return u});
+    }catch(e){return}
+    if(!tr||(!tr.committed&&!res.already))return;
+    if(!res.already){
+      try{await db.ref("users/"+UID+"/history").push({type:"bonus",note:"ডেইলি রিওয়ার্ড · দিন "+bn(res.streak),amount:res.amt,status:"done",time:Date.now()})}catch(e){}
+      try{haptic("ok")}catch(e){}
+    }
+    dailyModal(res.streak,!res.already,res.amt);
+  }
+  var dailyDone=false;window.ajDailyClaim=dailyClaim;
+  setInterval(function(){
+    if(dailyDone)return;var a=g("app");
+    if(!a||a.classList.contains("hide")||typeof U==="undefined"||!U)return;
+    if(document.querySelector(".rz-pop,#mjPop,#ajPop"))return;
+    dailyDone=true;setTimeout(dailyClaim,1200);
+  },1500);
+
+  /* ---------- রেফার পেজ ---------- */
+  var refBox=document.createElement("div");refBox.id="ajRef";g("page-team").prepend(refBox);
+  function goal(){return Math.max(1,num(CFG.refGoal,20))}
+  function goalBonus(){return num(CFG.refGoalBonus,55)}
+  function comm(){return num(CFG.refCommission,2)}
+  function renderRef(){
+    if(!U)return;
+    var G=goal(),B=goalBonus(),have=num(U.refCount),claimed=!!U.refGoalClaimed,pct=Math.min(100,have/G*100);
+    var days=[],i;for(i=6;i>=0;i--)days.push(dayOf(Date.now()-i*864e5));
+    var sums={};days.forEach(function(k){sums[k]=0});
+    (REFS||[]).forEach(function(r){var k=dayOf(num(r.at));if(k in sums)sums[k]+=num(r.bonus!=null?r.bonus:CFG.refReward)});
+    var mx=0,tot=0;days.forEach(function(k){mx=Math.max(mx,sums[k]);tot+=sums[k]});
+    var WD=["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];
+    var bars=days.map(function(k,ix){var wd=new Date(k+"T00:00:00Z").getUTCDay(),v=sums[k];
+      return '<div class="ajbar"><span>'+sym()+bn(nf(v))+'</span><div class="t"><i style="height:'+(mx?Math.max(8,v/mx*100):8)+'%"></i></div><span>'+(ix===6?"আজ":WD[wd])+'</span></div>'}).join("");
+    var btn=claimed?'<button class="ajlock" disabled><i class="fa-solid fa-circle-check"></i> বোনাস নেওয়া হয়েছে</button>'
+      :have>=G?'<button class="ajlock go" onclick="ajClaimGoal()"><i class="fa-solid fa-gift"></i> '+sym()+bn(B)+' বোনাস নিন</button>'
+      :'<button class="ajlock" disabled><i class="fa-solid fa-lock"></i> '+bn(G)+' জন পূর্ণ হলে আনলক হবে</button>';
+    var list=(REFS||[]).length?(REFS||[]).map(function(r){var nm=r.name||"User";
+      return '<div class="ajrefrow"><div class="av">'+(r.photo?'<img src="'+esc(r.photo)+'" alt="">':esc(String(nm).charAt(0).toUpperCase()))+'</div><div class="m">'+esc(nm)+'<small>'+dt(r.at)+'</small></div><div class="a">+'+money(r.bonus!=null?r.bonus:CFG.refReward)+'</div></div>'}).join("")
+      :'<div class="ajempty">এখনো কোনো বন্ধু জয়েন করেনি। আপনার লিংক শেয়ার করে আয় শুরু করুন!</div>';
+    refBox.innerHTML=
+      '<div class="ajban"><div class="ajlogo">🧩<b>Ajker Kaj</b></div><div></div>'+
+        '<div class="ajbanr"><div class="ajbt">মাত্র <span>'+G+'</span> জনকে রেফার করলেই</div>'+
+          '<div class="ajbrow"><div class="ajpill">👥<br>'+G+'টি রেফার</div><i class="fa-solid fa-arrow-right"></i><div class="ajamt">'+sym()+B+'<small>বোনাস!</small></div></div></div>'+
+        '<div class="ajonly"><i class="fa-regular fa-circle-info"></i> শুধুমাত্র নতুন ব্যবহারকারীদের জন্য প্রযোজ্য।</div></div>'+
+      '<div class="ajc" style="text-align:center"><span class="ajtag"><i class="fa-solid fa-percent"></i> বন্ধুর প্রতিটি কাজের '+bn(comm())+'% লাইফটাইম কমিশন!</span>'+
+        '<button class="ajtgbtn" onclick="g_(\'shareBtn\').click()"><i class="fa-brands fa-telegram"></i> টেলিগ্রামে বন্ধুদের শেয়ার করুন</button>'+
+        '<div class="ajlink"><i class="fa-solid fa-link l"></i><span>'+esc(refShareLink()||"")+'</span><button onclick="g_(\'copyBtn\').click()">কপি</button></div></div>'+
+      '<div class="ajst3"><div><span>সফল রেফার</span><b>'+bn(have)+' জন</b></div><div><span>মোট রেফার আয়</span><b>'+sym()+bn(nf(U.refEarned,2))+'</b></div><div><span>টাস্ক কমিশন</span><b>'+bn(comm())+'%</b></div></div>'+
+      '<div class="ajc"><div class="ajgh"><span><i class="fa-solid fa-chart-column" style="color:#22C55E"></i> দৈনিক রেফার আয়ের গ্রাফ</span><em>৭ দিন: '+sym()+bn(nf(tot))+'</em></div><div class="ajbars">'+bars+'</div></div>'+
+      '<div class="ajc"><div class="ajgh"><span><i class="fa-solid fa-bullseye" style="color:#22C55E"></i> '+bn(G)+' জন রেফার বোনাস</span><span class="ajchip">'+sym()+bn(B)+' ক্যাশ</span></div>'+
+        '<div class="ajprog"><span>অগ্রগতি: '+bn(Math.min(have,G))+'/'+bn(G)+' জন সম্পন্ন</span><b>'+(have>=G?"সম্পন্ন":"আরও "+bn(G-have)+" জন বাকি")+'</b></div>'+
+        '<div class="ajtrack"><i style="width:'+pct+'%"></i></div>'+btn+'</div>'+
+      '<div class="ajc"><div class="ajgh"><span><i class="fa-solid fa-user-group" style="color:#22C55E"></i> বন্ধু ও কাজের '+bn(comm())+'% কমিশন</span><div class="ajsync"><span class="s"><i class="fa-solid fa-bolt"></i> সিঙ্কড ✓</span><button onclick="ajSync()"><i class="fa-solid fa-rotate"></i></button></div></div>'+list+'</div>';
+  }
+  window.g_=g;
+  window.ajSync=function(){try{renderAll();renderRef();toast("সিঙ্ক সম্পন্ন","ok")}catch(e){}};
+  window.ajClaimGoal=async function(){
+    var G=goal(),B=goalBonus(),ok=false;
+    try{var r=await db.ref("users/"+UID).transaction(function(u){
+      if(!u||u.refGoalClaimed||num(u.refCount)<G)return;
+      u.refGoalClaimed=Date.now();u.balance=r4(num(u.balance)+B);u.totalEarned=r4(num(u.totalEarned)+B);return u});
+      ok=!!(r&&r.committed)}catch(e){}
+    if(!ok)return toast("বোনাস নেওয়া যায়নি","err");
+    try{await db.ref("users/"+UID+"/history").push({type:"bonus",note:G+" জন রেফার বোনাস",amount:B,status:"done",time:Date.now()})}catch(e){}
+    toast(sym()+B+" বোনাস যোগ হয়েছে","ok");try{haptic("ok")}catch(e){}
+  };
+
+  /* ---------- ওয়ালেট পেজ ---------- */
+  var walBox=document.createElement("div");walBox.id="ajWal";g("page-wallet").prepend(walBox);
+  function methods(){
+    var m=(CFG.methods||[]).filter(function(x){return methodCur(x.name)!=="USD"&&!/binance|usdt/i.test(x.name)});
+    if(!m.length)m=[{name:"বিকাশ",placeholder:"01XXXXXXXXX",min:0},{name:"নগদ",placeholder:"01XXXXXXXXX",min:0}];
+    return m}
+  function icon(m){
+    if(m.image)return '<img src="'+esc(m.image)+'" alt="">';
+    if(/বিকাশ|bkash/i.test(m.name))return '<div style="width:96px;height:96px;background:#E2136E;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 100 100" width="70" height="70"><path d="M12 22 L88 44 L58 58 L46 88 L40 62 Z" fill="#fff"/><path d="M40 62 L58 58 L46 88Z" fill="#F9B6D2"/></svg></div>';
+    if(/নগদ|nagad/i.test(m.name))return '<div style="width:96px;height:96px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#E5242B;border:2px solid #FDE0E0">নগদ</div>';
+    return '<i class="fa-solid fa-credit-card" style="font-size:50px;color:#16A34A"></i>'}
+  function minAmt(){var md=S.method?methodByName(S.method):null;return Math.max(num(CFG.minWithdraw,0),md?num(md.min,0):0)}
+  function maxAmt(){return effMax(minAmt())}
+  function feeFor(a){
+    if(CFG.withdrawFee!==undefined&&CFG.withdrawFee!==null&&CFG.withdrawFee!=="")return r4(num(CFG.withdrawFee));
+    var l=stepsList(),f=null;l.forEach(function(s){if(s.amount<=a)f=s.fee});
+    if(f===null)f=l[0]?l[0].fee:5;return f}
+  function wdList(){return(HISTORY||[]).filter(function(h){return String(h.type)==="withdraw"}).sort(function(a,b){return num(b.time)-num(a.time)})}
+  function stat(h){var s=String(h.status||"done").toLowerCase();return s==="pending"?"p":(s==="rejected"?"r":"d")}
+
+  function buildWal(){
+    walBox.innerHTML=
+      '<div class="ajc"><div class="ajchips" style="justify-content:space-between"><span class="ajwchip"><i class="fa-solid fa-shield-halved"></i> আজকের কাজ ওয়ালেট</span><span class="ajwchip"><i class="fa-solid fa-circle-check"></i> ফ্রি চার্জ</span></div>'+
+        '<div class="ajbal"><small>'+sym()+'</small><b id="ajBal">০.০০</b></div>'+
+        '<div class="ajtwo"><div class="ajbox"><span>পেন্ডিং উইথড্র</span><b id="ajPend">৳০.০০</b></div><div class="ajbox"><span>মোট সফল ক্যাশআউট</span><b id="ajPaid">৳০.০০</b></div></div></div>'+
+      '<div class="ajnote"><i class="fa-solid fa-bullhorn"></i><div id="ajNote"></div></div>'+
+      '<div class="ajh"><i class="fa-solid fa-credit-card"></i> পেমেন্ট মেথড</div><div class="ajmeth" id="ajMeth"></div>'+
+      '<div class="ajc"><div class="ajreq" id="ajReq"></div>'+
+        '<label class="ajlab" id="ajAccLbl"></label><div class="ajin"><i class="fa-solid fa-mobile-screen"></i><input id="ajAcc" inputmode="numeric" autocomplete="off"></div>'+
+        '<label class="ajlab" id="ajAmtLbl"></label><div class="ajin"><b>'+sym()+'</b><input id="ajAmt" inputmode="decimal" autocomplete="off"></div>'+
+        '<div class="ajq" id="ajQ"></div>'+
+        '<button class="ajcash" id="ajCash">ক্যাশআউট করুন →</button></div>'+
+      '<div class="ajc"><div class="ajhh"><h3><i class="fa-solid fa-clock-rotate-left"></i> লেনদেন হিস্ট্রি</h3><div class="ajf" id="ajF"></div></div><div id="ajHist"></div></div>';
+    g("ajCash").onclick=submit;
+    S.inited=true}
+  function updWal(){
+    if(!U)return;
+    if(!S.inited)buildWal();
+    var ms=methods();if(!S.method||!ms.some(function(m){return m.name===S.method}))S.method=ms[0].name;
+    g("ajBal").textContent=bn(nf(U.balance,2));
+    var w=wdList(),pend=0,paid=0;
+    w.forEach(function(h){var s=stat(h);if(s==="p")pend+=num(h.amount);else if(s==="d")paid+=num(h.amount)});
+    g("ajPend").textContent=bm(pend,2);g("ajPaid").textContent=bm(paid,2);
+    var mn=minAmt();
+    g("ajNote").textContent="উইথড্র করার ২৪ ঘন্টার মধ্যে পেমেন্ট পেয়ে যাবেন 🎁 উইথড্র টাকার পরিমাণ থেকে "+feeFor(mn)+" টাকা চার্জ কাটা হবে ✅";
+    g("ajMeth").innerHTML=ms.map(function(m){return '<button class="ajm'+(/নগদ|nagad/i.test(m.name)?" ng":"")+(m.name===S.method?" on":"")+'" data-m="'+esc(m.name)+'"><span class="ck"><i class="fa-solid fa-check"></i></span><div class="ic">'+icon(m)+'</div>'+esc(m.name)+'</button>'}).join("");
+    Array.prototype.forEach.call(g("ajMeth").children,function(b){b.onclick=function(){S.method=b.getAttribute("data-m");try{haptic("light")}catch(e){}updWal()}});
+    var md=methodByName(S.method)||{};
+    g("ajAccLbl").textContent=S.method+" পার্সোনাল নম্বর";
+    g("ajAcc").placeholder=S.method+" নম্বর লিখুন";
+    var mx=maxAmt();
+    g("ajAmtLbl").textContent="উত্তোলন পরিমাণ (সর্বনিম্ন "+bm(mn)+(mx>0?" • সর্বোচ্চ "+bm(mx):"")+")";
+    var ai=g("ajAmt");ai.placeholder=String(mn);if(!ai.value&&document.activeElement!==ai&&!S.touched)ai.value=String(mn);
+    var qs=stepsList().slice(0,3).map(function(s){return s.amount});
+    g("ajQ").innerHTML=qs.map(function(a){return '<button data-a="'+a+'">'+bm(a)+'</button>'}).join("")+'<button data-a="all">সব টাকা</button>';
+    Array.prototype.forEach.call(g("ajQ").children,function(b){b.onclick=function(){
+      var a=b.getAttribute("data-a");S.touched=true;
+      if(a==="all"){var bal=r4(num(U.balance)),f=feeFor(bal),v=String(CFG.feeMode)==="add"?bal-f:bal;if(mx>0&&v>mx)v=mx;ai.value=String(Math.max(0,Math.floor(v*100)/100))}
+      else ai.value=a;try{haptic("light")}catch(e){}}});
+    ai.oninput=function(){S.touched=true};
+    /* শর্ত চিপ */
+    var wr=CFG.withdrawRequire||{},needT=wr.enabled===true?num(wr.minTasks,0):0,needA=num(CFG.wdMinAds,0),lim=num(CFG.wdDailyLimit,3),rq="";
+    rq+='<span><i class="fa-solid fa-list-check" style="color:#16A34A"></i> টাস্ক: '+bn(doneTaskCount())+(needT?'/'+bn(needT):'')+'</span>';
+    if(needA>0)rq+='<span><b style="background:#14532D;color:#fff;border-radius:4px;padding:0 4px;font-size:11px">Ad</b> ন্যূনতম অ্যাড: '+bn(needA)+'টি</span>';
+    if(lim>0)rq+='<span><i class="fa-solid fa-calendar-day" style="color:#16A34A"></i> দৈনিক লিমিট: '+bn(lim)+' বার</span>';
+    g("ajReq").innerHTML=rq;
+    /* ফিল্টার + হিস্ট্রি */
+    var fl=[["all","সব"],["d","সফল"],["p","পেন্ডিং"],["r","বাতিল"]];
+    g("ajF").innerHTML=fl.map(function(f){return '<button data-f="'+f[0]+'" class="'+(S.filter===f[0]?"on":"")+'">'+f[1]+'</button>'}).join("");
+    Array.prototype.forEach.call(g("ajF").children,function(b){b.onclick=function(){S.filter=b.getAttribute("data-f");updWal()}});
+    var rows=w.filter(function(h){return S.filter==="all"||stat(h)===S.filter});
+    g("ajHist").innerHTML=rows.length?rows.map(function(h){var s=stat(h),lb={p:"পেন্ডিং",d:"সফল",r:"বাতিল"}[s];
+      return '<div class="ajhrow"><div class="m">'+esc(h.note||"উত্তোলন")+'<small>'+dt(h.time)+'</small></div><div class="a">'+bm(h.amount,2)+'<em class="'+s+'">'+lb+'</em></div></div>'}).join("")
+      :'<div class="ajempty">এই ক্যাটাগরিতে কোনো লেনদেন পাওয়া যায়নি।</div>';
+  }
+
+  function refPop(need,have){
+    pop('<div class="ajgi"><i class="fa-solid fa-user-group"></i></div><h2>আগে '+bn(need)+' জন রেফার করুন</h2><p>টাকা তুলতে হলে কমপক্ষে '+bn(need)+' জন বন্ধুকে রেফার করতে হবে। আপনার রেফার হয়েছে '+bn(have)+' জন।</p><button class="ajok y" onclick="ajClose();goPage(\'team\')">রেফার করুন</button>');
+    try{haptic("err")}catch(e){}}
+
+  async function submit(){
+    if(!U||S.busy)return;
+    var m=S.method;if(!m)return toast("পেমেন্ট মেথড বাছুন","err");
+    var acc=String(g("ajAcc").value||"").trim();
+    if(acc.replace(/\D/g,"").length<6)return toast("সঠিক "+m+" নম্বর দিন","err");
+    var amt=r4(num(g("ajAmt").value)),mn=minAmt(),mx=maxAmt();
+    if(!(amt>0))return toast("উত্তোলনের পরিমাণ লিখুন","err");
+    if(amt<mn)return toast("সর্বনিম্ন উত্তোলন "+money(mn),"err");
+    if(mx>0&&amt>mx)return toast("সর্বোচ্চ উত্তোলন "+money(mx),"err");
+    var need=num(CFG.minRefWithdraw,0),have=num(U.refCount);
+    if(have<need)return refPop(need,have);
+    var c=calcW(amt,feeFor(amt));
+    if(c.total>r4(num(U.balance)))return toast("ব্যালেন্স কম — আপনার ব্যালেন্স "+money(U.balance),"err");
+    var rq=meetsTaskRequirement();if(!rq.ok)return toast(rq.msg||"টাস্ক শর্ত পূরণ হয়নি","err");
+    var needA=num(CFG.wdMinAds,0);
+    if(needA>0&&gigaId()&&adsToday()<needA)return toast("আগে কমপক্ষে "+bn(needA)+" টি অ্যাড দেখুন","err");
+    var lim=num(CFG.wdDailyLimit,3),k=dayKey(),cnt=wdList().filter(function(h){return stat(h)!=="r"&&dayOf(num(h.time))===k}).length;
+    if(lim>0&&cnt>=lim)return toast("আজকের উত্তোলন লিমিট শেষ ("+bn(lim)+" বার)","err");
+
+    var btn=g("ajCash");S.busy=true;btn.disabled=true;btn.textContent="পাঠানো হচ্ছে…";mini(true);
+    var deducted=false;
+    try{var res=await db.ref("users/"+UID+"/balance").transaction(function(b){var cur=num(b);if(cur<c.total)return;return r4(cur-c.total)});deducted=!!(res&&res.committed)}catch(e){}
+    function reset(){S.busy=false;btn.disabled=false;btn.textContent="ক্যাশআউট করুন →";mini(false)}
+    if(!deducted){reset();return toast("পর্যাপ্ত ব্যালেন্স নেই","err")}
+    try{
+      var wRef=db.ref("withdrawals").push(),wid=wRef.key,hRef=db.ref("users/"+UID+"/history").push();
+      await wRef.set({id:wid,hid:hRef.key,uid:UID,name:U.name||"User",username:U.username||"",photo:U.photo||"",
+        amount:c.amount,fee:c.fee,total:c.total,payout:c.payout,currency:"BDT",usd:null,rate:num(CFG.usdRate,120),
+        method:m,account:acc,status:"pending",refunded:false,reason:"",time:Date.now()});
+      await hRef.set({type:"withdraw",note:m+" · "+acc,amount:c.total,status:"pending",reason:"",wid:wid,time:Date.now()});
+      g("ajAcc").value="";S.touched=false;g("ajAmt").value="";
+      reset();toast("অনুরোধ জমা হয়েছে · "+money(c.payout)+" পাবেন","ok");try{haptic("ok")}catch(e){}
+      try{healWithdrawals()}catch(e){}
+      updWal();
+    }catch(e){
+      try{await db.ref("users/"+UID+"/balance").transaction(function(b){return r4(num(b)+c.total)})}catch(e2){}
+      reset();toast("অনুরোধ ব্যর্থ — টাকা ফেরত","err")}
+  }
+
+  /* ---------- ব্যালেন্স পিল ---------- */
+  function pill(){
+    var p=g("mjPill");if(!p||!U)return;
+    p.innerHTML='<span class="ajci">৳</span><span id="ajPt">ব্যালেন্স দেখুন</span>';
+    p.onclick=function(){var t=g("ajPt");t.textContent=bm(U.balance,2);setTimeout(function(){var x=g("ajPt");if(x)x.textContent="ব্যালেন্স দেখুন"},3000)};
+  }
+
+  /* ---------- সবকিছু renderAll/renderRefList এর সাথে জোড়া ---------- */
+  var oldAll=renderAll;
+  renderAll=function(){oldAll.apply(this,arguments);try{pill();renderRef();updWal()}catch(e){console.warn("aj",e)}};
+  var oldList=renderRefList;
+  renderRefList=function(){oldList.apply(this,arguments);try{renderRef()}catch(e){}};
+  var oldHist=renderWalletHistory;
+  renderWalletHistory=function(){oldHist.apply(this,arguments);try{updWal()}catch(e){}};
+  if(U){try{renderAll()}catch(e){}}
+})();
+</script>
+
+<!-- ===== AJKER KAJ: লাকি স্পিন, স্ক্র্যাচ কার্ড, ম্যাথ কুইজ ===== -->
+<style id="ajGameStyle">
+.ajgtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 14px}
+.ajgtop button,.ajgtop .c{display:inline-flex;align-items:center;gap:8px;border:2px solid #DDF3E4;background:#fff;color:#15803D;border-radius:30px;padding:12px 18px;font-weight:700;font-size:16px;font-family:inherit;box-shadow:0 4px 12px rgba(22,101,52,.08)}
+.ajgcard{background:linear-gradient(180deg,#fff,#F0FFF6);border:3px solid #BFEFD0;border-radius:34px;padding:20px 16px 22px;margin:0 0 14px;text-align:center;color:#10261A}
+.ajgcard h2{font-size:25px;color:#0B3B22;margin-bottom:6px}
+.ajgcard p.s{font-size:15.5px;color:#14532D;margin-bottom:18px}
+.ajw{position:relative;margin:0 auto 18px;width:var(--d);--d:min(310px,76vw)}
+.ajwp{position:absolute;left:50%;top:-14px;transform:translateX(-50%);z-index:3;width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:36px solid #0B2A18}
+.ajwr{padding:12px;border-radius:50%;background:conic-gradient(#84CC16,#22C55E 28%,#8B5CF6 58%,#D9A066 82%,#84CC16);box-shadow:0 12px 30px rgba(22,101,52,.25)}
+.ajwd{position:relative;width:100%;aspect-ratio:1;border-radius:50%;border:5px solid #fff;overflow:hidden;transition:transform 3.4s cubic-bezier(.12,.68,.1,1)}
+.ajwd b{position:absolute;left:50%;top:50%;color:#fff;font-size:21px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.ajwc{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:5px solid #22A85A;color:#16A34A;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;z-index:2}
+.ajchips6{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ajchips6 span{border:1.5px solid #CDEFD8;background:#F0FDF4;color:#15803D;border-radius:22px;padding:8px 16px;font-weight:700;font-size:15px}
+.ajspin{width:100%;border:0;border-radius:22px;padding:19px;font-weight:700;font-size:21px;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,#FFC21A,#F59E0B);color:#3B2A00;box-shadow:0 8px 20px rgba(245,158,11,.35)}
+.ajspin:disabled{background:#DEE5EE;color:#51607A;box-shadow:none}
+.ajscbox{position:relative;width:100%;aspect-ratio:1.06;border-radius:28px;border:5px solid #fff;box-shadow:0 8px 22px rgba(22,101,52,.2);overflow:hidden;background:linear-gradient(135deg,#94A3B8,#64748B);display:flex;align-items:center;justify-content:center;color:#fff;font-size:21px;font-weight:700;margin-bottom:16px}
+.ajscbox.live{background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#B45309;font-size:44px}
+.ajscbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.ajscbox small{position:absolute;bottom:12px;left:0;right:0;font-size:14px;color:#7C4A03}
+.ajunl{display:inline-flex;align-items:center;gap:10px;border:2px solid #CDEFD8;background:#F0FDF4;color:#14532D;border-radius:30px;padding:12px 22px;font-weight:700;font-size:15.5px}
+.ajrules{background:#fff;border:2px solid #E5F6EA;border-radius:26px;padding:16px 18px;margin:0 0 14px;text-align:left;color:#14532D}
+.ajrules h3{display:flex;align-items:center;gap:10px;font-size:19px;margin-bottom:10px}
+.ajrules h3 i{color:#fff;background:#22C55E;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.ajrules li{list-style:none;margin:6px 0;line-height:1.6;font-weight:500}
+.ajopt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.ajopt button{border:2px solid #DDF3E4;background:#F6FDF8;color:#14532D;border-radius:18px;padding:16px;font-weight:700;font-size:21px;font-family:inherit}
+.ajq1{font-size:36px;font-weight:700;color:#14532D;margin:10px 0}
+.ajlinkb{border:0;background:none;color:#15803D;font-weight:700;font-size:14px;margin-top:6px;font-family:inherit;text-decoration:underline}
+</style>
+
+<script>
+(function(){
+  var BN="০১২৩৪৫৬৭৮৯";
+  function g(id){return document.getElementById(id)}
+  function bn(v){return String(v).replace(/\d/g,function(d){return BN[d]})}
+  function bm(v){var n=num(v);return sym()+bn(n%1?n.toFixed(2):String(n))}
+  function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+  function dayOf(ms){return new Date(ms+6*3600*1000).toISOString().slice(0,10)}
+  var L={spins:function(){return Math.max(1,num(CFG.spinLimit,2))},cards:function(){return Math.max(1,num(CFG.scratchLimit,3))}};
+  var prizes=function(){var p=CFG.spinPrizes;return(Array.isArray(p)&&p.length>=3)?p.map(Number).filter(function(x){return x>0}):[2,3,5,4,2,3]};
+  var COL=["#22C55E","#FFE600","#8B5CF6","#10B981","#FF6A00","#3B82F6"];
+  var local={day:"",spins:0,cards:0},deg=0,busy=false,card=null;
+
+  /* ---------- পেজ তৈরি ---------- */
+  function mk(id,html){var s=document.createElement("section");s.className="page";s.id="page-"+id;s.innerHTML=html;g("page-wallet").after(s);return s}
+  mk("spin",'<div id="ajSpinBox"></div>');
+  mk("scratch",'<div id="ajScrBox"></div>');
+
+  function used(kind){
+    var u=(U&&U.ajGame)||{},k=dayKey(),a=u.day===k?num(u[kind]):0,b=local.day===k?num(local[kind]):0;return Math.max(a,b)}
+  function left(kind){return Math.max(0,L[kind]()-used(kind))}
+  function top(label,kind){
+    return '<div class="ajgtop"><button onclick="goPage(\'home\')"><i class="fa-solid fa-arrow-left"></i> হোম পেজ</button><span class="c"><i class="fa-solid '+(kind==="spins"?"fa-bolt":"fa-ticket")+'" style="color:#16A34A"></i> '+label+': '+bn(left(kind))+' / '+bn(L[kind]())+'</span></div>'}
+
+  /* ---------- ক্রেডিট ---------- */
+  async function play(kind,amt,note){
+    var key=dayKey(),lim=L[kind](),ok=false;
+    try{
+      var r=await db.ref("users/"+UID).transaction(function(u){
+        if(!u)return u;var d=u.ajGame||{};if(d.day!==key)d={day:key,spins:0,cards:0};
+        if(num(d[kind])>=lim)return;
+        d[kind]=num(d[kind])+1;u.ajGame=d;
+        u.balance=r4(num(u.balance)+amt);u.totalEarned=r4(num(u.totalEarned)+amt);return u});
+      ok=!!(r&&r.committed);
+    }catch(e){}
+    if(ok){
+      if(local.day!==key)local={day:key,spins:0,cards:0};local[kind]=used(kind)+1;
+      try{await db.ref("users/"+UID+"/history").push({type:"bonus",note:note,amount:amt,status:"done",time:Date.now()})}catch(e){}
+    }
+    return ok}
+
+  /* ---------- লাকি স্পিন ---------- */
+  function spinHTML(){
+    var P=prizes(),n=P.length,seg=360/n,grad=[],labels="";
+    P.forEach(function(p,i){var c=COL[i%COL.length];grad.push(c+" "+(i*seg)+"deg "+((i+1)*seg)+"deg");
+      labels+='<b style="transform:translate(-50%,-50%) rotate('+((i+.5)*seg)+'deg) translateY(calc(var(--d)*-.3));'+(c==="#FFE600"?"color:#3B2A00;text-shadow:none":"")+'">'+bm(p)+'</b>'});
+    var out=left("spins")>0;
+    return top("বাকি স্পিন","spins")+
+      '<div class="ajgcard"><h2>🎡 লাকি স্পিন হুইল</h2><p class="s">চাকা ঘোরান আর জিতে নিন ইনস্ট্যান্ট ক্যাশ বোনাস!</p>'+
+      '<div class="ajw"><div class="ajwp"></div><div class="ajwr"><div class="ajwd" id="ajWheelD" style="background:conic-gradient('+grad.join(",")+');transform:rotate('+deg+'deg)">'+labels+'</div><div class="ajwc">৳</div></div></div>'+
+      '<div class="ajchips6">'+P.map(function(p){return '<span>'+bm(p)+'</span>'}).join("")+'</div>'+
+      '<button class="ajspin" id="ajSpinBtn" '+(out?"":"disabled")+'>'+(out?'<i class="fa-solid fa-dharmachakra"></i> স্পিন করুন':'<i class="fa-solid fa-clock"></i> আজকের লিমিট শেষ')+'</button></div>';
+  }
+  function renderSpin(){
+    var b=g("ajSpinBox");if(!b||!U||busy)return;
+    b.innerHTML=spinHTML();var btn=g("ajSpinBtn");if(btn&&!btn.disabled)btn.onclick=doSpin}
+  async function doSpin(){
+    if(busy||!U||left("spins")<=0)return;
+    var P=prizes(),idx=rnd(0,P.length-1),amt=P[idx],seg=360/P.length;
+    busy=true;g("ajSpinBtn").disabled=true;
+    var ok=await play("spins",amt,"লাকি স্পিন");
+    if(!ok){busy=false;toast("আজকের স্পিন শেষ","err");return renderSpin()}
+    var tg=360-(idx+.5)*seg;deg=deg+360*6+(((tg-(deg%360))%360)+360)%360;
+    var w=g("ajWheelD");if(w)w.style.transform="rotate("+deg+"deg)";
+    try{haptic("light")}catch(e){}
+    setTimeout(function(){busy=false;toast("আপনি জিতলেন "+bm(amt)+"!","ok");try{haptic("ok")}catch(e){}renderSpin()},3500);
+  }
+
+  /* ---------- স্ক্র্যাচ কার্ড ---------- */
+  var smin=function(){return Math.max(0,num(CFG.scratchMin,1))},smax=function(){return Math.max(smin(),num(CFG.scratchMax,4))};
+  function scrHTML(){
+    var has=left("cards")>0;
+    return top("বাকি কার্ড","cards")+
+      '<div class="ajgcard"><h2>🎟️ লাকি স্ক্র্যাচ কার্ড</h2><p class="s">আঙুল দিয়ে কার্ড ঘষে জিতে নিন '+bm(smin())+' থেকে '+bm(smax())+' পর্যন্ত!</p>'+
+      (has||card?'<div class="ajscbox live" id="ajScBox"><span id="ajScTxt">🎁</span><small id="ajScHint">ঘষে দেখুন</small></div>'
+        :'<div class="ajscbox">আজকের কার্ড শেষ ⏳</div><span class="ajunl"><i class="fa-solid fa-clock"></i> রাত ১২টায় নতুন কার্ড আনলক হবে</span>')+
+      '</div>'+
+      '<div class="ajrules"><h3><i class="fa-solid fa-info"></i> খেলার নিয়মাবলী</h3><ul style="padding:0">'+
+        '<li>• প্রতিদিন নির্ধারিত সংখ্যক লাকি স্ক্র্যাচ কার্ড পাবেন (রাত ১২টায় রিসেট হবে)।</li>'+
+        '<li>• কার্ড ঘষে পুরস্কার উন্মুক্ত করলে টাকা সরাসরি ওয়ালেটে যুক্ত হবে।</li></ul></div>';
+  }
+  function renderScr(){
+    var b=g("ajScrBox");if(!b||!U)return;
+    if(card&&card.active)return;                       // ঘষার সময় রি-রেন্ডার নয়
+    b.innerHTML=scrHTML();
+    var box=g("ajScBox");if(box&&left("cards")>0)startCard(box);
+  }
+  function startCard(box){
+    card={active:true,amt:null,claimed:false,done:false};
+    var cv=document.createElement("canvas");box.appendChild(cv);
+    var w=box.clientWidth||300,h=box.clientHeight||280,dpr=1;cv.width=w;cv.height=h;
+    var x=cv.getContext("2d"),gr=x.createLinearGradient(0,0,w,h);gr.addColorStop(0,"#B8C4D6");gr.addColorStop(1,"#7C8CA6");
+    x.fillStyle=gr;x.fillRect(0,0,w,h);x.fillStyle="#fff";x.font="700 22px sans-serif";x.textAlign="center";x.fillText("✋ এখানে ঘষুন",w/2,h/2);
+    var down=false,moves=0;
+    function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*w/r.width,(e.clientY-r.top)*h/r.height]}
+    async function claim(){
+      if(card.claimed)return;card.claimed=true;
+      var amt=rnd(smin(),smax()),ok=await play("cards",amt,"স্ক্র্যাচ কার্ড");
+      if(!ok){card.active=false;card=null;toast("আজকের কার্ড শেষ","err");return renderScr()}
+      card.amt=amt;g("ajScTxt").textContent="🎉 "+bm(amt);g("ajScHint").textContent="অভিনন্দন! ওয়ালেটে যোগ হয়েছে"}
+    function clearPct(){var d=x.getImageData(0,0,w,h).data,c=0,t=0;for(var i=3;i<d.length;i+=64){t++;if(d[i]===0)c++}return c/t}
+    function finish(){
+      if(card.done)return;card.done=true;x.clearRect(0,0,w,h);
+      setTimeout(function(){card.active=false;card=null;renderScr()},1800)}
+    cv.addEventListener("pointerdown",function(e){down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}claim();e.preventDefault()});
+    cv.addEventListener("pointermove",function(e){
+      if(!down||card.done)return;var p=pos(e);x.globalCompositeOperation="destination-out";x.beginPath();x.arc(p[0],p[1],24,0,7);x.fill();
+      if(++moves%6===0&&card.amt!==null&&clearPct()>.4)finish();e.preventDefault()});
+    cv.addEventListener("pointerup",function(){down=false;if(card&&card.amt!==null&&!card.done&&clearPct()>.4)finish()});
+  }
+
+  /* ---------- ম্যাথ কুইজ (স্টিকারে ক্লিক) ---------- */
+  function mathMin(){return Math.max(0,num(CFG.mathMin,1))}
+  function mathMax(){return Math.max(mathMin(),num(CFG.mathMax,3))}
+  function mathLimit(){return Math.max(1,num(CFG.mathLimit,5))}
+  window.mjQuiz=async function(){
+    if(!U)return;
+    var day=dayKey(),s={};
+    try{s=(await db.ref("users/"+UID+"/mjq").once("value")).val()||{}}catch(e){}
+    var n=s.day===day?num(s.n):0;
+    if(n>=mathLimit()){return pop('<div class="ajgi"><i class="fa-solid fa-calculator"></i></div><h2>আজকের কুইজ শেষ</h2><p>কাল আবার নতুন কুইজ পাবেন।</p><button class="ajok" onclick="ajClose()">ঠিক আছে</button><button class="ajlinkb" onclick="mjChat()">হেল্প সহায়ক</button>')}
+    var t=rnd(0,2),a,b,ans,q;
+    if(t===0){a=rnd(12,60);b=rnd(5,40);ans=a+b;q=bn(a)+" + "+bn(b)}
+    else if(t===1){a=rnd(40,99);b=rnd(5,39);ans=a-b;q=bn(a)+" − "+bn(b)}
+    else{a=rnd(3,12);b=rnd(3,9);ans=a*b;q=bn(a)+" × "+bn(b)}
+    var o=[ans];while(o.length<4){var v=ans+rnd(-9,9);if(v>0&&o.indexOf(v)<0)o.push(v)}
+    o.sort(function(){return Math.random()-.5});
+    pop('<div class="ajgi"><i class="fa-solid fa-calculator"></i></div><h2>ম্যাথ কুইজ '+bn(n+1)+'/'+bn(mathLimit())+'</h2><p style="margin-bottom:0">সঠিক উত্তর দিলে '+bm(mathMin())+' থেকে '+bm(mathMax())+' পাবেন</p><div class="ajq1">'+q+' = ?</div><div class="ajopt">'+o.map(function(v){return '<button data-v="'+v+'">'+bn(v)+'</button>'}).join("")+'</div><button class="ajlinkb" onclick="mjChat()">হেল্প সহায়ক</button>');
+    Array.prototype.forEach.call(document.querySelectorAll("#ajPop [data-v]"),function(btn){btn.onclick=async function(){
+      var okAns=+btn.getAttribute("data-v")===ans;ajClose();
+      var r;try{r=await db.ref("users/"+UID+"/mjq").transaction(function(z){var m=z&&z.day===day?num(z.n):0;return m>=mathLimit()?undefined:{day:day,n:m+1}})}catch(e){return}
+      if(!r||!r.committed)return;
+      if(!okAns)return toast("ভুল উত্তর","err");
+      var w=rnd(mathMin(),mathMax());
+      try{await db.ref("users/"+UID).transaction(function(u){if(!u)return u;u.balance=r4(num(u.balance)+w);u.totalEarned=r4(num(u.totalEarned)+w);return u});
+        await db.ref("users/"+UID+"/history").push({type:"task",note:"ম্যাথ কুইজ",amount:w,status:"done",time:Date.now()})}catch(e){return}
+      toast("সঠিক! "+bm(w)+" যোগ হয়েছে","ok");try{haptic("ok")}catch(e){}
+    }});
+  };
+  function pop(html){var d=document.createElement("div");d.className="ajov";d.id="ajPop";d.innerHTML='<div class="ajmod">'+html+'</div>';
+    d.addEventListener("click",function(e){if(e.target===d)ajClose()});var o=g("ajPop");if(o)o.remove();document.body.appendChild(d)}
+
+  /* ---------- জোড়া লাগানো ---------- */
+  var oldHub=mjHub;
+  mjHub=function(k){if(k==="wheel")return goPage("spin");if(k==="scratch")return goPage("scratch");return oldHub.apply(this,arguments)};
+  var bot=g("mjBot");if(bot)bot.onclick=function(){window.mjQuiz()};
+  var oldGo=goPage;
+  goPage=function(name){oldGo.apply(this,arguments);if(name==="spin")renderSpin();if(name==="scratch")renderScr()};
+  var oldAll=renderAll;
+  renderAll=function(){oldAll.apply(this,arguments);try{if(g("page-spin").classList.contains("on"))renderSpin();if(g("page-scratch").classList.contains("on"))renderScr()}catch(e){console.warn("ajgame",e)}};
+})();
+</script>
+
+<!-- ===== AJKER KAJ: টাস্ক পেজ, হোম কার্ড, প্রোফাইল ===== -->
+<style id="ajMoreStyle">
+/* টাস্ক */
+#page-tasks .pills{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;margin:0 0 6px}
+#page-tasks .pillf{flex:0 0 auto;border:2px solid #DDF3E4!important;background:#fff!important;color:#14532D!important;border-radius:30px!important;padding:12px 20px!important;font-weight:700;font-size:16px;font-family:inherit;box-shadow:0 4px 10px rgba(22,101,52,.06)}
+#page-tasks .pillf.on{background:linear-gradient(135deg,#34D26A,#16A34A)!important;color:#fff!important;border-color:#16A34A!important}
+#page-tasks .tcard,#page-tasks .microcard{background:#fff!important;border:2px solid #DDF3E4!important;border-radius:28px!important;box-shadow:0 6px 16px rgba(22,101,52,.07)!important;color:#10261A!important}
+#page-tasks .tagf{background:#F0FDF4!important;color:#15803D!important;border:0!important;font-weight:700}
+#page-tasks .tcard .rw{background:#F0FDF4;border:2px solid #DDF3E4;color:#14532D;border-radius:18px;padding:8px 16px;font-weight:700;font-size:17px}
+.ajsum{background:#fff;border:2px solid #DDF3E4;border-radius:28px;padding:16px;margin:0 0 14px;box-shadow:0 6px 16px rgba(22,101,52,.07)}
+.ajsum .t{display:flex;align-items:center;justify-content:space-between}
+.ajsum .t span{color:#4F6B5A;font-weight:600;font-size:15px}.ajsum .t span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#22C55E;margin-right:8px}
+.ajsum .t i{background:#F0FDF4;border:2px solid #DDF3E4;border-radius:18px;padding:10px 16px;color:#22C55E;font-size:22px}
+.ajsum .big{font-size:40px;font-weight:700;color:#14532D;margin:2px 0 14px}
+.ajsum .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1.5px solid #E6F6EB;padding-top:14px}
+.ajsum .g3>div{border:2px solid #DDF3E4;border-radius:20px;padding:12px 6px;text-align:center}
+.ajsum .g3 span{display:block;font-size:13px;color:#4F6B5A;font-weight:600}.ajsum .g3 b{display:block;font-size:19px;color:#14532D;margin-top:6px}
+.ajads{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.ajad{background:#fff;border:2px solid #CDEFD8;border-radius:28px;padding:14px;box-shadow:0 6px 16px rgba(22,101,52,.07)}
+.ajad.b{border-color:#BFD7FF;background:linear-gradient(180deg,#fff,#EEF4FF)}
+.ajad .h{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ajad .n{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #CDEFD8;background:#F0FDF4;color:#15803D;border-radius:20px;padding:6px 12px;font-weight:700;font-size:13.5px}
+.ajad.b .n{border-color:#BFD7FF;background:#F1F6FF;color:#1D4ED8}
+.ajad .r{border:2px solid #CDEFD8;background:#F0FDF4;color:#15803D;border-radius:16px;padding:6px 12px;font-weight:700;font-size:15px}
+.ajad h4{font-size:18px;color:#14532D;margin:14px 0 8px}.ajad p{color:#4F6B5A;font-size:14px;margin-bottom:14px}
+.ajad button{width:100%;border:0;border-radius:16px;padding:14px;color:#fff;font-weight:700;font-size:17px;font-family:inherit;background:linear-gradient(135deg,#34D26A,#16A34A)}
+.ajad.b button{background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
+.ajad button:disabled{background:#DEE5EE;color:#51607A}
+/* হোম */
+#page-home>button.mjCard{display:none!important}
+.ajdc{background:#fff;border:2px solid #DDF3E4;border-radius:28px;padding:18px 16px;margin:0 0 14px;box-shadow:0 6px 16px rgba(22,101,52,.07);color:#10261A}
+.ajdc h3{font-size:21px;color:#10261A;margin-bottom:12px}
+.ajdc .r{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:18px}
+.ajdc .r .x{display:flex;gap:10px;align-items:center;color:#4F6B5A;font-weight:600;font-size:15px}.ajdc .r .x i{font-size:34px;color:#F59E0B}
+.ajdc .r button{flex:0 0 auto;border:0;border-radius:22px;padding:12px 20px;background:linear-gradient(180deg,#FFD24D,#F5A30B);color:#5A3A00;font-weight:700;font-size:17px;font-family:inherit;box-shadow:0 6px 14px rgba(245,158,11,.3)}
+.ajdr{display:flex;justify-content:space-between;align-items:flex-start}
+.ajdr>div{flex:1;text-align:center;position:relative;font-size:13px;color:#4F6B5A;font-weight:600}
+.ajdr>div::before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:4px;background:#E6F6EB;z-index:0}
+.ajdr>div:first-child::before{display:none}
+.ajdr>div.ok::before{background:#16A34A}
+.ajdr .c{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;margin:0 auto 6px;border:2px solid #CDEFD8;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#14532D}
+.ajdr .ok .c{background:#16A34A;border-color:#16A34A;color:#fff}
+.ajdr .cr .c{border-color:#F59E0B;color:#F59E0B}
+.ajdr b{display:block;margin-top:4px;color:#14532D;font-size:15px}.ajdr .cr b{color:#D97706}
+.ajms{display:flex;align-items:center;gap:14px;border-radius:28px;padding:16px;margin:0 0 14px;background:linear-gradient(135deg,#22C55E,#15803D);color:#fff;border:3px solid #86EFAC;box-shadow:0 8px 20px rgba(22,101,52,.22)}
+.ajms .i{flex:0 0 64px;height:64px;border-radius:20px;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:30px}
+.ajms .m{flex:1;min-width:0}.ajms b{display:block;font-size:19px}.ajms span{font-size:15px;opacity:.95}
+.ajms button{flex:0 0 auto;border:3px solid #fff;border-radius:22px;padding:12px 22px;background:linear-gradient(180deg,#FFD24D,#F5A30B);color:#5A3A00;font-weight:700;font-size:17px;font-family:inherit}
+.ajvd{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #DDF3E4;border-radius:28px;padding:16px;margin:0 0 14px;box-shadow:0 6px 16px rgba(22,101,52,.07)}
+.ajvd .i{flex:0 0 66px;height:66px;border-radius:20px;background:#16A34A;color:#FACC15;display:flex;align-items:center;justify-content:center;font-size:30px}
+.ajvd .m{flex:1;min-width:0}.ajvd b{display:block;font-size:19px;color:#10261A}.ajvd span{font-size:14px;color:#4F6B5A}
+.ajvd button{flex:0 0 auto;border:0;border-radius:20px;padding:14px 18px;background:linear-gradient(135deg,#2BA8EC,#0B7CCB);color:#fff;font-weight:700;font-size:16px;font-family:inherit}
+/* প্রোফাইল */
+#page-profile>*:not(#ajProf){display:none!important}
+.ajpc{background:#fff;border:2px solid #DDF3E4;border-radius:28px;padding:16px;margin:0 0 14px;box-shadow:0 6px 16px rgba(22,101,52,.07);color:#10261A}
+.ajpc .chips{display:flex;justify-content:space-between;gap:8px;margin-bottom:16px}
+.ajpc .ch{display:inline-flex;align-items:center;gap:8px;border-radius:22px;padding:10px 16px;font-weight:700;font-size:15px}
+.ajpc .ch.g{background:linear-gradient(180deg,#FFD24D,#F5A30B);color:#5A3A00}.ajpc .ch.v{background:#E6FBF6;color:#0F766E;border:1.5px solid #BFEFD0}
+.ajpc .u{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1.5px solid #E6F6EB}
+.ajpc .av{flex:0 0 96px;height:96px;border-radius:50%;border:5px solid #16A34A;background:#DCFCE7;color:#15803D;font-size:38px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ajpc .av img{width:100%;height:100%;object-fit:cover}
+.ajpc .nm{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:700;min-width:0}
+.ajpc .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ajpc .nm i{color:#22C55E;font-size:24px;flex:0 0 auto}
+.ajpc .sb{color:#4F6B5A;font-weight:600;margin-top:4px}
+.ajpc .ids{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ajpc .ids button{display:flex;align-items:center;justify-content:space-between;gap:6px;border:2px solid #DDF3E4;background:#F6FDF8;color:#14532D;border-radius:18px;padding:12px 12px;font-weight:700;font-size:14.5px;font-family:inherit;min-width:0}
+.ajpc .ids button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ajp3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.ajp3>div{background:#fff;border:2px solid #E6F6EB;border-radius:22px;padding:16px 6px;text-align:center;box-shadow:0 6px 16px rgba(22,101,52,.06)}
+.ajp3 b{display:block;font-size:21px;color:#14532D}.ajp3 span{color:#4F6B5A;font-weight:600;font-size:14px}
+.ajhs{border:3px solid #BFEFD0}
+.ajhs .t{display:flex;align-items:center;gap:12px}
+.ajhs .t .i{flex:0 0 58px;height:58px;border-radius:18px;background:#F0FDF4;border:2px solid #CDEFD8;color:#16A34A;display:flex;align-items:center;justify-content:center;font-size:26px}
+.ajhs .t .m{flex:1;min-width:0}.ajhs .t b{display:block;font-size:19px;color:#10261A}.ajhs .t small{color:#4F6B5A;font-weight:600}
+.ajhs .pc{font-size:30px;font-weight:700;color:#16A34A}
+.ajhs .sf{display:inline-block;border:2px solid #BFEFD0;background:#F0FDF4;color:#15803D;border-radius:20px;padding:5px 14px;font-weight:700;font-size:14px;margin-bottom:4px}
+.ajhs .bar{height:14px;border-radius:9px;background:#E6F6EB;margin:14px 0 10px;overflow:hidden}.ajhs .bar i{display:block;height:100%;background:linear-gradient(90deg,#34D399,#16A34A);border-radius:9px}
+.ajhs p{color:#14532D;font-weight:600;font-size:14.5px}
+.ajpr .h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ajpr .h b{display:flex;align-items:center;gap:10px;font-size:19px;color:#10261A}.ajpr .h b i{color:#16A34A}
+.ajpr .h span{background:linear-gradient(180deg,#FFD24D,#F5A30B);color:#5A3A00;border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.ajpr .f{display:flex;gap:10px}.ajpr .f input{flex:1;min-width:0;border:2px solid #DDF3E4;background:#F6FDF8;border-radius:18px;padding:16px;font-size:16px;font-family:inherit;color:#10261A;outline:0;text-transform:uppercase}
+.ajpr .f button{flex:0 0 auto;border:0;border-radius:18px;padding:0 22px;background:linear-gradient(180deg,#FFD24D,#F5A30B);color:#5A3A00;font-weight:700;font-size:17px;font-family:inherit}
+.ajst h5{display:flex;align-items:center;gap:8px;font-size:15px;color:#14532D;margin:0 0 6px}.ajst h5::before{content:"";width:10px;height:10px;border-radius:50%;background:#22C55E}
+.ajrow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #E6F6EB;cursor:pointer}
+.ajrow:last-child{border-bottom:0}
+.ajrow .i{flex:0 0 56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#EDE9FE;color:#7C3AED}
+.ajrow .m{flex:1;min-width:0}.ajrow b{display:block;font-size:18px;color:#10261A}.ajrow small{color:#4F6B5A;font-size:14px}
+.ajrow>.ch{color:#9AB3A3;font-size:18px}
+.ajtg{flex:0 0 auto;width:68px;height:38px;border-radius:20px;background:#CBD5E1;position:relative;border:0;transition:.2s}
+.ajtg::after{content:"";position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.ajtg.on{background:#16A34A}.ajtg.on::after{left:34px}
+.ajrf{width:100%;border:2px solid #CDEFD8;background:#F0FDF4;color:#15803D;border-radius:24px;padding:16px;font-weight:700;font-size:19px;font-family:inherit;margin:0 0 14px}
+</style>
+
+<script>
+(function(){
+  var BN="০১২৩৪৫৬৭৮৯";
+  function g(id){return document.getElementById(id)}
+  function bn(v){return String(v).replace(/\d/g,function(d){return BN[d]})}
+  function bm(v,dec){var n=num(v),s=dec===undefined?(n%1?n.toFixed(2):String(n)):n.toFixed(dec);return sym()+bn(s)}
+  function dayOf(ms){return new Date(ms+6*3600*1000).toISOString().slice(0,10)}
+  function pref(k,d){try{var v=localStorage.getItem(k);return v===null?d:v==="1"}catch(e){return d}}
+  function setPref(k,v){try{localStorage.setItem(k,v?"1":"0")}catch(e){}}
+  function pop(html){var o=g("ajPop");if(o)o.remove();var d=document.createElement("div");d.className="ajov";d.id="ajPop";d.innerHTML='<div class="ajmod">'+html+'</div>';d.addEventListener("click",function(e){if(e.target===d)ajClose()});document.body.appendChild(d)}
+
+  /* ===== টাস্ক পেজ ===== */
+  var tBox=document.createElement("div");tBox.id="ajTasks";g("page-tasks").prepend(tBox);
+  var adLocal={day:"",m:0,a:0},sdkLoading={};
+  function adUsed(k){var a=(U&&U.ajAds)||{},d=dayKey(),x=a.day===d?num(a[k]):0,y=adLocal.day===d?num(adLocal[k]):0;return Math.max(x,y)}
+  var P={
+    m:{name:"মনিটাগ অ্যাড",icon:"fa-bolt",title:"১৫ সে. পপআপ অ্যাড",cls:"",id:function(){return String(CFG.monetagZone||"").trim()},rw:function(){return num(CFG.monetagReward,.15)},lim:function(){return Math.max(1,num(CFG.monetagLimit,20))}},
+    a:{name:"অ্যাডসগ্রাম অ্যাড",icon:"fa-gem",title:"সুপার রিওয়ার্ড অ্যাড",cls:"b",id:function(){return String(CFG.adsgramBlockId||"").trim()},rw:function(){return num(CFG.adsgramReward,.5)},lim:function(){return Math.max(1,num(CFG.adsgramLimit,25))}}
+  };
+  function loadSdk(src,attrs){
+    if(sdkLoading[src])return sdkLoading[src];
+    sdkLoading[src]=new Promise(function(res,rej){var s=document.createElement("script");s.src=src;Object.keys(attrs||{}).forEach(function(k){s.setAttribute(k,attrs[k])});
+      s.onload=function(){setTimeout(res,600)};s.onerror=function(){delete sdkLoading[src];rej(new Error("sdk"))};document.head.appendChild(s)});
+    return sdkLoading[src]}
+  async function payProv(k){
+    var amt=P[k].rw(),lim=P[k].lim(),day=dayKey(),ok=false;
+    try{var r=await db.ref("users/"+UID).transaction(function(u){
+      if(!u)return u;var d=u.ajAds||{};if(d.day!==day)d={day:day,m:0,a:0};if(num(d[k])>=lim)return;
+      d[k]=num(d[k])+1;u.ajAds=d;u.balance=r4(num(u.balance)+amt);u.totalEarned=r4(num(u.totalEarned)+amt);return u});
+      ok=!!(r&&r.committed)}catch(e){}
+    if(!ok)return toast("আজকের লিমিট শেষ","err");
+    if(adLocal.day!==day)adLocal={day:day,m:0,a:0};adLocal[k]=adUsed(k)+1;
+    try{await db.ref("users/"+UID+"/history").push({type:"ad",note:P[k].name,amount:amt,status:"done",time:Date.now()})}catch(e){}
+    toast("+"+bm(amt)+" অ্যাড বোনাস","ok");try{haptic("ok")}catch(e){}
+  }
+  var adBusy=false;
+  async function watch(k){
+    if(!U||adBusy)return;var id=P[k].id();
+    if(!id)return toast("এই অ্যাড এখনো চালু হয়নি","err");
+    if(adUsed(k)>=P[k].lim())return toast("আজকের লিমিট শেষ","err");
+    adBusy=true;
+    try{
+      if(k==="m"){
+        if(typeof window["show_"+id]!=="function")await loadSdk("https://libtl.com/sdk.js",{"data-zone":id,"data-sdk":"show_"+id});
+        if(typeof window["show_"+id]!=="function")throw new Error("no");
+        await window["show_"+id]();
+      }else{
+        await loadSdk("https://sad.adsgram.ai/js/sad.min.js");
+        var r=await window.Adsgram.init({blockId:String(id)}).show();
+        if(r&&r.done===false)throw new Error("skip");
+      }
+      await payProv(k);
+    }catch(e){toast("এই মুহূর্তে অ্যাড নেই, পরে চেষ্টা করুন","err")}
+    adBusy=false;renderTasksTop()}
+  function adCard(k){var p=P[k],id=p.id(),u=adUsed(k),l=p.lim(),off=!id,end=u>=l;
+    return '<div class="ajad '+p.cls+'"><div class="h"><span class="n"><i class="fa-solid '+p.icon+'"></i> '+p.name+'</span><span class="r">+'+bm(p.rw())+'</span></div><h4>'+p.title+'</h4><p>আজ: '+bn(u)+'/'+bn(l)+'</p><button data-k="'+k+'" '+((off||end)?"disabled":"")+'>'+(off?"শীঘ্রই চালু হচ্ছে":end?"আজকের লিমিট শেষ":"অ্যাড দেখুন ▶")+'</button></div>'}
+  function renderTasksTop(){
+    if(!U)return;
+    var list=[];try{list=tasksList()}catch(e){}
+    var pot=0,done=0,pend=0;
+    list.forEach(function(t){var d=false;try{d=isDone(t)}catch(e){}if(d)done++;else pot+=num(t.reward);
+      if(t.type==="micro"){try{if(microState(t)==="pending")pend+=num(t.reward)}catch(e){}}});
+    var earn=0;(HISTORY||[]).forEach(function(h){if(h.type==="task"||h.type==="micro")earn+=num(h.amount)});
+    tBox.innerHTML=
+      '<div class="ajsum"><div class="t"><span>আজকের সম্ভাব্য আয়</span><i class="fa-solid fa-chart-simple"></i></div><div class="big">'+bm(pot,2)+'</div>'+
+        '<div class="g3"><div><span>মোট সম্পন্ন</span><b>'+bn(done)+' / '+bn(list.length)+'টি</b></div><div><span>পেন্ডিং রিভিউ</span><b style="color:#B45309">'+bm(pend,2)+'</b></div><div><span>টাস্ক থেকে আয়</span><b>'+bm(earn,2)+'</b></div></div></div>'+
+      '<div class="ajads">'+adCard("m")+adCard("a")+'</div>';
+    Array.prototype.forEach.call(tBox.querySelectorAll("button[data-k]"),function(b){b.onclick=function(){watch(b.getAttribute("data-k"))}});
+    /* ফিল্টার লেবেল */
+    var lb={telegram:"টেলিগ্রাম",micro:"মাইক্রো",social:"সোশ্যাল",history:"সাবমিশন"};
+    Array.prototype.forEach.call(document.querySelectorAll("#taskPills .pillf"),function(p){var k=p.getAttribute("data-f");if(lb[k]&&p.getAttribute("data-aj")!=="1"){p.textContent=lb[k];p.setAttribute("data-aj","1")}});
+  }
+  var oldTC=taskCard;
+  taskCard=function(t){return oldTC(t).replace(/<span class="tagf (tg|so)">[^<]*<\/span>/,'<span class="tagf $1">টাস্ক ⚡ অটো</span>')};
+
+  /* ===== হোম কার্ড ===== */
+  var sv=g("mjGrid"),anchor=sv&&sv.parentNode;
+  var dCard=document.createElement("div"),mCard=document.createElement("div"),vCard=document.createElement("div"),vLink="";
+  dCard.className="ajdc";mCard.className="ajms";vCard.className="ajvd";vCard.style.display="none";
+  if(anchor){anchor.after(dCard);dCard.after(mCard);mCard.after(vCard)}
+  try{db.ref("config/mjArt/video").on("value",function(s){vLink=s.val()||"";vCard.style.display=vLink?"flex":"none"})}catch(e){}
+  function rewardsList(){var r=CFG.dailyRewards;return(Array.isArray(r)&&r.length>=7)?r.slice(0,7).map(Number):[3,4,5,6,7,10,15]}
+  function renderHome(){
+    if(!U)return;
+    var d=U.ajDaily||{},k=dayKey(),yest=dayOf(Date.now()-864e5),got=d.last===k,n=(got||d.last===yest)?num(d.streak):0,R=rewardsList(),h="";
+    for(var i=1;i<=7;i++)h+='<div class="'+(i<=n?"ok":"")+(i===7?" cr":"")+'"><div class="c">'+(i<=n?'<i class="fa-solid fa-check"></i>':(i===7?'<i class="fa-solid fa-crown"></i>':bn(i)))+'</div>দিন '+bn(i)+'<b>'+sym()+bn(R[i-1])+'</b></div>';
+    dCard.innerHTML='<h3>৭ দিনের ডেইলি রিওয়ার্ড</h3><div class="r"><div class="x"><i class="fa-solid fa-gift"></i><span>'+(got?"আজকের বোনাস নেওয়া হয়েছে • রাত ১২টায় রিসেট হবে":"আজকের বোনাস এখনো নেননি")+'</span></div><button id="ajDBtn">'+(got?'<i class="fa-solid fa-check"></i> সম্পন্ন':"ক্লেইম")+'</button></div><div class="ajdr">'+h+'</div>';
+    g("ajDBtn").onclick=function(){if(window.ajDailyClaim)window.ajDailyClaim()};
+    var G=Math.max(1,num(CFG.refGoal,20)),B=num(CFG.refGoalBonus,55);
+    mCard.innerHTML='<div class="i"><i class="fa-solid fa-gift"></i></div><div class="m"><b>🔥 আপনার জন্য স্পেশাল মিশন অফার!</b><span>'+bn(G)+' জন বন্ধু রেফার করলেই নিশ্চিত '+sym()+bn(B)+' বোনাস</span></div><button onclick="goPage(\'team\')">দেখুন</button>';
+    vCard.innerHTML='<div class="i"><i class="fa-solid fa-circle-play"></i></div><div class="m"><b>কিভাবে কাজ ও আয় করবেন?</b><span>মাত্র ৬ মিনিটের ভিডিও দেখে নিয়ম বুঝে নিন</span></div><button id="ajVBtn">▶️ ভিডিও দেখুন</button>';
+    g("ajVBtn").onclick=function(){if(vLink)openLink(vLink)};
+  }
+
+  /* ===== প্রোফাইল ===== */
+  var pBox=document.createElement("div");pBox.id="ajProf";g("page-profile").prepend(pBox);
+  function wdPaid(){var s=0;(HISTORY||[]).forEach(function(h){if(String(h.type)==="withdraw"&&!/pending|rejected/i.test(String(h.status||"done")))s+=num(h.amount)});return s}
+  function health(){var bad=0;(HISTORY||[]).forEach(function(h){if(String(h.status).toLowerCase()==="rejected")bad++});
+    try{Object.keys(MICROSUBS||{}).forEach(function(k){var st=MICROSUBS[k];st=typeof st==="string"?st:(st&&st.status);if(st==="rejected")bad++})}catch(e){}
+    return Math.max(40,100-bad*10)}
+  function rules(){return String(CFG.appRules||"").trim()||"• প্রতিদিন টাস্ক ও অ্যাড সম্পন্ন করে আয় করুন।\n• উত্তোলনের আগে নির্ধারিত সংখ্যক রেফার ও টাস্ক সম্পন্ন করতে হবে।\n• একাধিক অ্যাকাউন্ট বা ভুয়া প্রুফ দিলে অ্যাকাউন্ট ব্লক হবে।\n• পেমেন্ট ২৪ ঘন্টার মধ্যে পাঠানো হয়।"}
+  function buildProf(){
+    if(!U)return;var ae=document.activeElement;if(ae&&ae.id==="ajCode")return;
+    var nm=U.name||"User",un=U.username?"@"+U.username:"—",refs=num(U.refCount),hs=health();
+    var lvl=refs>=20?"মাস্টার মেম্বার":(refs>=5?"প্রো মেম্বার":"নতুন মেম্বার");
+    var av=U.photo?'<img src="'+esc(U.photo)+'" alt="">':esc(String(nm).charAt(0).toUpperCase());
+    var nOn=pref("ajNotif",true),vOn=pref("ajVoice",true);
+    var old=g("ajCode")?g("ajCode").value:"";
+    pBox.innerHTML=
+      '<div class="ajpc"><div class="chips"><span class="ch g"><i class="fa-solid fa-crown"></i> '+lvl+'</span><span class="ch v"><i class="fa-solid fa-circle-check"></i> টেলিগ্রাম ভেরিফাইড</span></div>'+
+        '<div class="u"><div class="av">'+av+'</div><div style="min-width:0"><div class="nm"><span>'+esc(nm)+'</span><i class="fa-solid fa-circle-check"></i></div><div class="sb">'+esc(un)+' • সক্রিয় সদস্য</div></div></div>'+
+        '<div class="ids"><button onclick="copyText(String(UID))"><span>আইডি: #'+esc(String(UID))+'</span><i class="fa-regular fa-copy"></i></button><button onclick="copyText(\''+esc(un)+'\')"><span>ইউজার: '+esc(un)+'</span><i class="fa-regular fa-copy"></i></button></div></div>'+
+      '<div class="ajp3"><div><b>'+bm(U.totalEarned,2)+'</b><span>মোট আয়</span></div><div><b>'+bm(wdPaid(),2)+'</b><span>ক্যাশআউট</span></div><div><b>'+bn(refs)+' জন</b><span>রেফারেল</span></div></div>'+
+      '<div class="ajpc ajhs"><div class="t"><div class="i"><i class="fa-solid fa-heart-pulse"></i></div><div class="m"><b>অ্যাকাউন্ট হেলথ স্কোর</b><small>সততা ও নিয়মিত কাজের মানদণ্ড</small></div><div style="text-align:right"><span class="sf">'+(hs>=80?"সুরক্ষিত ✓":"সতর্কতা")+'</span><div class="pc">'+bn(hs)+'%</div></div></div><div class="bar"><i style="width:'+hs+'%"></i></div><p>'+(hs>=80?"চমৎকার! নিয়ম মেনে কাজ করায় আপনার অ্যাকাউন্ট "+bn(hs)+"% সুরক্ষিত":"কিছু কাজ বাতিল হয়েছে। নিয়ম মেনে কাজ করুন, স্কোর বাড়বে।")+'</p></div>'+
+      '<div class="ajpc ajpr"><div class="h"><b><i class="fa-solid fa-ticket"></i> প্রোমো / গিফট কোড</b><span>🎁 বোনাস</span></div><div class="f"><input id="ajCode" placeholder="কোড লিখুন" autocomplete="off" value="'+esc(old)+'"><button id="ajRedeem">ক্লেইম</button></div></div>'+
+      '<div class="ajpc ajst"><h5>অ্যাকাউন্ট ও সেটিংস</h5>'+
+        '<div class="ajrow" id="ajSec"><div class="i"><i class="fa-solid fa-shield-halved"></i></div><div class="m"><b>অ্যাকাউন্ট নিরাপত্তা ও সেশন</b><small>টেলিগ্রাম ভেরিফিকেশন ও লেনদেন সুরক্ষা</small></div><i class="fa-solid fa-chevron-right ch"></i></div>'+
+        '<div class="ajrow"><div class="i" style="background:#FEE2E2;color:#EF4444"><i class="fa-solid fa-bell"></i></div><div class="m"><b>নোটিফিকেশন অ্যালার্ট</b><small>নতুন টাস্ক ও পেমেন্ট আপডেট: '+(nOn?"চালু":"বন্ধ")+'</small></div><button class="ajtg '+(nOn?"on":"")+'" id="ajTgN"></button></div>'+
+        '<div class="ajrow"><div class="i" style="background:#E0E7FF;color:#4F46E5"><i class="fa-solid fa-volume-high"></i></div><div class="m"><b>ওয়েলকাম বাংলা ভয়েস</b><small>স্বাগতম ভয়েস মেসেজ: '+(vOn?"চালু":"বন্ধ")+'</small></div><button class="ajtg '+(vOn?"on":"")+'" id="ajTgV"></button></div></div>'+
+      '<div class="ajpc ajst"><h5>সহায়তা ও অফিশিয়াল সাপোর্ট</h5>'+
+        '<div class="ajrow" onclick="openPayChannel()"><div class="i" style="background:#E0F2FE;color:#0284C7"><i class="fa-brands fa-telegram"></i></div><div class="m"><b>টেলিগ্রাম অফিশিয়াল সাপোর্ট</b><small>২৪/৭ লাইভ পেমেন্ট প্রুফ ও মেম্বার সাহায্য</small></div><i class="fa-solid fa-chevron-right ch"></i></div>'+
+        '<div class="ajrow" onclick="openSupport()"><div class="i" style="background:#DCFCE7;color:#16A34A"><i class="fa-solid fa-user-shield"></i></div><div class="m"><b>সরাসরি অ্যাডমিন ইনবক্স</b><small>সরাসরি এডমিনের সাথে মেসেজে কথা বলুন</small></div><i class="fa-solid fa-chevron-right ch"></i></div>'+
+        '<div class="ajrow" id="ajRules"><div class="i" style="background:#DCFCE7;color:#16A34A"><i class="fa-solid fa-circle-question"></i></div><div class="m"><b>অ্যাপ ব্যবহারের নিয়মাবলী</b><small>সঠিক নিয়মে ইনকাম ও উত্তোলনের গাইডলাইন</small></div><i class="fa-solid fa-chevron-right ch"></i></div></div>'+
+      '<div class="ajpc ajst"><h5>দ্রুত অ্যাকশন</h5>'+
+        '<div class="ajrow" onclick="goPage(\'leader\')"><div class="i" style="background:#FEF3C7;color:#D97706"><i class="fa-solid fa-trophy"></i></div><div class="m"><b>লিডারবোর্ড</b><small>সেরা ২৫ রেফারার</small></div><i class="fa-solid fa-chevron-right ch"></i></div>'+
+        '<div class="ajrow" onclick="openHistory(\'tx\')"><div class="i" style="background:#E0F2FE;color:#0284C7"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="m"><b>লেনদেন ইতিহাস</b><small>সব লেনদেন</small></div><i class="fa-solid fa-chevron-right ch"></i></div>'+
+        '<div class="ajrow" onclick="logoutAccount()"><div class="i" style="background:#FEE2E2;color:#EF4444"><i class="fa-solid fa-arrow-right-from-bracket"></i></div><div class="m"><b>লগ আউট</b><small>ডিভাইস লক রিসেট হবে</small></div><i class="fa-solid fa-chevron-right ch"></i></div></div>'+
+      '<button class="ajrf" onclick="location.reload()"><i class="fa-solid fa-rotate"></i> অ্যাপ আপডেট / রিফ্রেশ করুন</button>';
+    g("ajRedeem").onclick=redeem;
+    g("ajSec").onclick=function(){pop('<div class="ajgi"><i class="fa-solid fa-shield-halved"></i></div><h2>অ্যাকাউন্ট নিরাপত্তা</h2><p>আপনার অ্যাকাউন্ট টেলিগ্রাম আইডির সাথে যুক্ত। এক ডিভাইসে একটিই অ্যাকাউন্ট চলবে এবং প্রতিটি উত্তোলন অ্যাডমিন যাচাই করে পাঠায়।</p><button class="ajok" onclick="ajClose()">ঠিক আছে</button>')};
+    g("ajRules").onclick=function(){pop('<div class="ajgi"><i class="fa-solid fa-circle-question"></i></div><h2>ব্যবহারের নিয়মাবলী</h2><p style="text-align:left;white-space:pre-line">'+esc(rules())+'</p><button class="ajok" onclick="ajClose()">বুঝেছি</button>')};
+    g("ajTgN").onclick=function(){setPref("ajNotif",!pref("ajNotif",true));buildProf()};
+    g("ajTgV").onclick=function(){setPref("ajVoice",!pref("ajVoice",true));buildProf()};
+  }
+  async function redeem(){
+    var code=String(g("ajCode").value||"").trim().toUpperCase().replace(/[.#$\[\]\/]/g,"");
+    if(!code)return toast("কোড লিখুন","err");
+    var btn=g("ajRedeem");btn.disabled=true;
+    try{
+      var sn=await db.ref("codes/"+code).once("value");
+      if(!sn.exists()){btn.disabled=false;return toast("কোডটি সঠিক নয়","err")}
+      var rw=num(sn.val().reward);
+      var res=await db.ref("codes/"+code).transaction(function(c){if(!c)return;c.usedBy=c.usedBy||{};if(c.usedBy[UID])return;if(Object.keys(c.usedBy).length>=Math.max(1,num(c.limit,1)))return;c.usedBy[UID]=Date.now();return c});
+      if(!res.committed){btn.disabled=false;return toast("কোড ব্যবহার করা হয়েছে বা শেষ","err")}
+      await db.ref("users/"+UID).transaction(function(u){if(!u)return u;u.balance=r4(num(u.balance)+rw);u.totalEarned=r4(num(u.totalEarned)+rw);return u});
+      try{await db.ref("users/"+UID+"/history").push({type:"bonus",note:"গিফট কোড: "+code,amount:rw,status:"done",time:Date.now()})}catch(e){}
+      g("ajCode").value="";toast("+"+bm(rw)+" বোনাস যোগ হয়েছে","ok");try{haptic("ok")}catch(e){}
+    }catch(e){toast("ব্যর্থ, আবার চেষ্টা করুন","err")}
+    btn=g("ajRedeem");if(btn)btn.disabled=false}
+
+  /* ওয়েলকাম ভয়েস (একবার) */
+  var spoke=false;
+  setInterval(function(){
+    if(spoke||!U||!pref("ajVoice",true))return;var a=g("app");if(!a||a.classList.contains("hide"))return;spoke=true;
+    try{var v=speechSynthesis.getVoices().filter(function(x){return/^bn/i.test(x.lang)})[0];if(!v)return;
+      var u=new SpeechSynthesisUtterance("স্বাগতম "+(U.name||""));u.voice=v;u.lang=v.lang;speechSynthesis.speak(u)}catch(e){}
+  },2500);
+
+  /* ===== জোড়া ===== */
+  var oldAll=renderAll;
+  renderAll=function(){oldAll.apply(this,arguments);try{renderHome();renderTasksTop();buildProf()}catch(e){console.warn("ajmore",e)}};
+  var oldGo=goPage;
+  goPage=function(n){oldGo.apply(this,arguments);try{if(n==="tasks")renderTasksTop();if(n==="profile")buildProf();if(n==="home")renderHome()}catch(e){}};
+  if(U){try{renderAll()}catch(e){}}
+})();
+</script>
+
 </body>
 </html>
