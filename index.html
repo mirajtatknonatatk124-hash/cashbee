@@ -2321,7 +2321,7 @@ async function saveRefEarly(tgUser) {
    ============================================================ */
 async function proceed(tgUser) {
   CURRENT_USER = tgUser || CURRENT_USER;
-  $("boot").style.display = "flex";
+  
   try {
     await ensureUser(tgUser || CURRENT_USER);
     $("app").classList.remove("hide");
@@ -4579,6 +4579,72 @@ function mjChat(){
     return old.apply(this,arguments);
   };
   var t=setInterval(function(){if(typeof U!=="undefined"&&U){clearInterval(t);mine()}},500);
+})();
+</script>
+<style>
+html,html body,#app{background:#F0FBF4!important}
+body::before,body::after{display:none!important}
+.nav{box-shadow:0 -4px 18px rgba(22,101,52,.12)!important;border-color:#DDF3E4!important}
+.nav button::after,.nav button::before{display:none!important}
+#mjBot{width:48px;height:48px;font-size:24px;right:4px;bottom:104px;opacity:.95}
+#app{padding-bottom:170px}
+</style>
+<script>
+try{var w=window.Telegram.WebApp;w.setHeaderColor("#2FBF63");w.setBackgroundColor("#F0FBF4")}catch(e){}
+</script>
+<style>
+body[data-theme][data-theme]{--bg:#F0FBF4;--ink:#10261A;--muted:#4F6B5A;--dim:#7E9787;--card-a:#fff;--card-b:#fff;--tile-a:#fff;--tile-b:#fff;--stroke:rgba(22,163,74,.18);--soft:#F3FCF6;--shadow:0 8px 22px rgba(22,101,52,.10);--input-bg:#F6FDF8;--nav-bg:#fff;--sheet-a:#fff;--sheet-b:#fff;--track:#DDF3E4;--grid-line:transparent;--cyan:#16A34A;--violet:#22C55E;--green:#16A34A;--gold:#D99A06;--gold2:#FDE68A;--gold3:#B45309;--vip:linear-gradient(135deg,#16A34A,#2FBF63);--vipglow:rgba(34,197,94,.3);--glow-a:transparent;--glow-b:transparent;--glow-c:transparent;--bal-grad:linear-gradient(150deg,#15803D,#2FBF63);--bal-stroke:rgba(255,255,255,.25);background:#F0FBF4!important;color:#10261A}
+body .stbox,body .reflinkbox,body .wcard,body .refrules,body #page-profile [class*="card"]{background:#fff!important;border:1px solid #DDF3E4!important;border-radius:18px!important;box-shadow:0 8px 22px rgba(22,101,52,.08)!important;color:#10261A!important}
+body .refhero{background:linear-gradient(150deg,#4ADE80,#15803D)!important;border:3px solid #fff!important;border-radius:20px!important}
+body .refhero,body .refhero *{color:#fff!important;-webkit-text-fill-color:#fff}
+body .stbox b{color:#16A34A!important;-webkit-text-fill-color:#16A34A}
+body #shareBtn{background:linear-gradient(135deg,#29A9EB,#0088CC)!important;color:#fff!important;border:0!important;padding:16px!important;border-radius:16px!important}
+body #copyBtn{background:#22C55E!important;color:#fff!important;border:0!important}
+body #page-wallet .note{background:#FFFBEB!important;border:1px solid #FDE68A!important;color:#92400E!important}
+body #page-wallet .mcard{background:#fff!important;border:2px solid #E5F6EA!important;border-radius:18px!important;color:#10261A!important}
+body #page-wallet .mcard.on{border-color:#22C55E!important}
+</style>
+<script>
+applyTheme("light");
+</script>
+<style>
+#mjSheet{position:fixed;left:0;right:0;bottom:0;height:82%;z-index:99998;background:#F3FCF6;color:#10261A;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.3);display:flex;flex-direction:column}
+#mjSheet header{display:flex;gap:8px;align-items:center;padding:14px;background:#E3F9EA;border-radius:24px 24px 0 0}
+#mjSheet header div{flex:1}#mjSheet small{display:block;color:#15803D}
+#mjSheet button{border:1px solid #DDF3E4;background:#fff;color:#15803D;border-radius:20px;padding:8px 13px;white-space:nowrap}
+#mjMsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+#mjMsgs p{margin:0;max-width:85%;padding:10px 14px;border-radius:18px;background:#fff;border:1px solid #DDF3E4;align-self:flex-start;white-space:pre-line;font-size:14px}
+#mjMsgs p.me{align-self:flex-end;background:#22C55E;color:#fff}
+#mjSheet nav{display:flex;gap:8px;overflow-x:auto;padding:8px 12px}
+#mjSheet footer{display:flex;gap:8px;padding:8px 12px 18px}
+#mjSheet footer input{flex:1;border:1px solid #DDF3E4;border-radius:24px;padding:12px 16px;background:#fff;color:#10261A}
+</style>
+<script>
+(function(){
+  var sound=true;
+  function speak(t){
+    try{var v=speechSynthesis.getVoices().filter(function(x){return /^bn/i.test(x.lang)})[0];speechSynthesis.cancel();
+    if(!sound||!v)return;var u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;speechSynthesis.speak(u)}catch(e){}
+  }
+  function bubble(t,me){var m=document.getElementById("mjMsgs"),p=document.createElement("p");p.textContent=t;if(me)p.className="me";m.appendChild(p);m.scrollTop=m.scrollHeight}
+  function ask(q){
+    bubble(q,true);
+    var a=/ব্যালেন্স|balance/i.test(q)?"💰 আপনার অ্যাকাউন্ট\nবর্তমান ব্যালেন্স: "+sym()+(+U.balance||0).toFixed(2)+"\nরেফার: "+(+U.refCount||0)+" জন":mjAnswer(q);
+    var r=+CFG.minRefWithdraw||0;if(r&&/উত্তোলন|উইথড্র|তুল|withdraw/i.test(q))a+="\nশর্ত: "+r+" জন রেফার (আপনার "+(+U.refCount||0)+" জন)।";
+    bubble(a);speak(a);
+  }
+  mjChat=function(){
+    if(document.getElementById("mjSheet"))return;
+    var d=document.createElement("div");d.id="mjSheet";
+    d.innerHTML="<header><div><b>হেল্প সহায়ক</b><small>● অনলাইন · অটো উত্তর</small></div><button id='mjSnd'>🔊</button><button id='mjX'>✕</button></header><div id='mjMsgs'></div><nav></nav><footer><input placeholder='প্রশ্ন লিখুন'><button>➤</button></footer>";
+    document.body.appendChild(d);
+    ["💰 ব্যালেন্স","💸 উত্তোলন","📋 কাজ","👥 রেফার","🎁 বোনাস"].forEach(function(t){var b=document.createElement("button");b.textContent=t;b.onclick=function(){ask(t.slice(t.indexOf(" ")+1))};d.querySelector("nav").appendChild(b)});
+    var i=d.querySelector("input");d.querySelector("footer button").onclick=function(){if(i.value.trim()){ask(i.value.trim());i.value=""}};
+    document.getElementById("mjX").onclick=function(){d.remove();try{speechSynthesis.cancel()}catch(e){}};
+    document.getElementById("mjSnd").onclick=function(){sound=!sound;this.textContent=sound?"🔊":"🔇";if(!sound)speak("")};
+    var hi="আসসালামু আলাইকুম "+((U&&U.name)||"")+"! ব্যালেন্স, উত্তোলন, কাজ বা রেফার নিয়ে জিজ্ঞেস করুন।";bubble(hi);speak(hi);
+  };
+  document.getElementById("mjBot").onclick=mjChat;
 })();
 </script>
 </body>
