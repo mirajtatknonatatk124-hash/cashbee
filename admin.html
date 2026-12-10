@@ -802,7 +802,7 @@ function stg(){ if(!_stg) _stg=firebase.storage(); return _stg; }
 
 /* ================= DEFAULTS ================= */
 const DEF = {
-  appName:"👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝", symbol:"৳", decimals:2,
+  appName:"𝗕𝗗 𝗖𝗔𝗦𝗛𝗕𝗘𝗘 🧩", symbol:"৳", decimals:2,
   botUsername:"Bd_Cash_Bee_Bot", botToken:"", notifyToken:"", support:"https://t.me/BdMIRAJ_VAI", paymentChannel:"https://t.me/EARNX_ASHIK",
   refReward:20, refRules:"", minRefWithdraw:0,
   minWithdraw:50, maxWithdraw:0,
@@ -2244,6 +2244,35 @@ async function mjAdjust(id,sign){
   await db.ref("users/"+id+"/history").push({type:"task",note:"অ্যাডমিন: "+why,amount:diff,status:"done",time:Date.now()});
   toast("ব্যালেন্স আপডেট হয়েছে","ok");mjTop();
 }
+</script>
+<script>
+(function(){
+  var names={logo:"লোডিং লোগো",b0:"ব্যানার ১",b1:"ব্যানার ২",b2:"ব্যানার ৩",i0:"ম্যাথ কুইজ আইকন",i1:"টেলিগ্রাম আইকন",i2:"স্পিন আইকন",i3:"ভিডিও/ইউটিউব আইকন",i4:"ওয়েব সাইট আইকন",i5:"স্ক্র্যাচ আইকন",i6:"ইনভাইট আইকন",i7:"লিডারবোর্ড আইকন"};
+  var btn=document.querySelector('[onclick="mjTop()"]'),box=document.createElement("div");box.innerHTML="<h3>🖼️ ছবি ও আইকন</h3>";btn.parentNode.insertBefore(box,btn);
+  Object.keys(names).forEach(function(k){
+    var d=document.createElement("div");d.className="f";d.innerHTML="<label>"+names[k]+"</label><input type='file' accept='image/*'>";box.appendChild(d);
+    d.querySelector("input").onchange=function(){
+      var file=this.files[0];if(!file)return;var im=new Image();
+      im.onload=async function(){
+        var max=k[0]==="b"?720:160,sc=Math.min(1,max/im.width),c=document.createElement("canvas");
+        c.width=im.width*sc;c.height=im.height*sc;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+        var path=k==="logo"?"logo":k[0]==="b"?"banners/"+k[1]:"icons/"+k;
+        try{await db.ref("config/mjArt/"+path).set(c.toDataURL("image/webp",.8));toast("ছবি সেভ হয়েছে","ok")}catch(e){toast("সেভ ব্যর্থ","err")}
+        URL.revokeObjectURL(im.src);
+      };
+      im.src=URL.createObjectURL(file);
+    };
+  });
+})();
+</script>
+<script>
+(function(){
+  var a=document.querySelector('[onclick="mjTop()"]'),d=document.createElement("div");d.className="f";
+  d.innerHTML="<label>টিউটোরিয়াল ভিডিও লিংক</label><input id='mjV' placeholder='https://'><button class='btn'>লিংক সেভ</button>";
+  a.parentNode.insertBefore(d,a);
+  db.ref("config/mjArt/video").once("value").then(function(s){$("mjV").value=s.val()||""});
+  d.querySelector("button").onclick=async function(){await db.ref("config/mjArt/video").set($("mjV").value.trim());toast("সেভ হয়েছে","ok")};
+})();
 </script>
 </body>
 </html>
