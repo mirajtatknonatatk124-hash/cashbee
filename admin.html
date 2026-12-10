@@ -387,30 +387,9 @@ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #
 .nbox{border-radius:16px!important;background:linear-gradient(135deg,#EFF4FF,#F0FDF4)!important;border:1px solid #BFD3FF!important}
 .empty{color:#94A3B8}.empty i{background:linear-gradient(135deg,#FF3B5C,#3B82F6,#22C55E);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
-<style id="splashnew">
-#pxSplash{background:radial-gradient(900px 640px at 50% 36%,#0d3b2e 0,#04130f 66%)!important}
-#pxSplash::before{background:conic-gradient(from 0deg,rgba(240,185,11,.22),rgba(16,185,129,.26),rgba(42,171,238,.2),rgba(240,185,11,.22))!important}
-#pxSplash .cr span:nth-child(1){border-top-color:#F0B90B!important;border-right-color:rgba(240,185,11,.3)!important;filter:drop-shadow(0 0 8px #F0B90B)!important}
-#pxSplash .cr span:nth-child(1)::after{box-shadow:0 0 14px 4px #F0B90B!important}
-#pxSplash .cr span:nth-child(2){border-bottom-color:#10B981!important;border-left-color:rgba(16,185,129,.3)!important;filter:drop-shadow(0 0 8px #10B981)!important}
-#pxSplash .cr span:nth-child(2)::after{box-shadow:0 0 14px 4px #10B981!important}
-#pxSplash .cr span:nth-child(3){border-top-color:#2AABEE!important;border-right-color:rgba(42,171,238,.3)!important;filter:drop-shadow(0 0 8px #2AABEE)!important}
-#pxSplash .cr span:nth-child(3)::after{box-shadow:0 0 14px 4px #2AABEE!important}
-#pxSplash .cr i{background:linear-gradient(145deg,#F0B90B,#059669)!important;color:#fff!important}
-#pxSplash h2{background:linear-gradient(100deg,#fff 10%,#FDE68A 40%,#fff 55%,#6EE7B7 85%)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
-#pxSplash em{background:linear-gradient(90deg,#F0B90B,#10B981)!important;color:#04130f!important}
-#pxSplash .pb{background:rgba(110,231,183,.12)!important;border-color:rgba(110,231,183,.25)!important}
-#pxSplash .pb b{background:linear-gradient(90deg,#F0B90B,#10B981,#2AABEE)!important}
-#pxSplash .st{color:#A7E3CC!important}
-</style>
-<style id="splashvip">
-#pxSplash::before{opacity:.9!important;filter:blur(70px)}
-#pxSplash .bx{padding:30px 22px 24px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 30px 90px rgba(0,0,0,.6),inset 0 0 50px rgba(16,185,129,.07)}
-#pxSplash em{letter-spacing:6px;box-shadow:0 6px 20px rgba(240,185,11,.35)}
-#pxSplash h2{text-shadow:0 4px 24px rgba(240,185,11,.3)}
-</style></head>
+</head>
 <body>
-<div id="pxSplash"><div class="dust" id="pxDust"></div><div class="bx"><div class="cr"><span></span><span></span><span></span><i class="fa-solid fa-user-shield"></i></div><h2>BD CASH BEE</h2><em>VIP ADMIN CONTROL</em><div class="pb"><b id="pxFill"><u></u></b></div><div class="pc"><span id="pxPct">0</span><small>%</small></div><div class="st" id="pxSt">প্যানেল প্রস্তুত হচ্ছে…</div></div></div>
+<div id="pxSplash"><div class="dust" id="pxDust"></div><div class="bx"><div class="cr"><span></span><span></span><span></span><i class="fa-solid fa-sliders"></i></div><h2>Admin Panel</h2><em>PREMIUM</em><div class="pb"><b id="pxFill"><u></u></b></div><div class="pc"><span id="pxPct">0</span><small>%</small></div><div class="st" id="pxSt">প্যানেল প্রস্তুত হচ্ছে…</div></div></div>
 
 <div id="toast"></div>
 <div id="load"><div class="sp"></div></div>
@@ -601,56 +580,35 @@ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #
         <div class="g2">
           <div class="f"><label>প্রতি রেফারে বোনাস</label><input type="number" step="0.01" id="c_refReward"></div>
           <div class="f"><label>মিন রেফার</label><input type="number" id="c_minRefWithdraw"></div>
-          <div class="f"><label>রেফার বোনাসের জন্য নতুন ইউজারের মিন টাস্ক (0=সাথে সাথে)</label><input type="number" id="c_refMinTasks"></div>
         </div>
         <div class="f"><label>রেফার নিয়ম / নোটিশ</label>
           <textarea id="c_refRules" placeholder="রেফার নিয়ম লিখুন..."></textarea></div>
         <button class="btn" onclick="saveReferral()"><i class="fa-solid fa-floppy-disk"></i> সংরক্ষণ</button>
+<div class="f"><label>কুইজের প্রতি সঠিক উত্তরে টাকা</label><input id="c_mjR" type="number" value="0.5"></div>
+<div class="f"><label>দৈনিক কুইজ লিমিট</label><input id="c_mjL" type="number" value="5"></div>
+<button class="btn" onclick="savePatch({mjQuiz:{reward:+$('c_mjR').value,limit:+$('c_mjL').value}},'কুইজ সেভ হয়েছে')">কুইজ সেভ</button>
+<button class="btn" onclick="mjRestart()">সবার টাস্ক নতুন করে চালু (ব্যালেন্স থাকবে)</button>
+<button class="btn" onclick="mjTop()">💰 কার বেশি টাকা আছে</button><div id="mjTopList"></div>
       </div>
     </details>
 
     <details>
-      <summary><span class="ic"><i class="fa-solid fa-gift"></i></span> রিওয়ার্ড জোন (৩০টি ফিচার)
+      <summary><span class="ic"><i class="fa-solid fa-wand-magic-sparkles"></i></span> নতুন ফিচার হাব
         <i class="fa-solid fa-chevron-down ar"></i></summary>
       <div class="body">
-        <div class="f"><label><b>পুরনো ১০টি ফিচারের সেটিং</b></label></div>
         <div class="g2">
-          <div class="f"><label>লাকি বক্স সর্বনিম্ন (৳)</label><input type="number" step="0.01" id="fz_boxMin"></div>
-          <div class="f"><label>লাকি বক্স সর্বোচ্চ (৳)</label><input type="number" step="0.01" id="fz_boxMax"></div>
-          <div class="f"><label>মাইনিং প্রতি কত ঘণ্টা</label><input type="number" step="0.5" id="fz_mineHours"></div>
-          <div class="f"><label>মাইনিং বোনাস (৳)</label><input type="number" step="0.01" id="fz_mineReward"></div>
-          <div class="f"><label>মিশন: কয়টি কাজ</label><input type="number" id="fz_missionTarget"></div>
-          <div class="f"><label>মিশন বোনাস (৳)</label><input type="number" step="0.01" id="fz_missionReward"></div>
-          <div class="f"><label>লাকি নম্বর জিতলে (৳)</label><input type="number" step="0.01" id="fz_guessWin"></div>
-          <div class="f"><label>না মিললে সান্ত্বনা (৳)</label><input type="number" step="0.01" id="fz_guessConsol"></div>
+          <div class="f"><label>ডেইলি বোনাস (৳)</label><input type="number" step="0.01" id="fx_daily" placeholder="1"></div>
+          <div class="f"><label>স্ট্রিক বোনাস (৭ দিনে ৳)</label><input type="number" step="0.01" id="fx_streak" placeholder="5"></div>
+          <div class="f"><label>স্পিন মিনিমাম (৳)</label><input type="number" step="0.01" id="fx_spinMin" placeholder="0.5"></div>
+          <div class="f"><label>স্পিন সর্বোচ্চ (৳)</label><input type="number" step="0.01" id="fx_spinMax" placeholder="5"></div>
         </div>
-        <div class="f"><label>৭ দিনের রিওয়ার্ড (কমা দিয়ে)</label><input id="fz_cal"></div>
-        <div class="f"><label>VIP লেভেল (JSON)</label><textarea id="fz_vip"></textarea></div>
-        <div class="f"><label>ট্রফি (JSON · type: refs / earned / tasks)</label><textarea id="fz_ach"></textarea></div>
-        <div class="f"><label>অফার বোর্ড (JSON)</label><textarea id="fz_offers"></textarea></div>
-        <div class="f" style="margin-top:14px"><label><b>নতুন ২০টি ফিচারের সেটিং</b></label></div>
-        <div class="g2"><div class="f"><label>ওয়েলকাম বোনাস (৳, নতুন ইউজার একবার)</label><input type="number" step="0.01" id="fzn_welcome_reward"></div><div class="f"><label>অ্যাড মিশন: কয়টি অ্যাড</label><input type="number" step="0.01" id="fzn_adm_target"></div><div class="f"><label>অ্যাড মিশন বোনাস (৳)</label><input type="number" step="0.01" id="fzn_adm_reward"></div><div class="f"><label>শুক্রবার বোনাস (৳)</label><input type="number" step="0.01" id="fzn_friday_reward"></div><div class="f"><label>সাপ্তাহিক জ্যাকপট সর্বনিম্ন (৳)</label><input type="number" step="0.01" id="fzn_weekly_min"></div><div class="f"><label>সাপ্তাহিক জ্যাকপট সর্বোচ্চ (৳)</label><input type="number" step="0.01" id="fzn_weekly_max"></div><div class="f"><label>স্ক্র্যাচ সর্বনিম্ন (৳)</label><input type="number" step="0.01" id="fzn_scratch_min"></div><div class="f"><label>স্ক্র্যাচ সর্বোচ্চ (৳)</label><input type="number" step="0.01" id="fzn_scratch_max"></div><div class="f"><label>হাই-লো জিতলে (৳)</label><input type="number" step="0.01" id="fzn_hilo_win"></div><div class="f"><label>হাই-লো না মিললে (৳)</label><input type="number" step="0.01" id="fzn_hilo_consol"></div><div class="f"><label>কয়েন জিতলে (৳)</label><input type="number" step="0.01" id="fzn_coin_win"></div><div class="f"><label>কয়েন হারলে সান্ত্বনা (৳)</label><input type="number" step="0.01" id="fzn_coin_consol"></div><div class="f"><label>প্রোফাইল বোনাস (৳)</label><input type="number" step="0.01" id="fzn_profile_reward"></div><div class="f"><label>হ্যাপি আওয়ার শুরু (ঘণ্টা ০–২৩)</label><input type="number" step="0.01" id="fzn_happy_from"></div><div class="f"><label>হ্যাপি আওয়ার শেষ (ঘণ্টা)</label><input type="number" step="0.01" id="fzn_happy_to"></div><div class="f"><label>হ্যাপি আওয়ার গুণক (×)</label><input type="number" step="0.01" id="fzn_happy_mult"></div><div class="f"><label>সকাল: শুরু (ঘণ্টা)</label><input type="number" step="0.01" id="fzn_win_morning_from"></div><div class="f"><label>সকাল: শেষ (ঘণ্টা)</label><input type="number" step="0.01" id="fzn_win_morning_to"></div><div class="f"><label>সকাল বোনাস (৳)</label><input type="number" step="0.01" id="fzn_win_morning_reward"></div><div class="f"><label>দুপুর: শুরু (ঘণ্টা)</label><input type="number" step="0.01" id="fzn_win_noon_from"></div><div class="f"><label>দুপুর: শেষ (ঘণ্টা)</label><input type="number" step="0.01" id="fzn_win_noon_to"></div><div class="f"><label>দুপুর বোনাস (৳)</label><input type="number" step="0.01" id="fzn_win_noon_reward"></div><div class="f"><label>রাত: শুরু (ঘণ্টা)</label><input type="number" step="0.01" id="fzn_win_night_from"></div><div class="f"><label>রাত: শেষ (ঘণ্টা)</label><input type="number" step="0.01" id="fzn_win_night_to"></div><div class="f"><label>রাত বোনাস (৳)</label><input type="number" step="0.01" id="fzn_win_night_reward"></div></div>
-        <div class="f"><label>লাকি হুইলের পুরস্কার (কমা দিয়ে ৳, যেমন 0.1,0.5,1,2,5)</label><input id="fzn_wheel_prizes"></div>
-        <div class="f"><label>রেফার মাইলস্টোন (at = রেফার সংখ্যা)</label><textarea id="fzn_refMile"></textarea></div><div class="f"><label>টাস্ক মাইলস্টোন</label><textarea id="fzn_taskMile"></textarea></div><div class="f"><label>আয় মাইলস্টোন (at = মোট আয় ৳)</label><textarea id="fzn_earnMile"></textarea></div><div class="f"><label>মাসিক লয়্যালটি (at = দিন)</label><textarea id="fzn_login"></textarea></div><div class="f"><label>প্রশ্ন ও উত্তর (গাইড)</label><textarea id="fzn_guide"></textarea></div><div class="f"><label>কমিউনিটি লিংক (ফাঁকা [] দিলে লিংক থাকবে না, বাদ দিলে সাপোর্ট ও পেমেন্ট চ্যানেল)</label><textarea id="fzn_links"></textarea></div>
-        <div class="f" style="margin-top:14px"><label><b>ফ্ল্যাশ ড্রপ (সীমিত সময়ের বোনাস)</b></label></div>
-        <div class="g2">
-          <div class="f"><label>টাইটেল</label><input id="fz_flTitle" placeholder="যেমন: ঈদ ড্রপ"></div>
-          <div class="f"><label>বোনাস (৳)</label><input type="number" step="0.01" id="fz_flReward"></div>
-          <div class="f"><label>কত ঘণ্টা চলবে</label><input type="number" step="0.5" id="fz_flHours" value="2"></div>
-        </div>
-        <div class="g2">
-          <button class="btn grn" onclick="startFlash()"><i class="fa-solid fa-bolt"></i> ড্রপ চালু করুন</button>
-          <button class="btn red" onclick="stopFlash()"><i class="fa-solid fa-stop"></i> বন্ধ করুন</button>
-        </div>
-        <div class="pxs" id="fz_flState" style="font-size:11.5px;opacity:.8;margin:6px 0 12px"></div>
-        <div class="f" style="margin-top:14px"><label><b>পুরনো ১০টি ফিচার চালু / বন্ধ</b></label></div>
-        <div class="g2"><label class="sw"><input type="checkbox" id="fz_on_box" checked><div><b>লাকি বক্স</b></div></label><label class="sw"><input type="checkbox" id="fz_on_mine" checked><div><b>ফ্রি মাইনিং</b></div></label><label class="sw"><input type="checkbox" id="fz_on_cal" checked><div><b>৭ দিনের ক্যালেন্ডার</b></div></label><label class="sw"><input type="checkbox" id="fz_on_mission" checked><div><b>ডেইলি মিশন</b></div></label><label class="sw"><input type="checkbox" id="fz_on_gift" checked><div><b>গিফট কোড</b></div></label><label class="sw"><input type="checkbox" id="fz_on_ach" checked><div><b>ট্রফি রুম</b></div></label><label class="sw"><input type="checkbox" id="fz_on_guess" checked><div><b>লাকি নম্বর</b></div></label><label class="sw"><input type="checkbox" id="fz_on_dash" checked><div><b>আয় ড্যাশবোর্ড</b></div></label><label class="sw"><input type="checkbox" id="fz_on_vip" checked><div><b>VIP ক্লাব</b></div></label><label class="sw"><input type="checkbox" id="fz_on_offers" checked><div><b>অফার বোর্ড</b></div></label></div>
-        <div class="f" style="margin-top:10px"><label><b>নতুন ২০টি ফিচার চালু / বন্ধ</b></label></div>
-        <div class="g2"><label class="sw"><input type="checkbox" id="fz_on_welcome" checked><div><b>ওয়েলকাম বোনাস</b></div></label><label class="sw"><input type="checkbox" id="fz_on_refMile" checked><div><b>রেফার মাইলস্টোন</b></div></label><label class="sw"><input type="checkbox" id="fz_on_taskMile" checked><div><b>টাস্ক মাইলস্টোন</b></div></label><label class="sw"><input type="checkbox" id="fz_on_earnMile" checked><div><b>আয় মাইলস্টোন</b></div></label><label class="sw"><input type="checkbox" id="fz_on_login" checked><div><b>মাসিক লয়্যালটি</b></div></label><label class="sw"><input type="checkbox" id="fz_on_morning" checked><div><b>সকালের বোনাস</b></div></label><label class="sw"><input type="checkbox" id="fz_on_noon" checked><div><b>দুপুরের বোনাস</b></div></label><label class="sw"><input type="checkbox" id="fz_on_night" checked><div><b>রাতের বোনাস</b></div></label><label class="sw"><input type="checkbox" id="fz_on_adm" checked><div><b>অ্যাড মিশন</b></div></label><label class="sw"><input type="checkbox" id="fz_on_friday" checked><div><b>শুক্রবার স্পেশাল</b></div></label><label class="sw"><input type="checkbox" id="fz_on_weekly" checked><div><b>সাপ্তাহিক জ্যাকপট</b></div></label><label class="sw"><input type="checkbox" id="fz_on_scratch" checked><div><b>স্ক্র্যাচ কার্ড</b></div></label><label class="sw"><input type="checkbox" id="fz_on_wheel" checked><div><b>লাকি হুইল</b></div></label><label class="sw"><input type="checkbox" id="fz_on_hilo" checked><div><b>হাই-লো</b></div></label><label class="sw"><input type="checkbox" id="fz_on_coin" checked><div><b>কয়েন ফ্লিপ</b></div></label><label class="sw"><input type="checkbox" id="fz_on_flash" checked><div><b>ফ্ল্যাশ ড্রপ</b></div></label><label class="sw"><input type="checkbox" id="fz_on_happy" checked><div><b>হ্যাপি আওয়ার</b></div></label><label class="sw"><input type="checkbox" id="fz_on_profile" checked><div><b>প্রোফাইল বোনাস</b></div></label><label class="sw"><input type="checkbox" id="fz_on_guide" checked><div><b>গাইড</b></div></label><label class="sw"><input type="checkbox" id="fz_on_links" checked><div><b>কমিউনিটি লিংক</b></div></label></div>
-        <div class="f" style="margin-top:10px"><label><b>হোম পেজের অংশ চালু / বন্ধ</b></label></div>
-        <div class="g2"><label class="sw"><input type="checkbox" id="fz_on_h_withdraw" checked><div><b>হোমে: উত্তোলন বাটন</b></div></label><label class="sw"><input type="checkbox" id="fz_on_h_lb" checked><div><b>হোমে: লিডারবোর্ড</b></div></label><label class="sw"><input type="checkbox" id="fz_on_h_pay" checked><div><b>হোমে: পেমেন্ট চ্যানেল</b></div></label><label class="sw"><input type="checkbox" id="fz_on_h_support" checked><div><b>হোমে: সাপোর্ট</b></div></label><label class="sw"><input type="checkbox" id="fz_on_h_hub" checked><div><b>হোমে: রিওয়ার্ড জোন</b></div></label><label class="sw"><input type="checkbox" id="fz_on_h_ad" checked><div><b>হোমে: অ্যাড কার্ড</b></div></label></div>
-        <div class="pxs" style="font-size:11.5px;opacity:.75;margin:8px 0 10px">গিফট কোড বানাতে অ্যাডমিনের প্রোমো/কোড সেকশন ব্যবহার করুন। সুইচ বন্ধ করে সংরক্ষণ চাপলেই ফিচার বটে লুকিয়ে যাবে।</div>
-        <button class="btn" onclick="saveFz()"><i class="fa-solid fa-floppy-disk"></i> সংরক্ষণ</button>
+        <div class="f"><label>Earn প্ল্যান (JSON: name, refs, mult)</label>
+          <textarea id="fx_plans" placeholder='[{"name":"Bronze","refs":0,"mult":1}]'></textarea></div>
+        <div class="f"><label>রেফার মাইলস্টোন (JSON: refs, bonus)</label>
+          <textarea id="fx_miles" placeholder='[{"refs":5,"bonus":10}]'></textarea></div>
+        <div class="f"><label>ফিচার চালু / বন্ধ</label></div>
+        <div class="g2"><label class="sw"><input type="checkbox" id="fx_on_daily" checked><div><b>ডেইলি চেক-ইন</b></div></label><label class="sw"><input type="checkbox" id="fx_on_spin" checked><div><b>লাকি স্পিন</b></div></label><label class="sw"><input type="checkbox" id="fx_on_promo" checked><div><b>প্রোমো কোড</b></div></label><label class="sw"><input type="checkbox" id="fx_on_streak" checked><div><b>স্ট্রিক বোনাস</b></div></label><label class="sw"><input type="checkbox" id="fx_on_level" checked><div><b>লেভেল ও ব্যাজ</b></div></label><label class="sw"><input type="checkbox" id="fx_on_mile" checked><div><b>রেফার মাইলস্টোন</b></div></label><label class="sw"><input type="checkbox" id="fx_on_notif" checked><div><b>নোটিফিকেশন</b></div></label><label class="sw"><input type="checkbox" id="fx_on_report" checked><div><b>আয়ের রিপোর্ট</b></div></label><label class="sw"><input type="checkbox" id="fx_on_theme" checked><div><b>থিম সুইচ</b></div></label><label class="sw"><input type="checkbox" id="fx_on_plan" checked><div><b>Earn প্ল্যান</b></div></label></div>
+        <button class="btn" style="margin-top:11px" onclick="saveFx()"><i class="fa-solid fa-floppy-disk"></i> সংরক্ষণ</button>
       </div>
     </details>
 
@@ -663,7 +621,6 @@ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #
           <div class="f"><label>মিনিমাম</label><input type="number" step="0.01" id="c_minWithdraw"></div>
           <div class="f"><label>ম্যাক্সিমাম (0=আনলিমিটেড)</label><input type="number" step="0.01" id="c_maxWithdraw"></div>
         </div>
-        <div class="f"><label>ডলার রেট (১ $ = কত ৳)</label><input type="number" step="0.01" id="c_usdRate"></div>
         <div class="f"><label>চার্জ</label>
           <select id="c_feeMode">
             <option value="cut">পরিমাণ থেকে কাটা হবে</option>
@@ -680,7 +637,6 @@ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #
           <div id="methodList"></div>
           <div class="arow">
             <button class="btn sm blue" onclick="openMethodEditor(null)"><i class="fa-solid fa-plus"></i> নতুন মেথড</button>
-            <button class="btn sm" onclick="addDefaultMethods()"><i class="fa-solid fa-rotate"></i> ডিফল্ট ৩টি যোগ</button>
             <button class="btn sm red" onclick="wipeMethods()"><i class="fa-solid fa-trash"></i> সব ডিলিট</button>
           </div></div>
         <button class="btn" style="margin-top:11px" onclick="saveWithdrawSettings()">
@@ -724,12 +680,13 @@ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #
       <summary><span class="ic"><i class="fa-solid fa-play"></i></span> বিজ্ঞাপন সিস্টেম
         <i class="fa-solid fa-chevron-down ar"></i></summary>
       <div class="body">
-        <div class="f"><label>GigaPub Project ID</label><input id="c_gigaId" placeholder="partner.giga.pub থেকে প্রজেক্ট আইডি"></div>
-        <div class="pxs" style="font-size:11.5px;opacity:.75;margin:-4px 0 10px">partner.giga.pub/Network বা @gigapubbot থেকে আইডি নিন। ফাঁকা রাখলে বটে অ্যাড কার্ড লুকানো থাকবে।</div>
+        <div class="f"><label>Zone ID</label><input id="c_adZone" placeholder="1234567"></div>
+        <div class="f"><label>Direct Link (বিকল্প)</label><input id="c_adLink" placeholder="https://..."></div>
         <div class="g2">
           <div class="f"><label>প্রতি অ্যাডে বোনাস</label><input type="number" step="0.01" id="c_adReward"></div>
           <div class="f"><label>দৈনিক লিমিট</label><input type="number" id="c_dailyAdLimit"></div>
         </div>
+        <div class="f"><label>কাউন্টডাউন (সেকেন্ড)</label><input type="number" id="c_adCountdown"></div>
         <button class="btn" onclick="saveAds()"><i class="fa-solid fa-floppy-disk"></i> সংরক্ষণ</button>
       </div>
     </details>
@@ -846,22 +803,20 @@ function stg(){ if(!_stg) _stg=firebase.storage(); return _stg; }
 /* ================= DEFAULTS ================= */
 const DEF = {
   appName:"👑 𝐁𝐃 𝐂𝐀𝐒𝐇𝐁𝐄𝐄 🐝", symbol:"৳", decimals:2,
-  botUsername:"Bd_Cash_Bee_Bot", botToken:"9061954851:AAGfMYIL5OttpQsUWdtR2BQqsp9_N1hH6f0", notifyToken:"9061954851:AAGfMYIL5OttpQsUWdtR2BQqsp9_N1hH6f0", support:"https://t.me/BdMIRAJ_VAI", paymentChannel:"https://t.me/EARNX_ASHIK",
-  refReward:20, refRules:"", minRefWithdraw:0, refMinTasks:5,
+  botUsername:"Bd_Cash_Bee_Bot", botToken:"", notifyToken:"", support:"https://t.me/BdMIRAJ_VAI", paymentChannel:"https://t.me/EARNX_ASHIK",
+  refReward:20, refRules:"", minRefWithdraw:0,
   minWithdraw:50, maxWithdraw:0,
   withdrawSteps:[{amount:50,fee:5},{amount:100,fee:10},{amount:500,fee:25}],
   feeMode:"cut", withdrawNote:"পেমেন্ট ২৪–৭২ ঘণ্টার মধ্যে প্রসেস করা হয়।",
-  methods:[{name:"বিকাশ",image:"",placeholder:"01XXXXXXXXX",min:0,cur:"BDT"},
-           {name:"নগদ",image:"",placeholder:"01XXXXXXXXX",min:0,cur:"BDT"},
-           {name:"Binance",image:"",placeholder:"Binance Pay ID / USDT (TRC20) ঠিকানা",min:0,cur:"USD"}],
-  usdRate:120,
+  methods:[{name:"বিকাশ",image:"",placeholder:"01XXXXXXXXX",min:50},
+           {name:"নগদ",image:"",placeholder:"01XXXXXXXXX",min:50}],
   channelsEnabled:true,
   channels:[{name:"BD TASK ZONE",link:"https://t.me/BD_TASK_ZONE",chatId:"-1003854111904"}],
   multiAccount:true, maintenance:false, noticeEnabled:true,
   warnText:"সকল পেমেন্ট ম্যানুয়ালি যাচাই করে পাঠানো হয়। প্রতারণা করলে অ্যাকাউন্ট ব্লক করা হবে।",
   withdrawRequire:{enabled:false,minTasks:0,taskIds:[]},
   tasks:[], uploadImage:"",
-  gigaId:"", adReward:0.5, dailyAdLimit:10
+  adZone:"", adLink:"", adReward:0.5, dailyAdLimit:10, adCountdown:10
 };
 
 let CFG=Object.assign({},DEF);
@@ -910,8 +865,7 @@ function legacyCopy(v){
 function normalise(v){
   var c=Object.assign({},DEF,v||{});
   if(!Array.isArray(c.channels)||!c.channels.length) c.channels=DEF.channels.slice();
-  if(!Array.isArray(c.methods)||!c.methods.length||num(c.methodsV,0)!==3){ c.methods=DEF.methods.slice(); c.__mig=true; }
-  if(!(num(c.usdRate,0)>0)) c.usdRate=DEF.usdRate;
+  if(!Array.isArray(c.methods)||!c.methods.length) c.methods=DEF.methods.slice();
   if(!Array.isArray(c.withdrawSteps)||!c.withdrawSteps.length) c.withdrawSteps=DEF.withdrawSteps.slice();
   if(!Array.isArray(c.tasks)) c.tasks=[];
   if(!c.withdrawRequire||typeof c.withdrawRequire!=="object") c.withdrawRequire={enabled:false,minTasks:0,taskIds:[]};
@@ -974,13 +928,12 @@ window.addEventListener("load", async function(){
 async function loadConfig(){
   try{ var s=await db.ref("config").once("value"); CFG=normalise(s.val()); }
   catch(e){ CFG=normalise({}); }
-  if(CFG.__mig){ delete CFG.__mig; try{ await db.ref("config").update({methods:CFG.methods,methodsV:3}); CFG.methodsV=3; }catch(e){} }
 }
 
 function derive(){
   TASKS=(CFG.tasks||[]).map(function(t){ return Object.assign({},t); });
   METHODS=(CFG.methods||[]).map(function(m){
-    return {name:m.name||"",image:m.image||"",placeholder:m.placeholder||"01XXXXXXXXX",min:num(m.min,0),cur:(m.cur==="USD"?"USD":"BDT")}; });
+    return {name:m.name||"",image:m.image||"",placeholder:m.placeholder||"01XXXXXXXXX",min:num(m.min,0)}; });
   STEPS=(CFG.withdrawSteps||[]).map(function(s){ return {amount:num(s.amount,0),fee:num(s.fee,0)}; });
   CHANNELS=(CFG.channels||[]).map(function(c){
     return {name:c.name||"",link:c.link||"",chatId:c.chatId||""}; });
@@ -1104,19 +1057,19 @@ function fillAll(){
   $("c_notifyToken").value=CFG.notifyToken||"";
   $("c_refReward").value=num(CFG.refReward,0);
   $("c_minRefWithdraw").value=num(CFG.minRefWithdraw,0);
-  $("c_refMinTasks").value=num(CFG.refMinTasks,0);
   $("c_refRules").value=CFG.refRules||"";
   $("c_minWithdraw").value=num(CFG.minWithdraw,0);
   $("c_maxWithdraw").value=num(CFG.maxWithdraw,0);
-  $("c_usdRate").value=num(CFG.usdRate,120);
   $("c_feeMode").value=CFG.feeMode==="add"?"add":"cut";
   $("c_withdrawNote").value=CFG.withdrawNote||"";
   $("c_channelsEnabled").checked=CFG.channelsEnabled!==false;
   $("c_noticeEnabled").checked=CFG.noticeEnabled!==false;
   $("c_warnText").value=CFG.warnText||"";
-  $("c_gigaId").value=CFG.gigaId||"";
+  $("c_adZone").value=CFG.adZone||"";
+  $("c_adLink").value=CFG.adLink||"";
   $("c_adReward").value=num(CFG.adReward,0.5);
   $("c_dailyAdLimit").value=num(CFG.dailyAdLimit,10);
+  $("c_adCountdown").value=num(CFG.adCountdown,10);
   $("c_multiAccount").checked=CFG.multiAccount!==false;
   $("c_maintenance").checked=CFG.maintenance===true;
   var p=$("upPrev"),ic=$("upIc");
@@ -1144,15 +1097,13 @@ function saveBrand(){ savePatch({
 function saveTokens(){ savePatch({botToken:($("c_botToken").value||"").trim(),
   notifyToken:($("c_notifyToken").value||"").trim()},"টোকেন সেভ হয়েছে"); }
 function saveReferral(){ savePatch({refReward:num($("c_refReward").value,0),
-  minRefWithdraw:num($("c_minRefWithdraw").value,0),refMinTasks:num($("c_refMinTasks").value,0),refRules:$("c_refRules").value},"রেফার সেটিং সেভ হয়েছে"); }
-function saveWithdrawSettings(){
-  var mn=num($("c_minWithdraw").value,0), mx=num($("c_maxWithdraw").value,0);
-  if(mx>0&&mx<mn) return toast("ম্যাক্সিমাম মিনিমামের চেয়ে কম হতে পারে না (আনলিমিটেড চাইলে 0 দিন)","err");
-  savePatch({minWithdraw:num($("c_minWithdraw").value,0),
-  maxWithdraw:num($("c_maxWithdraw").value,0),usdRate:Math.max(0.01,num($("c_usdRate").value,120)),feeMode:$("c_feeMode").value,
+  minRefWithdraw:num($("c_minRefWithdraw").value,0),refRules:$("c_refRules").value},"রেফার সেটিং সেভ হয়েছে"); }
+function saveWithdrawSettings(){ savePatch({minWithdraw:num($("c_minWithdraw").value,0),
+  maxWithdraw:num($("c_maxWithdraw").value,0),feeMode:$("c_feeMode").value,
   withdrawNote:$("c_withdrawNote").value},"উত্তোলন সেটিং সেভ হয়েছে"); }
-function saveAds(){ savePatch({gigaId:$("c_gigaId").value.trim(),adZone:"",adLink:"",
-  adReward:num($("c_adReward").value,0),dailyAdLimit:Math.max(1,num($("c_dailyAdLimit").value,10))},"বিজ্ঞাপন সেটিং সেভ হয়েছে"); }
+function saveAds(){ savePatch({adZone:$("c_adZone").value.trim(),adLink:$("c_adLink").value.trim(),
+  adReward:num($("c_adReward").value,0),dailyAdLimit:Math.max(1,num($("c_dailyAdLimit").value,10)),
+  adCountdown:Math.max(5,num($("c_adCountdown").value,10))},"বিজ্ঞাপন সেটিং সেভ হয়েছে"); }
 function saveSecurity(){ savePatch({multiAccount:$("c_multiAccount").checked,
   maintenance:$("c_maintenance").checked},"সিকিউরিটি সেভ হয়েছে"); }
 function saveAssets(){ savePatch({uploadImage:CFG.uploadImage||"",
@@ -1274,10 +1225,10 @@ function runDanger(word){
 var mIdx=null,mImg="";
 function openMethodEditor(i){
   mIdx=(typeof i==="number")?i:null;
-  var m=mIdx===null?{name:"",image:"",placeholder:"01XXXXXXXXX",min:0,cur:"BDT"}:METHODS[mIdx];
+  var m=mIdx===null?{name:"",image:"",placeholder:"01XXXXXXXXX",min:num(CFG.minWithdraw,0)}:METHODS[mIdx];
   mImg=m.image||""; var has=!!mImg;
   openSheet(mIdx===null?"নতুন মেথড":"মেথড সম্পাদনা",
-    '<div class="f"><label>নাম</label><input id="mName" value="'+esc(m.name)+'" placeholder="Binance / xRocket / অন্য কিছু"></div>'
+    '<div class="f"><label>নাম</label><input id="mName" value="'+esc(m.name)+'" placeholder="বিকাশ"></div>'
     +'<div class="f"><label>মেথড ছবি</label>'
     +'<div class="pick" onclick="document.getElementById(\'fMethodImg\').click()">'
     +'<div class="pv"><img id="mPrev" class="'+(has?"":"hide")+'" src="'+esc(mImg)+'" alt="">'
@@ -1285,9 +1236,8 @@ function openMethodEditor(i){
     +'<div class="pt"><b>গ্যালারি থেকে ছবি</b><span id="mSt">⚡ ফাস্ট</span></div>'
     +'<button class="pdel" data-act="clearMImg"><i class="fa-solid fa-trash"></i></button></div>'
     +'<input type="file" id="fMethodImg" accept="image/*" class="hide" onchange="pickMethodImage(this)"></div>'
-    +'<div class="f"><label>ইউজারকে যা দেখাবে (ওয়ালেট/আইডি হিন্ট)</label><input id="mPh" value="'+esc(m.placeholder)+'"></div>'
-    +'<div class="f"><label>পেমেন্ট কারেন্সি</label><select id="mCur"><option value="BDT"'+(m.cur!=="USD"?" selected":"")+'>টাকা (৳) — বিকাশ/নগদ/রকেট</option><option value="USD"'+(m.cur==="USD"?" selected":"")+'>ডলার ($) — Binance/xRocket</option></select></div>'
-    +'<div class="f"><label>সর্বনিম্ন (৳ হিসাবে, 0 = সাধারণ মিনিমাম)</label><input type="number" step="0.01" id="mMin" value="'+num(m.min,0)+'"></div>'
+    +'<div class="f"><label>প্লেসহোল্ডার</label><input id="mPh" value="'+esc(m.placeholder)+'"></div>'
+    +'<div class="f"><label>সর্বনিম্ন</label><input type="number" step="0.01" id="mMin" value="'+num(m.min,0)+'"></div>'
     +'<button class="btn grn" onclick="saveMethod()"><i class="fa-solid fa-check"></i> সেভ</button>');
 }
 function pickMethodImage(input){
@@ -1304,17 +1254,11 @@ function clearMImg(){ mImg=""; var p=$("mPrev"),ic=$("mIc");
   if(p){ p.classList.add("hide"); p.removeAttribute("src"); } if(ic) ic.style.display=""; }
 async function saveMethod(){
   var name=($("mName").value||"").trim(); if(!name) return toast("নাম দিন","err");
-  var obj={name:name,image:mImg,placeholder:($("mPh").value||"").trim()||($("mCur").value==="USD"?"ওয়ালেট ঠিকানা / আইডি":"01XXXXXXXXX"),min:num($("mMin").value,0),cur:$("mCur").value};
+  var obj={name:name,image:mImg,placeholder:($("mPh").value||"").trim()||"01XXXXXXXXX",min:num($("mMin").value,0)};
   if(mIdx===null) METHODS.push(obj); else METHODS[mIdx]=obj;
   closeSheet(); await savePatch({methods:METHODS},"মেথড সেভ হয়েছে"); drawMethods();
 }
 async function delMethod(i){ METHODS.splice(i,1); await savePatch({methods:METHODS},"মুছে ফেলা হয়েছে"); drawMethods(); }
-async function addDefaultMethods(){
-  var have={}; METHODS.forEach(function(m){ have[String(m.name).toLowerCase()]=1; });
-  var added=0; DEF.methods.forEach(function(d){ if(!have[String(d.name).toLowerCase()]){ METHODS.push(Object.assign({},d)); added++; } });
-  if(!added) return toast("সবগুলো আগে থেকেই আছে","ok");
-  await savePatch({methods:METHODS},added+"টি মেথড যোগ হয়েছে"); drawMethods();
-}
 function wipeMethods(){ confirmDanger("সব মেথড ডিলিট","সব পেমেন্ট মেথড মুছে যাবে।","DELETE",async function(){
   METHODS=[]; await savePatch({methods:[]},"সব মেথড ডিলিট হয়েছে"); drawMethods(); }); }
 
@@ -1694,7 +1638,7 @@ function wdRow(w){
     +'</div>'
     +'<div class="t2">'+esc(String(w.uid))
     +'<button class="copy" data-act="copyText" data-txt="'+esc(String(w.uid))+'"><i class="fa-regular fa-copy"></i></button>'
-    +' · '+short(w.time)+' · চার্জ '+money(num(w.fee,0))+' · পাবে '+(w.usd!=null?'$'+num(w.usd,0).toFixed(2)+' ('+money(payout)+')':money(payout))+'</div>'
+    +' · '+short(w.time)+' · চার্জ '+money(num(w.fee,0))+' · পাবে '+money(payout)+'</div>'
     +reason+'</div>'
     +'<div class="amt out">−'+money(total)+'</div>'
     +'<div class="acts full">'+acts+'</div></div>';
@@ -1732,7 +1676,7 @@ async function approveWd(key){
     if(w.hid&&w.uid){ try{ await db.ref("users/"+w.uid+"/history/"+w.hid).update({status:"done",reason:""}); }catch(e){} }
     busy(false);
     await sendBot(w.uid,"✅ <b>আপনার উত্তোলন পরিশোধিত হয়েছে!</b>\n\n"
-      +"💰 <b>পরিমাণ:</b> "+esc(w.usd!=null?"$"+num(w.usd,0).toFixed(2)+" USDT":money(num(w.payout!=null?w.payout:w.amount,0)))+"\n"
+      +"💰 <b>পরিমাণ:</b> "+esc(money(num(w.payout!=null?w.payout:w.amount,0)))+"\n"
       +"🏦 <b>মেথড:</b> "+esc(w.method||"")+" · "+esc(String(w.account||"")));
     toast("পেইড হিসেবে মার্ক হয়েছে","ok");
   }catch(e){ busy(false); toast("ব্যর্থ","err"); }
@@ -2226,10 +2170,10 @@ if(b.tagName==="BUTTON"&&/primary|btn/.test(b.className)&&!/grey/.test(b.classNa
 (function(){
 var sp=document.getElementById("pxSplash");if(!sp)return;
 var fill=document.getElementById("pxFill"),pct=document.getElementById("pxPct"),st=document.getElementById("pxSt"),dust=document.getElementById("pxDust");
-var cols=["#F0B90B","#10B981","#2AABEE","#fff"];
+var cols=["#FF3B5C","#3B82F6","#22C55E","#fff"];
 for(var i=0;i<18;i++){var p=document.createElement("b"),z=2+Math.random()*3;
 p.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;background:"+cols[i%4]+";animation-duration:"+(6+Math.random()*7)+"s;animation-delay:"+(-Math.random()*10)+"s";dust.appendChild(p)}
-var msgs=["অ্যাডমিন প্যানেল খুলছে…","সুরক্ষিত সংযোগ হচ্ছে…","ইউজার, টাস্ক ও উত্তোলন লোড হচ্ছে…","প্রায় শেষ…"],mi=0;
+var msgs=["প্যানেল প্রস্তুত হচ্ছে…","ডাটাবেস সংযোগ হচ্ছে…","ইউজার ও টাস্ক লোড হচ্ছে…","প্রায় শেষ…"],mi=0;
 var mt=setInterval(function(){mi=(mi+1)%msgs.length;st.style.opacity=0;setTimeout(function(){st.textContent=msgs[mi];st.style.opacity=1},220)},1300);
 var t0=Date.now(),v=0,done=false;
 function paint(){var n=Math.min(100,Math.round(v));fill.style.width=n+"%";pct.textContent=n}
@@ -2242,62 +2186,64 @@ setTimeout(out,4500);
 })();
 </script>
 <script>
-var FZ_OLD=["box", "mine", "cal", "mission", "gift", "ach", "guess", "dash", "vip", "offers"], FZ_NEW=["welcome", "refMile", "taskMile", "earnMile", "login", "morning", "noon", "night", "adm", "friday", "weekly", "scratch", "wheel", "hilo", "coin", "flash", "happy", "profile", "guide", "links"], FZ_HOME=["h_withdraw", "h_lb", "h_pay", "h_support", "h_hub", "h_ad"];
-var FZ_KEYS=FZ_OLD.concat(FZ_NEW,FZ_HOME);
-var FZ_NUMS=[["welcome.reward", 10], ["adm.target", 5], ["adm.reward", 2], ["friday.reward", 3], ["weekly.min", 2], ["weekly.max", 10], ["scratch.min", 0.3], ["scratch.max", 2], ["hilo.win", 2], ["hilo.consol", 0.2], ["coin.win", 2], ["coin.consol", 0.2], ["profile.reward", 2], ["happy.from", 20], ["happy.to", 22], ["happy.mult", 2], ["win.morning.from", 5], ["win.morning.to", 12], ["win.morning.reward", 0.5], ["win.noon.from", 12], ["win.noon.to", 17], ["win.noon.reward", 0.5], ["win.night.from", 20], ["win.night.to", 24], ["win.night.reward", 0.5]], FZ_JSONS=[["refMile", "[{\"at\":10,\"reward\":5},{\"at\":20,\"reward\":30},{\"at\":50,\"reward\":100},{\"at\":200,\"reward\":500}]"], ["taskMile", "[{\"at\":10,\"reward\":3},{\"at\":30,\"reward\":10},{\"at\":100,\"reward\":40}]"], ["earnMile", "[{\"at\":100,\"reward\":5},{\"at\":500,\"reward\":20},{\"at\":1000,\"reward\":50}]"], ["login", "[{\"at\":7,\"reward\":3},{\"at\":15,\"reward\":8},{\"at\":25,\"reward\":20}]"], ["guide", "[{\"q\":\"কীভাবে টাকা তুলব?\",\"a\":\"ওয়ালেট থেকে মেথড বাছুন।\"}]"], ["links", "[{\"title\":\"সাপোর্ট\",\"url\":\"https://t.me/...\"}]"]];
-function fzId(p){ return "fzn_"+p.replace(/\./g,"_"); }
-function fzGet(o,p){ return p.split(".").reduce(function(a,k){ return a==null?a:a[k]; },o); }
-function fzSet(o,p,v){ var ks=p.split("."),c=o; for(var i=0;i<ks.length-1;i++){ c=c[ks[i]]=c[ks[i]]||{}; } c[ks[ks.length-1]]=v; }
-function fzFill(){ db.ref("config/features2").once("value").then(function(s){ var f=s.val()||{}, n=f.n||{};
-  var set=function(id,v){ if(v!=null&&$(id)) $(id).value=v; };
-  var bx=f.box||{},mn=f.mine||{},ms=f.mission||{},gs=f.guess||{};
-  set("fz_boxMin",bx.min!=null?bx.min:0.5); set("fz_boxMax",bx.max!=null?bx.max:3);
-  set("fz_mineHours",mn.hours!=null?mn.hours:4); set("fz_mineReward",mn.reward!=null?mn.reward:0.3);
-  set("fz_missionTarget",ms.target!=null?ms.target:3); set("fz_missionReward",ms.reward!=null?ms.reward:2);
-  set("fz_guessWin",gs.win!=null?gs.win:5); set("fz_guessConsol",gs.consol!=null?gs.consol:0.2);
-  set("fz_cal",Array.isArray(f.cal)?f.cal.join(","):"0.5,0.5,1,1,1.5,2,5");
-  set("fz_vip",JSON.stringify(Array.isArray(f.vip)?f.vip:[{name:"Bronze",refs:0,mult:1},{name:"Silver",refs:5,mult:1.1},{name:"Gold",refs:15,mult:1.25},{name:"Diamond",refs:40,mult:1.5}]));
-  set("fz_ach",JSON.stringify(Array.isArray(f.ach)?f.ach:[{id:"a1",title:"৫টি টাস্ক সম্পন্ন",type:"tasks",target:5,reward:2},{id:"a2",title:"১০ জন রেফার",type:"refs",target:10,reward:10},{id:"a3",title:"মোট আয় ১০০",type:"earned",target:100,reward:10},{id:"a4",title:"৫০ জন রেফার",type:"refs",target:50,reward:50}]));
-  set("fz_offers",JSON.stringify(Array.isArray(f.offers)?f.offers:[{title:"স্বাগতম!",body:"প্রতিদিন রিওয়ার্ড জোনে ঢুকে ফ্রি বোনাস নিন।"}]));
-  FZ_NUMS.forEach(function(x){ var v=fzGet(n,x[0]); set(fzId(x[0]),v!=null?v:x[1]); });
-  set("fzn_wheel_prizes",(n.wheel&&Array.isArray(n.wheel.prizes)?n.wheel.prizes:[0.1,0.2,0.5,1,2,5]).join(","));
-  FZ_JSONS.forEach(function(x){ var v=n[x[0]]; if(Array.isArray(v)) set(fzId(x[0]),JSON.stringify(v)); else if(x[0]!=="links") set(fzId(x[0]),x[1]); });
-  var fl=n.flash||{}; set("fz_flTitle",fl.title||""); set("fz_flReward",fl.reward||0);
-  fzFlashState(fl);
-  FZ_KEYS.forEach(function(k){ if($("fz_on_"+k)) $("fz_on_"+k).checked=!(f.off&&f.off[k]); }); }).catch(function(){}); }
-function fzFlashState(fl){ var el=$("fz_flState"); if(!el) return; fl=fl||{};
-  if(fl.id&&num(fl.until)>Date.now()) el.textContent="চলছে: "+(fl.title||"ফ্ল্যাশ ড্রপ")+" · ৳"+fl.reward+" · শেষ হবে "+new Date(num(fl.until)).toLocaleString();
-  else el.textContent="এখন কোনো ফ্ল্যাশ ড্রপ চালু নেই"; }
-async function startFlash(){
-  var title=($("fz_flTitle").value||"").trim()||"ফ্ল্যাশ ড্রপ", rw=num($("fz_flReward").value,0), hrs=Math.max(0.1,num($("fz_flHours").value,2));
-  if(rw<=0) return toast("বোনাসের পরিমাণ দিন","err");
-  var fl={id:String(Date.now()),title:title,reward:rw,until:Date.now()+hrs*3600000};
-  busy(true); try{ await db.ref("config/features2/n/flash").set(fl); busy(false); toast("ফ্ল্যাশ ড্রপ চালু হয়েছে","ok"); fzFlashState(fl); }catch(e){ busy(false); toast("ব্যর্থ","err"); } }
-async function stopFlash(){ busy(true); try{ await db.ref("config/features2/n/flash").set({id:"",title:"",reward:0,until:0}); busy(false); toast("ফ্ল্যাশ ড্রপ বন্ধ","ok"); fzFlashState({}); }catch(e){ busy(false); toast("ব্যর্থ","err"); } }
-async function saveFz(){
-  var u={box:{min:num($("fz_boxMin").value,0.5),max:num($("fz_boxMax").value,3)},
-    mine:{hours:Math.max(0.5,num($("fz_mineHours").value,4)),reward:num($("fz_mineReward").value,0.3)},
-    mission:{target:Math.max(1,num($("fz_missionTarget").value,3)),reward:num($("fz_missionReward").value,2)},
-    guess:{win:num($("fz_guessWin").value,5),consol:num($("fz_guessConsol").value,0.2)}};
-  if(u.box.max<u.box.min) return toast("বক্স সর্বোচ্চ কম হতে পারে না","err");
-  var cal=($("fz_cal").value||"").split(",").map(function(x){return num(x.trim(),NaN);}).filter(function(x){return !isNaN(x)});
-  if(!cal.length) return toast("৭ দিনের রিওয়ার্ড ঠিক নেই","err"); u.cal=cal;
-  try{ u.vip=JSON.parse($("fz_vip").value||"[]"); u.ach=JSON.parse($("fz_ach").value||"[]"); u.offers=JSON.parse($("fz_offers").value||"[]");
-    if(!Array.isArray(u.vip)||!u.vip.length||!Array.isArray(u.ach)||!Array.isArray(u.offers)) throw 1;
-    u.ach.forEach(function(a){ if(!a.id) throw 1; }); }catch(e){ return toast("পুরনো ফিচারের JSON ঠিক নেই","err"); }
-  var n={}; FZ_NUMS.forEach(function(x){ fzSet(n,x[0],num($(fzId(x[0])).value,x[1])); });
-  var pr=($("fzn_wheel_prizes").value||"").split(",").map(function(x){return num(x.trim(),NaN);}).filter(function(x){return !isNaN(x)&&x>0});
-  if(!pr.length) return toast("হুইলের পুরস্কার ঠিক নেই","err"); n.wheel=n.wheel||{}; n.wheel.prizes=pr;
-  if(n.weekly.max<n.weekly.min||n.scratch.max<n.scratch.min) return toast("সর্বোচ্চ কম হতে পারে না","err");
-  try{ FZ_JSONS.forEach(function(x){ var t=($(fzId(x[0])).value||"").trim(); if(!t){ if(x[0]==="links") return; throw 1; } var a=JSON.parse(t); if(!Array.isArray(a)) throw 1; n[x[0]]=a; }); }
-  catch(e){ return toast("নতুন ফিচারের JSON ঠিক নেই","err"); }
-  var off={}; FZ_KEYS.forEach(function(k){ if($("fz_on_"+k)&&!$("fz_on_"+k).checked) off[k]=true; });
-  var up={box:u.box,mine:u.mine,mission:u.mission,guess:u.guess,cal:u.cal,vip:u.vip,ach:u.ach,offers:u.offers,off:off};
-  Object.keys(n).forEach(function(k){ up["n/"+k]=n[k]; });
+var FX_KEYS=['daily', 'spin', 'promo', 'streak', 'level', 'mile', 'notif', 'report', 'theme', 'plan'];
+function fxFill(){ db.ref("config/features").once("value").then(function(s){ var f=s.val()||{};
+  ["daily","streak","spinMin","spinMax"].forEach(function(k){ if(f[k]!=null) $("fx_"+k).value=f[k]; });
+  if(f.plans) $("fx_plans").value=JSON.stringify(f.plans); if(f.miles) $("fx_miles").value=JSON.stringify(f.miles);
+  FX_KEYS.forEach(function(k){ $("fx_on_"+k).checked=!(f.off&&f.off[k]); }); }).catch(function(){}); }
+async function saveFx(){
+  var f={daily:num($("fx_daily").value,1),streak:num($("fx_streak").value,5),spinMin:num($("fx_spinMin").value,0.5),spinMax:num($("fx_spinMax").value,5),off:{}};
+  if(f.spinMax<f.spinMin) return toast("স্পিন সর্বোচ্চ কম হতে পারে না","err");
+  try{ if($("fx_plans").value.trim()) f.plans=JSON.parse($("fx_plans").value); if($("fx_miles").value.trim()) f.miles=JSON.parse($("fx_miles").value);
+    if((f.plans&&!Array.isArray(f.plans))||(f.miles&&!Array.isArray(f.miles))) throw 1; }catch(e){ return toast("JSON ঠিক নেই","err"); }
+  FX_KEYS.forEach(function(k){ if(!$("fx_on_"+k).checked) f.off[k]=true; });
   busy(true);
-  try{ await db.ref("config/features2").update(up); busy(false); toast("রিওয়ার্ড জোন সেভ হয়েছে","ok"); }catch(e){ busy(false); toast("সেভ ব্যর্থ","err"); }
+  try{ await db.ref("config/features").set(f); busy(false); toast("ফিচার সেটিং সেভ হয়েছে","ok"); }catch(e){ busy(false); toast("সেভ ব্যর্থ","err"); }
 }
-window.addEventListener("load",function(){ setTimeout(fzFill,1200); });
+window.addEventListener("load",function(){ setTimeout(fxFill,1200); });
+</script>
+<script>db.ref("config/mjQuiz").once("value").then(function(s){var q=s.val();if(q){$("c_mjR").value=q.reward;$("c_mjL").value=q.limit}}).catch(function(){});</script>
+<script>
+function mjRestart(){confirmDanger("টাস্ক নতুন করে চালু","সবাই আবার টাস্ক করতে পারবে। ব্যালেন্স, রেফার, টাস্ক ও চ্যানেল বদলাবে না।","RESTART",async function(){
+  var users=(await db.ref("users").once("value")).val()||{},p={taskCounts:null};
+  Object.keys(users).forEach(function(id){
+    p["users/"+id+"/tasks"]=null;
+    var m=users[id].microSubs||{};
+    Object.keys(m).forEach(function(t){if(m[t]&&m[t].status!=="pending")p["users/"+id+"/microSubs/"+t]=null});
+  });
+  await db.ref().update(p);toast("টাস্ক নতুন করে চালু হয়েছে","ok");
+});}
+</script>
+<script>
+async function mjTop(){
+  var box=$("mjTopList");box.textContent="লোড হচ্ছে...";
+  var all=(await db.ref("users").once("value")).val()||{};
+  var list=Object.keys(all).sort(function(a,b){return (+all[b].balance||0)-(+all[a].balance||0)}).slice(0,50);
+  box.textContent="";
+  list.forEach(function(id,i){
+    var u=all[id],row=document.createElement("div"),t=document.createElement("span");
+    row.style.cssText="display:flex;gap:6px;align-items:center;margin-top:8px";t.style.flex="1";
+    t.textContent=(i+1)+". "+(u.name||id)+" ("+id+") — ৳"+(+u.balance||0).toFixed(2);
+    row.appendChild(t);
+    [["＋",1],["－",-1]].forEach(function(x){
+      var b=document.createElement("button");b.textContent=x[0];b.style.cssText="width:40px;height:36px";
+      b.onclick=function(){mjAdjust(id,x[1])};row.appendChild(b);
+    });
+    box.appendChild(row);
+  });
+}
+async function mjAdjust(id,sign){
+  var v=parseFloat(prompt(sign>0?"কত টাকা বাড়াবেন?":"কত টাকা কমাবেন?"));
+  if(!(v>0))return;
+  var why=prompt("কারণ লিখুন (ইউজার হিস্টোরিতে দেখবে)");
+  if(!why)return;
+  var diff=0;
+  var r=await db.ref("users/"+id+"/balance").transaction(function(c){
+    var old=+c||0,n=Math.max(0,Math.round((old+sign*v)*10000)/10000);diff=n-old;return n});
+  if(!r.committed)return toast("ব্যর্থ","err");
+  await db.ref("users/"+id+"/history").push({type:"task",note:"অ্যাডমিন: "+why,amount:diff,status:"done",time:Date.now()});
+  toast("ব্যালেন্স আপডেট হয়েছে","ok");mjTop();
+}
 </script>
 </body>
 </html>

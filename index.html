@@ -1185,6 +1185,30 @@ body[data-hoff~="withdraw"] [data-h="withdraw"],body[data-hoff~="lb"] [data-h="l
 .wcard .primary:not(.grey):not(.green){background:linear-gradient(135deg,#FDE047,#F59E0B 55%,#EA580C)!important;color:#3b1d00!important;font-weight:700;box-shadow:0 12px 26px rgba(245,158,11,.45)!important;animation:vGlow 2.4s ease-in-out infinite}
 .wcard .primary.green{background:linear-gradient(135deg,#34D399,#059669)!important;color:#fff!important;box-shadow:0 12px 26px rgba(16,185,129,.45)!important}
 </style>
+<style id="adpro">
+#adCard.adcard{position:relative;overflow:hidden;padding:16px 15px 14px!important;border-radius:24px!important;color:#fff;
+ background:radial-gradient(120% 90% at 0% 0%,rgba(168,85,247,.45),transparent 60%),radial-gradient(110% 90% at 100% 100%,rgba(251,191,36,.28),transparent 60%),linear-gradient(160deg,#1c0f3a,#0a0618)!important;
+ border:1px solid rgba(251,191,36,.6)!important;box-shadow:0 20px 46px rgba(88,28,135,.55),0 0 0 1px rgba(251,191,36,.12),inset 0 0 40px rgba(251,191,36,.06)!important}
+#adCard.adcard::after{content:"";position:absolute;top:-50%;bottom:-50%;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);animation:pxsheen 5s ease-in-out infinite;pointer-events:none}
+#adCard .adhead{display:flex;align-items:center;gap:11px;position:relative;z-index:2;margin-bottom:12px}
+#adCard .adico{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;flex-shrink:0;color:#3b1d00!important;
+ background:linear-gradient(135deg,#FDE047,#F59E0B 60%,#EA580C)!important;box-shadow:0 0 22px rgba(251,191,36,.6)}
+#adCard .adtx{flex:1;min-width:0}
+#adCard .at{font-size:15px;font-weight:700;color:#FFF7C2!important;line-height:1.25}
+#adCard .as{font-size:11px;color:#D8C8F5!important;margin-top:2px}
+#adCard .adrw{text-align:center;padding:6px 11px;border-radius:14px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.5);flex-shrink:0}
+#adCard .adrw small{display:block;font-size:9px;font-weight:600;letter-spacing:.5px;color:#FDE68A}
+#adCard .adrw b{font:700 15px 'Space Grotesk',sans-serif;color:#FFF7C2}
+#adCard .adbtn{position:relative;z-index:2;overflow:hidden;width:100%;padding:14px!important;border-radius:16px!important;font-size:15px!important;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;
+ background:linear-gradient(110deg,#FDE047,#F59E0B,#EA580C,#F59E0B,#FDE047)!important;background-size:250% 100%!important;color:#3b1d00!important;border:0!important;
+ box-shadow:0 12px 28px rgba(245,158,11,.5)!important;animation:vGold 3.5s linear infinite,vGlow 2.4s ease-in-out infinite}
+#adCard .adbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);animation:pxsheen 3s ease-in-out infinite}
+#adCard .adbtn:disabled{filter:grayscale(.45);animation:none;opacity:.85}
+#adCard .adprog{position:relative;z-index:2;margin-top:12px;padding:0!important;background:none!important;border:0!important}
+#adCard .adprog .pl{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#D8C8F5!important;margin-bottom:6px}
+#adCard .adprog .pb{height:7px;border-radius:7px;background:rgba(255,255,255,.12)!important;overflow:hidden}
+#adCard .adprog .pf{height:100%;border-radius:7px;background:linear-gradient(90deg,#FDE047,#F59E0B,#EC4899)!important}
+</style>
 </head>
 <body data-theme="dark">
 
@@ -1355,6 +1379,10 @@ new MutationObserver(function(){
 
   <!-- HOME -->
   <section class="page on" id="page-home">
+<div id="mjBan"></div>
+<div class="mjCard"><b>👑 আর্নিং সার্ভিসেস</b><div id="mjGrid"><button onclick="mjQuiz()"><i style="background:#FFF0D0">🧮</i><span>ম্যাথ কুইজ</span></button><button onclick="goPage('tasks')"><i style="background:#DDF0FF">✈️</i><span>টেলিগ্রাম</span></button><button onclick="mjHub('wheel')"><i style="background:#DFF7E8">🎡</i><span>লাকি স্পিন</span></button><button onclick="mjAd()"><i style="background:#FFE1E1">▶️</i><span>ভিডিও</span></button><button onclick="goPage('tasks')"><i style="background:#EDE3FF">🌐</i><span>ওয়েব সার্ফ</span></button><button onclick="mjHub('scratch')"><i style="background:#D9F7F1">🎫</i><span>স্ক্র্যাচ</span></button><button onclick="goPage('team')"><i style="background:#FFE9D6">👥</i><span>ইনভাইট</span></button><button onclick="goPage('leader')"><i style="background:#E9EDF5">🏆</i><span>লিডারবোর্ড</span></button></div></div>
+<button class="mjCard" onclick="mjHub('cal')">🎁 <b>৭ দিনের ডেইলি রিওয়ার্ড</b> ›</button>
+
     <div class="balcard">
       <div class="baltop">
         <span class="lbl">আপনার ব্যালেন্স</span>
@@ -1370,15 +1398,16 @@ new MutationObserver(function(){
 
     <div class="adcard" id="adCard">
       <div class="adhead">
-        <div class="adico"><i class="fa-solid fa-play"></i></div>
+        <div class="adico"><i class="fa-solid fa-circle-play"></i></div>
         <div class="adtx">
-          <div class="at">📺 অ্যাড দেখুন, সাথে সাথে আয় করুন</div>
-          <div class="as">১৫ সেকেন্ডের অ্যাড দেখলেই <b id="adRewardTxt">৳0.00</b> বোনাস</div>
+          <div class="at">অ্যাড দেখুন, আয় করুন</div>
+          <div class="as">১৫ সেকেন্ডের ভিডিও অ্যাড · সাথে সাথে বোনাস</div>
         </div>
+        <div class="adrw"><small>বোনাস</small><b id="adRewardTxt">৳0.00</b></div>
       </div>
       <button class="adbtn" id="adBtn"><i class="fa-solid fa-play"></i> <span id="adBtnTxt">অ্যাড দেখুন</span></button>
       <div class="adprog">
-        <div class="pl"><span>আজকের বিজ্ঞাপন লিমিট</span><span id="adProgTxt">0/10</span></div>
+        <div class="pl"><span>আজকের লিমিট</span><span id="adProgTxt">0/10</span></div>
         <div class="pb"><div class="pf" id="adProgFill" style="width:0%"></div></div>
       </div>
     </div>
@@ -1682,7 +1711,7 @@ const DEF = {
   warnText: "সকল পেমেন্ট ম্যানুয়ালি যাচাই করে পাঠানো হয়। প্রতারণা করলে অ্যাকাউন্ট ব্লক করা হবে।",
   withdrawRequire: { enabled: false, minTasks: 0, taskIds: [] },
   tasks: [], uploadImage: "",
-  gigaId: "", adReward: 0.5, dailyAdLimit: 10
+  gigaId: "", adBackup: "", adReward: 0.5, dailyAdLimit: 10
 };
 
 let CFG = Object.assign({}, DEF);
@@ -3884,10 +3913,16 @@ $("adBtn").addEventListener("click", () => {
 
   gigaBusy = true;
   $("adBtn").disabled = true;
-  $("adBtnTxt").textContent = "অ্যাড চলছে…";
+  $("adBtnTxt").textContent = "অ্যাড লোড হচ্ছে…";
   haptic("light");
-  Promise.resolve(window.showGiga())
+  const attempt = (n) => Promise.resolve(window.showGiga()).catch(e => {
+    if (n >= 2) throw e;
+    $("adBtnTxt").textContent = "আবার চেষ্টা হচ্ছে…";
+    return new Promise(r => setTimeout(r, 1500)).then(() => attempt(n + 1));
+  });
+  attempt(0)
     .then(() => payAd())
+    .then(() => { gigaBusy = false; renderAd(); })
     .catch(e => {
       let why = "";
       try {
@@ -3895,10 +3930,31 @@ $("adBtn").addEventListener("click", () => {
       } catch (_) {}
       why = String(why || "").replace(/\s+/g, " ").slice(0, 70);
       try { console.log("GigaPub error:", e); } catch (_) {}
-      toast("অ্যাড সম্পন্ন হয়নি" + (why && why !== "{}" ? " · " + why : " · অ্যাড পাওয়া যায়নি"), "err");
-    })
-    .finally(() => { gigaBusy = false; renderAd(); });
+      const bk = String(CFG.adBackup || "").trim();
+      if (bk) { backupAd(bk); return; }
+      toast("এই মুহূর্তে অ্যাড নেই, কিছুক্ষণ পর আবার চেষ্টা করুন" + (why ? " (" + why + ")" : ""), "err");
+      gigaBusy = false; renderAd();
+    });
 });
+
+/* ব্যাকআপ: GigaPub-এ অ্যাড না থাকলে অ্যাডমিনের দেওয়া লিংক + ১৫ সেকেন্ড অপেক্ষা */
+function backupAd(link) {
+  toast("ব্যাকআপ অ্যাড খুলছে — ১৫ সেকেন্ড অপেক্ষা করুন", "ok");
+  try { openLink(link); } catch (e) { window.open(link, "_blank"); }
+  let left = 15;
+  const btn = $("adBtn");
+  btn.disabled = true;
+  $("adBtnTxt").textContent = "অপেক্ষা করুন " + left + "s";
+  const t = setInterval(() => {
+    left--;
+    if (left <= 0) {
+      clearInterval(t);
+      payAd().finally(() => { gigaBusy = false; renderAd(); });
+      return;
+    }
+    $("adBtnTxt").textContent = "অপেক্ষা করুন " + left + "s";
+  }, 1000);
+}
 
 async function payAd() {
   if (!U) return;
@@ -4062,9 +4118,9 @@ if(b.tagName==="BUTTON"&&/primary|btn/.test(b.className)&&!/grey/.test(b.classNa
 </script>
 <script id="hubjs">
 (function(){
-var DEFX={off:{},box:{min:.5,max:3},mine:{hours:4,reward:.3},cal:[.5,.5,1,1,1.5,2,5],mission:{target:3,reward:2},guess:{win:5,consol:.2},
+var DEFX={off:{},box:{min:.1,max:1},mine:{hours:4,reward:.1},cal:[.1,.1,.2,.2,.3,.5,1],mission:{target:3,reward:.5},guess:{win:1,consol:.1},
  vip:[{name:"Bronze",refs:0,mult:1},{name:"Silver",refs:5,mult:1.1},{name:"Gold",refs:15,mult:1.25},{name:"Diamond",refs:40,mult:1.5}],
- ach:[{id:"a1",title:"৫টি টাস্ক সম্পন্ন",type:"tasks",target:5,reward:2},{id:"a2",title:"১০ জন রেফার",type:"refs",target:10,reward:10},{id:"a3",title:"মোট আয় ১০০",type:"earned",target:100,reward:10},{id:"a4",title:"৫০ জন রেফার",type:"refs",target:50,reward:50}],
+ ach:[{id:"a1",title:"৫টি টাস্ক সম্পন্ন",type:"tasks",target:5,reward:1},{id:"a2",title:"২০টি টাস্ক সম্পন্ন",type:"tasks",target:20,reward:3},{id:"a3",title:"মোট আয় ১০০",type:"earned",target:100,reward:3},{id:"a4",title:"মোট আয় ৫০০",type:"earned",target:500,reward:10}],
  offers:[{title:"স্বাগতম!",body:"প্রতিদিন রিওয়ার্ড জোনে ঢুকে ফ্রি বোনাস নিন।"}]};
 var FX=JSON.parse(JSON.stringify(DEFX));
 var KEYS=["box","mine","cal","mission","gift","ach","guess","dash","vip","offers"];
@@ -4173,15 +4229,15 @@ window.RZ={FX:FX,on:on,today:today,f2:f2,mult:mult,credit:credit,card:card,rnd:r
 <script id="hubjs2">
 (function(){
 var R=window.RZ;if(!R)return;
-var DEFN={welcome:{reward:10},
+var DEFN={welcome:{reward:2},
  refMile:[{at:10,reward:5},{at:20,reward:30},{at:50,reward:100},{at:200,reward:500}],
- taskMile:[{at:10,reward:3},{at:30,reward:10},{at:100,reward:40}],
- earnMile:[{at:100,reward:5},{at:500,reward:20},{at:1000,reward:50}],
- login:[{at:7,reward:3},{at:15,reward:8},{at:25,reward:20}],
- win:{morning:{from:5,to:12,reward:.5},noon:{from:12,to:17,reward:.5},night:{from:20,to:24,reward:.5}},
- adm:{target:5,reward:2},friday:{reward:3},weekly:{min:2,max:10},scratch:{min:.3,max:2},
- wheel:{prizes:[.1,.2,.5,1,2,5]},hilo:{win:2,consol:.2},coin:{win:2,consol:.2},
- flash:{id:"",title:"",reward:0,until:0},happy:{from:20,to:22,mult:2},profile:{reward:2},
+ taskMile:[{at:10,reward:1},{at:30,reward:3},{at:100,reward:10}],
+ earnMile:[{at:100,reward:2},{at:500,reward:8},{at:1000,reward:20}],
+ login:[{at:7,reward:1},{at:15,reward:3},{at:25,reward:8}],
+ win:{morning:{from:5,to:12,reward:.2},noon:{from:12,to:17,reward:.2},night:{from:20,to:24,reward:.2}},
+ adm:{target:5,reward:.5},friday:{reward:1},weekly:{min:.5,max:2},scratch:{min:.1,max:1},
+ wheel:{prizes:[.05,.1,.2,.5,1,2]},hilo:{win:1,consol:.1},coin:{win:1,consol:.1},
+ flash:{id:"",title:"",reward:0,until:0},happy:{from:20,to:22,mult:1.5},profile:{reward:1},
  guide:[{q:"কীভাবে টাকা তুলব?",a:"ওয়ালেট পেজে গিয়ে মেথড ও পরিমাণ বাছুন, তারপর অ্যাকাউন্ট দিয়ে সাবমিট করুন।"},{q:"রেফার করলে কী পাব?",a:"প্রতি সফল রেফারে বোনাস, আর মাইলস্টোনে বড় পুরস্কার।"}],
  links:null};
 var N=JSON.parse(JSON.stringify(DEFN)),doing=false,loaded=false,st={},shown=false;
@@ -4208,7 +4264,7 @@ function render2(){
  if(st.rec!==td&&!(f.days&&f.days[mk]&&f.days[mk][td.slice(8)])){st.rec=td;db.ref("users/"+UID+"/fx/c/days/"+mk+"/"+td.slice(8)).set(true).catch(function(){})}
  /* 1 ওয়েলকাম */
  if(on("welcome")){var wd=!!f.welcome;tile("welcome","hand-holding-dollar","ওয়েলকাম",!wd);
-  cards+=card("x-welcome","#10B981","#F59E0B","hand-holding-dollar","ওয়েলকাম বোনাস","নতুন সদস্যদের একবারের উপহার · "+money(N.welcome.reward),btn("x_welcome",wd?"নেওয়া হয়েছে":"বোনাস নিন",wd),wd?"":"NEW")}
+  cards+=card("x-welcome","#10B981","#F59E0B","hand-holding-dollar","ওয়েলকাম বোনাস","নতুন সদস্যদের সাইন-আপ বোনাস · "+money(N.welcome.reward),btn("x_welcome",wd?"নেওয়া হয়েছে":"বোনাস নিন",wd),wd?"":"NEW")}
  /* 2-5 টায়ার */
  function tiers(key,ic,c1,c2,title,desc,list,val,unit,scope){if(!on(key))return;
   var cl=(f.t&&f.t[key])||{};if(scope)cl=cl[scope]||{};var rows="",rd=0;
@@ -4312,6 +4368,118 @@ function popup(){if(shown||!loaded||typeof U==="undefined"||!U||!R.on("welcome")
  document.body.appendChild(d);document.getElementById("x_ps").onclick=function(){d.remove()};
  document.getElementById("x_pw").onclick=async function(){this.disabled=true;var ok=await claim("welcome",yes(),num(N.welcome.reward),"ওয়েলকাম বোনাস","ওয়েলকাম বোনাস +"+money(num(N.welcome.reward)));if(ok||f3().welcome)d.remove();else this.disabled=false}}
 setInterval(popup,1500);
+})();
+</script>
+<style>
+#mjGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+#mjGrid button{border:1px solid rgba(128,128,128,.25);background:rgba(128,128,128,.08);color:inherit;border-radius:14px;padding:10px 2px;font-size:22px}
+#mjGrid span{display:block;font-size:11px;margin-top:4px}
+#mjPop{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px}
+#mjPop>div{background:#fff;color:#111;border-radius:18px;padding:20px;width:100%;max-width:340px;text-align:center}
+#mjPop button{width:100%;margin-top:8px;padding:12px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-size:16px}
+#mjPop button.x{background:#e5e7eb;color:#111}
+</style>
+<script>
+function mjPop(h){mjClose();var d=document.createElement("div");d.id="mjPop";d.innerHTML="<div>"+h+"</div>";document.body.appendChild(d)}
+function mjClose(){var d=document.getElementById("mjPop");if(d)d.remove()}
+function mjHub(k){goPage("hub");setTimeout(function(){var e=document.getElementById("x-"+k);if(e)e.scrollIntoView({behavior:"smooth"})},300)}
+async function mjQuiz(){
+  if(!U)return;
+  var c=Object.assign({reward:0.5,limit:5},CFG.mjQuiz||{}),day=dayKey();
+  var s=(await db.ref("users/"+UID+"/mjq").once("value")).val()||{};
+  var n=s.day===day?s.n:0;
+  if(n>=c.limit)return toast("আজকের কুইজ শেষ, কাল আবার আসুন","err");
+  var a=10+Math.floor(Math.random()*50),b=1+Math.floor(Math.random()*9),ans=a+b;
+  var o=[ans,ans+1,ans-2,ans+10].sort(function(){return Math.random()-.5});
+  mjPop("<p>কুইজ "+(n+1)+"/"+c.limit+" · পুরস্কার "+sym()+c.reward+"</p><h2>"+a+" + "+b+" = ?</h2>"+o.map(function(v){return "<button data-v='"+v+"'>"+v+"</button>"}).join("")+"<button class='x' onclick='mjClose()'>বন্ধ</button>");
+  document.querySelectorAll("#mjPop [data-v]").forEach(function(btn){btn.onclick=async function(){
+    var ok=+btn.dataset.v===ans;mjClose();
+    var r=await db.ref("users/"+UID+"/mjq").transaction(function(q){
+      var m=q&&q.day===day?q.n:0;return m>=c.limit?undefined:{day:day,n:m+1}});
+    if(!r.committed)return;
+    if(!ok)return toast("ভুল উত্তর","err");
+    var w=+c.reward;
+    await db.ref("users/"+UID).transaction(function(u){if(!u)return u;u.balance=Math.round((+u.balance||0)*1e4+w*1e4)/1e4;u.totalEarned=Math.round((+u.totalEarned||0)*1e4+w*1e4)/1e4;return u});
+    await db.ref("users/"+UID+"/history").push({type:"task",note:"ম্যাথ কুইজ",amount:w,status:"done",time:Date.now()});
+    toast("সঠিক! "+sym()+w+" যোগ হয়েছে","ok");
+  }});
+}
+(function(){
+  var steps=["স্বাগতম! নিচের আর্নিং সার্ভিসেস থেকে কাজ শুরু করুন।","টাস্ক, কুইজ, স্পিন ও ডেইলি বোনাস থেকে আয় করুন।","রেফার পেজ থেকে আপনার লিংক বন্ধুদের পাঠান।","ওয়ালেট পেজ থেকে বিকাশ বা নগদে টাকা তুলুন।"],i=0;
+  function seen(){try{return localStorage.getItem("mjTour")}catch(e){return 1}}
+  function show(){
+    mjPop("<p>"+steps[i]+"</p><button id='mjN'>"+(i<steps.length-1?"পরের ধাপ":"শুরু করি")+"</button>");
+    document.getElementById("mjN").onclick=function(){if(++i<steps.length)show();else{mjClose();try{localStorage.setItem("mjTour","1")}catch(e){}}};
+  }
+  if(seen())return;
+  var t=setInterval(function(){var a=document.getElementById("app");
+    if(a&&!a.classList.contains("hide")&&!document.querySelector(".rz-pop")){clearInterval(t);show()}},2000);
+})();
+</script>
+<style id="mjGreen">
+html[data-theme]{--bg:#F0FBF4;--ink:#10261A;--muted:#4F6B5A;--dim:#7E9787;--card-a:#fff;--card-b:#fff;--tile-a:#fff;--tile-b:#fff;--stroke:rgba(22,163,74,.18);--soft:#F3FCF6;--shadow:0 8px 22px rgba(22,101,52,.10);--input-bg:#F6FDF8;--nav-bg:#fff;--sheet-a:#fff;--sheet-b:#fff;--track:#DDF3E4;--grid-line:transparent;--cyan:#16A34A;--violet:#22C55E;--green:#16A34A;--gold:#D99A06;--gold2:#FDE68A;--gold3:#B45309;--vip:linear-gradient(135deg,#16A34A,#2FBF63);--vipglow:rgba(34,197,94,.3);--glow-a:transparent;--glow-b:transparent;--glow-c:transparent;--bal-grad:linear-gradient(150deg,#15803D,#2FBF63);--bal-stroke:rgba(255,255,255,.25)}
+.topbar{background:#2FBF63!important;color:#fff;border-radius:0 0 20px 20px}
+.topbar .bname,.topbar .bmeta{color:#fff!important;-webkit-text-fill-color:#fff}
+#themeBtn{display:none}
+.balcard,.balcard *{color:#fff}
+#boot{background:linear-gradient(#fff,#E8F9EE)!important}
+#boot *{color:#15803D!important;-webkit-text-fill-color:#15803D}
+#boot .bootglow,#boot .bootdust{display:none}
+.gsheet{background:#fff!important;color:#10261A}
+.nav{background:#fff!important;overflow:visible!important}
+.nav button.on{color:#16A34A!important}
+.nav button[data-page="home"] i{background:#22C55E;color:#fff;border-radius:50%;width:48px;height:48px;line-height:48px;margin-top:-24px;border:4px solid #fff;box-sizing:content-box}
+</style>
+<script>
+(function(){
+  var n=document.querySelector(".nav"),label={tasks:"কাজ",team:"রেফার",home:"হোম",wallet:"ওয়ালেট",profile:"প্রোফাইল"};
+  Object.keys(label).forEach(function(k){var b=n.querySelector('[data-page="'+k+'"]');if(!b)return;b.lastChild.textContent=label[k];n.appendChild(b)});
+  var old=renderWizard;
+  renderWizard=function(){
+    if(!(CFG.methods||[]).length)CFG.methods=[{name:"বিকাশ",placeholder:"01XXXXXXXXX",min:0},{name:"নগদ",placeholder:"01XXXXXXXXX",min:0}];
+    return old.apply(this,arguments);
+  };
+})();
+</script>
+<style>
+#page-home>.balcard,#page-home>.actgrid{display:none}
+.mjCard{display:block;width:100%;background:#fff;color:#10261A;border:1px solid #DDF3E4;border-radius:20px;padding:14px;margin:0 0 14px;box-shadow:0 8px 22px rgba(22,101,52,.1);text-align:left}
+#mjGrid{margin:12px 0 0}
+#mjGrid button{border:0;background:none;padding:4px 0}
+#mjGrid i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:auto;border-radius:16px;font-style:normal}
+#mjBan{aspect-ratio:2/1;border-radius:20px;margin:0 0 14px;background:linear-gradient(135deg,#14532D,#22C55E);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:700;padding:16px;border:3px solid #86EFAC}
+#mjPill{background:#fff;color:#16A34A;border:0;border-radius:20px;padding:4px 12px;font-weight:700}
+#mjBot{position:fixed;right:10px;bottom:150px;z-index:9000;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:#15803D;font-size:30px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#mjLog{height:220px;overflow-y:auto;text-align:left;font-size:14px}
+#mjPop input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:10px}
+</style>
+<script>
+function mjAd(){var b=document.getElementById("adBtn");b.scrollIntoView({behavior:"smooth",block:"center"});b.click()}
+function mjAnswer(q){
+  q=q.toLowerCase();var m=(CFG.methods||[]).map(function(x){return x.name}).join(", ")||"বিকাশ, নগদ";
+  if(/উত্তোলন|উইথড্র|তুল|withdraw|বিকাশ|নগদ/.test(q))return "সর্বনিম্ন উত্তোলন "+sym()+(+CFG.minWithdraw||0)+"। মাধ্যম: "+m+"। ওয়ালেট পেজ থেকে রিকোয়েস্ট দিন, অ্যাডমিন যাচাই করে পাঠাবে।";
+  if(/রেফার|refer|ইনভাইট/.test(q))return "প্রতি সফল রেফারে "+sym()+(+CFG.refReward||0)+"। রেফার পেজ থেকে লিংক শেয়ার করুন।";
+  if(/ব্যালেন্স|balance|টাকা কত/.test(q))return "আপনার ব্যালেন্স "+sym()+(+(U&&U.balance)||0).toFixed(2);
+  if(/বোনাস|bonus/.test(q))return "হোমের ডেইলি রিওয়ার্ড, স্পিন ও স্ক্র্যাচ থেকে বোনাস নিতে পারেন।";
+  if(/কাজ|টাস্ক|task|আয়/.test(q))return "নিচের কাজ মেনুতে গিয়ে টাস্ক সম্পন্ন করুন।";
+  return "উত্তোলন, বোনাস, রেফার, ব্যালেন্স বা কাজ নিয়ে লিখুন। অন্য সমস্যায় সাপোর্টে যোগাযোগ করুন।";
+}
+function mjSay(q){var l=document.getElementById("mjLog");[["আপনি",q],["সহায়ক",mjAnswer(q)]].forEach(function(r){var p=document.createElement("p");p.textContent=r[0]+": "+r[1];l.appendChild(p)});l.scrollTop=l.scrollHeight}
+function mjChat(){
+  mjPop("<b>🤖 হেল্প সহায়ক</b><div id='mjLog'></div><input id='mjQ' placeholder='প্রশ্ন লিখুন'><button id='mjS'>পাঠান</button><button class='x' onclick='openSupport()'>অ্যাডমিন সাপোর্ট</button><button class='x' onclick='openPayChannel()'>পেমেন্ট চ্যানেল</button><button class='x' onclick='mjClose()'>বন্ধ</button>");
+  document.getElementById("mjS").onclick=function(){var i=document.getElementById("mjQ");if(i.value.trim()){mjSay(i.value.trim());i.value=""}};
+}
+(function(){
+  var bot=document.createElement("button");bot.id="mjBot";bot.textContent="🤖";bot.onclick=mjChat;document.getElementById("app").appendChild(bot);
+  var old=renderAll;
+  renderAll=function(){old.apply(this,arguments);if(!U)return;
+    document.getElementById("appName").textContent=U.name||"User";
+    document.getElementById("userHandle").innerHTML="<button id='mjPill'>৳ ব্যালেন্স দেখুন</button>";
+    var p=document.getElementById("mjPill");p.onclick=function(){p.textContent=sym()+(+U.balance||0).toFixed(2);setTimeout(function(){p.textContent="৳ ব্যালেন্স দেখুন"},3000)};
+  };
+  var i=0;function ban(){var t=["ঘরে বসে ছোট কাজ করুন","প্রতি রেফারে "+sym()+(+CFG.refReward||0),"বিকাশ ও নগদে উত্তোলন"];document.getElementById("mjBan").textContent=t[i++%3]}
+  ban();setInterval(ban,3500);
+  var th=document.getElementById("themeBtn"),bell=th.cloneNode(false);bell.id="mjBell";bell.removeAttribute("onclick");bell.textContent="🔔";bell.onclick=function(){goPage("history")};th.after(bell);
 })();
 </script>
 </body>
