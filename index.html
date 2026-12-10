@@ -4476,7 +4476,7 @@ function mjChat(){
     document.getElementById("userHandle").innerHTML="<button id='mjPill'>৳ ব্যালেন্স দেখুন</button>";
     var p=document.getElementById("mjPill");p.onclick=function(){p.textContent=sym()+(+U.balance||0).toFixed(2);setTimeout(function(){p.textContent="৳ ব্যালেন্স দেখুন"},3000)};
   };
-  var i=0;function ban(){var t=["ঘরে বসে ছোট কাজ করুন","প্রতি রেফারে "+sym()+(+CFG.refReward||0),"বিকাশ ও নগদে উত্তোলন"];document.getElementById("mjBan").textContent=t[i++%3]}
+  var i=0;function ban(){var t=["ঘরে বসে ছোট কাজ করুন","প্রতি রেফারে "+sym()+(+CFG.refReward||0),"বিকাশ ও নগদে উত্তোলন"];var bb=document.getElementById("mjBan");if(bb.querySelector("img"))return;bb.textContent=t[i++%3]}
   ban();setInterval(ban,3500);
   var th=document.getElementById("themeBtn"),bell=th.cloneNode(false);bell.id="mjBell";bell.removeAttribute("onclick");bell.textContent="🔔";bell.onclick=function(){goPage("history")};th.after(bell);
 })();
@@ -4487,6 +4487,11 @@ function mjChat(){
 #boot .bootcore{background:#DCFCE7!important;box-shadow:0 12px 30px rgba(34,197,94,.3)!important}
 #boot .bootcore img,#mjGrid i img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 #mjBan img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+#mjBan{position:relative;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.mjDots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px}
+.mjDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}
+.mjDots i.on{width:22px;border-radius:6px;background:#fff}
+@keyframes mjFade{from{opacity:.2}to{opacity:1}}
 #mjBan.img{padding:0}
 .mjMis{background:linear-gradient(135deg,#22C55E,#15803D);color:#fff}
 </style>
@@ -4495,19 +4500,32 @@ function mjChat(){
   var art={},n=0,card=document.createElement("button");card.className="mjCard mjMis";card.onclick=function(){goPage("team")};
   document.getElementById("page-home").appendChild(card);
   function img(src){var i=document.createElement("img");i.src=src;i.alt="";return i}
-  function slide(){
+  var cur=0,sx=null,sy=0;
+  function blist(){var b=art.banners;if(b&&!Array.isArray(b))b=Object.keys(b).sort().map(function(k){return b[k]});return(b||[]).filter(Boolean)}
+  function slide(step){
     var r=+CFG.minRefWithdraw||0;card.textContent=r?"🎁 উত্তোলন করতে "+r+" জন রেফার লাগবে — রেফার করুন ›":"🎁 বন্ধুদের রেফার করে আয় করুন ›";
-    var l=(art.banners||[]).filter(Boolean),b=document.getElementById("mjBan");
+    var l=blist(),b=document.getElementById("mjBan");
     b.classList.toggle("img",!!l.length);
-    if(l.length)b.replaceChildren(img(l[n++%l.length]));
+    if(!l.length)return;
+    cur=(cur+(step||0)+l.length*10)%l.length;
+    var im=img(l[cur]);im.draggable=false;im.style.animation="mjFade .35s";
+    var dots=document.createElement("div");dots.className="mjDots";
+    if(l.length>1)l.forEach(function(_,i){var d=document.createElement("i");if(i===cur)d.className="on";dots.appendChild(d)});
+    b.replaceChildren(im,dots);
   }
+  (function(){var b=document.getElementById("mjBan");
+    b.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+    b.addEventListener("touchend",function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){slide(dx<0?1:-1);tick=Date.now()}},{passive:true});
+  })();
+  var tick=Date.now();
   db.ref("config/mjArt").on("value",function(s){
     art=s.val()||{};
     var core=document.querySelector("#boot .bootcore");if(art.logo&&core)core.replaceChildren(img(art.logo));
     document.querySelectorAll("#mjGrid i").forEach(function(el,i){var u=(art.icons||{})["i"+i];if(u)el.replaceChildren(img(u))});
     slide();
   });
-  setInterval(slide,3600);
+  setInterval(function(){if(Date.now()-tick>3300){slide(1);tick=Date.now()}},3600);
 })();
 </script>
 <style>
@@ -4655,6 +4673,7 @@ applyTheme("light");
 .ajh{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:#14532D;margin:6px 4px 12px}
 .ajh i{color:#22C55E}
 /* ব্যালেন্স পিল */
+#mjPill,#mjPill *{color:#15803D!important;-webkit-text-fill-color:#15803D!important}
 #mjPill{display:flex!important;align-items:center;gap:10px;background:#fff!important;color:#15803D!important;border-radius:30px!important;padding:6px 20px 6px 8px!important;font-weight:700;font-size:17px;box-shadow:0 4px 12px rgba(0,0,0,.14);border:0}
 #mjPill .ajci{width:34px;height:34px;border-radius:50%;background:#22C55E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
 /* রেফার ব্যানার */
@@ -4732,7 +4751,7 @@ applyTheme("light");
 .ajin input::placeholder{color:#8AA394}
 .ajq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
 .ajq button{border:2px solid #DDF3E4;background:#F6FDF8;color:#14532D;border-radius:18px;padding:14px 4px;font-weight:700;font-size:17px;font-family:inherit}
-.ajcash{width:100%;border:0;border-radius:22px;padding:20px;background:linear-gradient(180deg,#FFC21A,#F59E0B);color:#3B2A00;font-weight:700;font-size:21px;font-family:inherit;box-shadow:0 8px 20px rgba(245,158,11,.38)}
+.ajcash{width:100%;border:0;border-radius:14px;padding:12px;background:linear-gradient(180deg,#FFC21A,#F59E0B);color:#3B2A00;font-weight:700;font-size:15px;font-family:inherit;box-shadow:0 8px 20px rgba(245,158,11,.38)}
 .ajcash:disabled{opacity:.6}
 .ajhh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ajhh h3{display:flex;align-items:center;gap:10px;font-size:19px;color:#14532D}
@@ -4783,7 +4802,7 @@ applyTheme("light");
       h+='<div class="ajd'+(on?" on":"")+'">'+(on?'<span style="color:#16A34A">✓</span>':'<small>দিন '+bn(d)+'</small>')+'<div>'+sym()+bn(R[d-1])+'</div></div>'}
     h+='</div><p>'+(claimedNow?'আজকের চেক-ইন সম্পন্ন! রাত ১২:০০ টার পর নতুন দিন আনলক হবে।':'আজকের চেক-ইন সম্পন্ন! রাত ১২:০০ টার পর নতুন দিন আনলক হবে।')+'</p><button class="ajok" onclick="ajClose()">ঠিক আছে</button>';
     pop(h)}
-  async function dailyClaim(){
+  async function dailyClaim(auto){
     if(!U||!UID)return;
     var key=dayKey(),yest=dayOf(Date.now()-864e5),res={streak:0,amt:0,already:false},R=rewards();
     var tr;
@@ -4803,6 +4822,7 @@ applyTheme("light");
       try{await db.ref("users/"+UID+"/history").push({type:"bonus",note:"ডেইলি রিওয়ার্ড · দিন "+bn(res.streak),amount:res.amt,status:"done",time:Date.now()})}catch(e){}
       try{haptic("ok")}catch(e){}
     }
+    if(auto===true&&res.already)return;
     dailyModal(res.streak,!res.already,res.amt);
   }
   var dailyDone=false;window.ajDailyClaim=dailyClaim;
@@ -4810,7 +4830,7 @@ applyTheme("light");
     if(dailyDone)return;var a=g("app");
     if(!a||a.classList.contains("hide")||typeof U==="undefined"||!U)return;
     if(document.querySelector(".rz-pop,#mjPop,#ajPop"))return;
-    dailyDone=true;setTimeout(dailyClaim,1200);
+    dailyDone=true;setTimeout(function(){dailyClaim(true)},1200);
   },1500);
 
   /* ---------- রেফার পেজ ---------- */
@@ -5176,7 +5196,7 @@ applyTheme("light");
   /* ---------- জোড়া লাগানো ---------- */
   var oldHub=mjHub;
   mjHub=function(k){if(k==="wheel")return goPage("spin");if(k==="scratch")return goPage("scratch");return oldHub.apply(this,arguments)};
-  var bot=g("mjBot");if(bot)bot.onclick=function(){window.mjQuiz()};
+  var bot=g("mjBot");if(bot)bot.onclick=function(){mjChat()};
   var oldGo=goPage;
   goPage=function(name){oldGo.apply(this,arguments);if(name==="spin")renderSpin();if(name==="scratch")renderScr()};
   var oldAll=renderAll;
@@ -5446,5 +5466,25 @@ applyTheme("light");
 })();
 </script>
 
+<style id="refSizes">
+/* ছবির রেফারেন্স অনুযায়ী সাইজ */
+.nav{width:100%!important;max-width:none!important;bottom:0!important;border-radius:22px 22px 0 0!important;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))!important}
+.nav button{font-size:12px!important;gap:4px}
+.nav button i{font-size:20px!important}
+.nav button[data-page="home"] i{width:56px!important;height:56px!important;line-height:56px!important;margin-top:-32px!important;font-size:24px!important}
+.iconbtn{width:42px!important;height:42px!important;border-radius:50%!important;font-size:18px}
+#mjPill{font-size:16px!important;padding:5px 18px 5px 7px!important}
+#mjPill .ajci{width:32px!important;height:32px!important;font-size:17px!important}
+.ajcash{padding:13px!important;font-size:17px!important;border-radius:16px!important}
+.ajin{border-radius:16px!important;padding:0 14px!important}
+.ajin input{padding:12px 0!important;font-size:17px!important}
+.ajin>i,.ajin>b{font-size:22px!important}
+.ajq{gap:8px!important}
+.ajq button{padding:9px 4px!important;font-size:14px!important;border-radius:14px!important}
+.ajbal b{font-size:44px!important}
+.ajbox b{font-size:21px!important}
+.ajc{border-radius:24px!important}
+#mjBot{width:54px!important;height:54px!important;font-size:27px!important;bottom:108px!important}
+</style>
 </body>
 </html>

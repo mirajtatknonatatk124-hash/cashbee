@@ -2274,5 +2274,84 @@ async function mjAdjust(id,sign){
   d.querySelector("button").onclick=async function(){await db.ref("config/mjArt/video").set($("mjV").value.trim());toast("সেভ হয়েছে","ok")};
 })();
 </script>
+<script>
+/* ===== নতুন: ব্যানার স্লাইডার ম্যানেজার + অ্যাপের সব সেটিং ===== */
+(function(){
+  var anchor=document.querySelector('#v-set details:nth-of-type(1)');
+  var all=document.querySelectorAll('#v-set details'),after=null;
+  all.forEach(function(d){if(d.textContent.indexOf('নতুন ফিচার হাব')>-1&&!after)after=d});
+  var host=after||anchor;
+  function mk(icon,title,bodyHtml){
+    var d=document.createElement('details');
+    d.innerHTML='<summary><span class="ic"><i class="fa-solid '+icon+'"></i></span> '+title+' <i class="fa-solid fa-chevron-down ar"></i></summary><div class="body">'+bodyHtml+'</div>';
+    host.parentNode.insertBefore(d,host.nextSibling);return d}
+
+  /* ---------- ১) ব্যানার স্লাইডার ---------- */
+  var MAXB=5;
+  var bd=mk('fa-images','হোম ব্যানার স্লাইডার (সর্বোচ্চ '+MAXB+'টা)','<div class="hint">যতগুলো ছবি দেবেন ততগুলো হোমে স্লাইড হবে। ইউজার বাঁ/ডানে টানলে বদলাবে। সাইজ: ৬৬০×৩৫০।</div><div id="bnList"></div>');
+  var list=bd.querySelector('#bnList'),cur={};
+  function drawB(){
+    list.textContent='';
+    for(var i=0;i<MAXB;i++)(function(i){
+      var row=document.createElement('div');row.className='f';row.style.cssText='border:1px solid #DDF3E4;border-radius:12px;padding:8px;margin-top:8px';
+      var lab=document.createElement('label');lab.textContent='ব্যানার '+(i+1);row.appendChild(lab);
+      if(cur[i]){var im=document.createElement('img');im.src=cur[i];im.style.cssText='width:100%;max-height:90px;object-fit:cover;border-radius:10px;margin:6px 0;display:block';row.appendChild(im)}
+      var inp=document.createElement('input');inp.type='file';inp.accept='image/*';row.appendChild(inp);
+      inp.onchange=function(){var f=inp.files[0];if(!f)return;var img=new Image();
+        img.onload=async function(){var sc=Math.min(1,720/img.width),c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          try{await db.ref('config/mjArt/banners/'+i).set(c.toDataURL('image/webp',.8));toast('ব্যানার '+(i+1)+' সেভ হয়েছে','ok')}catch(e){toast('সেভ ব্যর্থ','err')}
+          URL.revokeObjectURL(img.src)};
+        img.src=URL.createObjectURL(f)};
+      if(cur[i]){var del=document.createElement('button');del.className='btn sm red';del.textContent='ডিলিট';del.style.marginTop='6px';
+        del.onclick=async function(){if(!confirm('ব্যানার '+(i+1)+' ডিলিট করবেন?'))return;
+          try{await db.ref('config/mjArt/banners/'+i).remove();toast('ডিলিট হয়েছে','ok')}catch(e){toast('ব্যর্থ','err')}};
+        row.appendChild(del)}
+      list.appendChild(row)})(i)}
+  db.ref('config/mjArt/banners').on('value',function(sn){var v=sn.val()||{};cur={};
+    Object.keys(v).forEach(function(k){if(v[k])cur[+k]=v[k]});drawB()});
+  /* পুরনো ৩টা ব্যানার ঘর সরানো (নতুন ম্যানেজার একই জায়গায় সেভ করে) */
+  setTimeout(function(){document.querySelectorAll('#v-set .f label').forEach(function(l){
+    if(/^ব্যানার [১২৩]$/.test(l.textContent.trim()))l.parentNode.remove()})},300);
+
+  /* ---------- ২) অ্যাপের সব সেটিং ---------- */
+  var G=[
+   ['🧮 ম্যাথ কুইজ',[['mathMin','সঠিক উত্তরে সর্বনিম্ন টাকা',1],['mathMax','সঠিক উত্তরে সর্বোচ্চ টাকা',3],['mathLimit','দৈনিক কুইজ লিমিট',5]]],
+   ['🎡 লাকি স্পিন',[['spinLimit','দৈনিক স্পিন লিমিট',2],['spinPrizes','প্রাইজ (কমা দিয়ে, কমপক্ষে ৩টা)','2,3,5,4,2,3','list']]],
+   ['🎟️ স্ক্র্যাচ কার্ড',[['scratchLimit','দৈনিক কার্ড লিমিট',3],['scratchMin','সর্বনিম্ন প্রাইজ',1],['scratchMax','সর্বোচ্চ প্রাইজ',4]]],
+   ['🎁 ৭ দিনের ডেইলি রিওয়ার্ড',[['dailyRewards','৭ দিনের টাকা (কমা দিয়ে, ঠিক ৭টা)','3,4,5,6,7,10,15','list7']]],
+   ['👥 রেফার',[['refGoal','রেফার মিশন (কয় জন)',20],['refGoalBonus','মিশন বোনাস',55],['refCommission','বন্ধুর কাজের কমিশন (%)',2],['refMinTasks','রেফার গণনার জন্য বন্ধুর মিন টাস্ক',5]]],
+   ['💸 উত্তোলন',[['withdrawFee','ফিক্সড চার্জ (ফাঁকা = ধাপের চার্জ)',''],['wdDailyLimit','দৈনিক উত্তোলন লিমিট (বার)',3],['wdMinAds','উত্তোলনে মিন অ্যাড',0],['usdRate','ডলার রেট (১$ = ? ৳)',120]]],
+   ['📺 অ্যাড (পপআপ / সুপার রিওয়ার্ড)',[['monetagZone','মনিট্যাগ জোন ID',''],['monetagReward','মনিট্যাগ রিওয়ার্ড',0.15],['monetagLimit','মনিট্যাগ দৈনিক লিমিট',20],['adsgramBlockId','অ্যাডসগ্রাম ব্লক ID',''],['adsgramReward','অ্যাডসগ্রাম রিওয়ার্ড',0.5],['adsgramLimit','অ্যাডসগ্রাম দৈনিক লিমিট',25],['gigaId','Giga ID',''],['adBackup','ব্যাকআপ অ্যাড লিংক','']]],
+   ['⚙️ অ্যাপ',[['miniAppName','মিনি অ্যাপ নাম (লিংকের জন্য)',''],['appRules','অ্যাপ ব্যবহারের নিয়মাবলী (প্রতি লাইনে একটা)','','text']]]
+  ];
+  var html='<div class="hint">এখানকার সব মান অ্যাপে সাথে সাথে কাজ করবে। ফাঁকা রাখলে অ্যাপের ডিফল্ট মান ব্যবহার হবে।</div>';
+  G.forEach(function(g,gi){html+='<h3 style="margin:14px 0 4px">'+g[0]+'</h3>';
+    g[1].forEach(function(f){var id='ns_'+f[0],ph=String(f[2]);
+      html+='<div class="f"><label>'+f[1]+'</label>'+(f[3]==='text'?'<textarea id="'+id+'" rows="5" placeholder="ডিফল্ট নিয়ম"></textarea>':'<input id="'+id+'" placeholder="'+ph.replace(/"/g,'')+'">')+'</div>'});
+    html+='<button class="btn" data-g="'+gi+'"><i class="fa-solid fa-floppy-disk"></i> সংরক্ষণ</button>'});
+  var sd=mk('fa-sliders','অ্যাপের সব সেটিং (কুইজ, স্পিন, রেফার, উত্তোলন, অ্যাড)',html);
+  db.ref('config').once('value').then(function(sn){var c=sn.val()||{};
+    G.forEach(function(g){g[1].forEach(function(f){var el=document.getElementById('ns_'+f[0]),v=c[f[0]];
+      if(!el||v==null)return;el.value=Array.isArray(v)?v.join(','):v})})}).catch(function(){});
+  sd.querySelectorAll('button[data-g]').forEach(function(b){b.onclick=function(){
+    var g=G[+b.getAttribute('data-g')],patch={};
+    for(var k=0;k<g[1].length;k++){var f=g[1][k],raw=document.getElementById('ns_'+f[0]).value.trim();
+      if(f[3]==='list'||f[3]==='list7'){
+        if(!raw){patch[f[0]]=null;continue}
+        var arr=raw.split(/[,\s]+/).map(Number).filter(function(x){return x>=0&&!isNaN(x)});
+        if(f[3]==='list7'&&arr.length!==7)return toast('ঠিক ৭টা সংখ্যা দিন','err');
+        if(f[3]==='list'&&arr.length<3)return toast('কমপক্ষে ৩টা সংখ্যা দিন','err');
+        patch[f[0]]=arr}
+      else if(f[3]==='text'){patch[f[0]]=raw}
+      else if(typeof f[2]==='number'||f[0]==='withdrawFee'){
+        if(raw===''){patch[f[0]]=null;continue}
+        var n=Number(raw);if(isNaN(n)||n<0)return toast(f[1]+' ঠিক নেই','err');patch[f[0]]=n}
+      else patch[f[0]]=raw}
+    if(patch.scratchMax!=null&&patch.scratchMin!=null&&patch.scratchMax<patch.scratchMin)return toast('সর্বোচ্চ কম হতে পারে না','err');
+    if(patch.mathMax!=null&&patch.mathMin!=null&&patch.mathMax<patch.mathMin)return toast('সর্বোচ্চ কম হতে পারে না','err');
+    savePatch(patch,'সেটিং সেভ হয়েছে')}});
+})();
+</script>
 </body>
 </html>
