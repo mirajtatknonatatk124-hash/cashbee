@@ -1839,7 +1839,7 @@ function readRefFromUrl() {
   } catch (e) {}
   try {
     const h = String(location.hash || "").replace(/^#/, "");
-    if (h) out.push(h);
+    if (/^\d{4,20}$/.test(h)) out.push(h);
   } catch (e) {}
   try {
     const m = String(location.pathname || "").match(/(?:ref|start)[_-]?(\d{4,20})/i);
@@ -1864,7 +1864,7 @@ function captureRef() {
   const fromTg = readRefFromTg();
   let stored = "";
   try { stored = localStorage.getItem(REF_STORE) || ""; } catch (e) {}
-  const best = fromUrl || fromTg || stored;
+  const best = fromTg || fromUrl || stored;
   if (best) {
     try { if (best !== stored) localStorage.setItem(REF_STORE, best); } catch (e) {}
   }
@@ -5622,6 +5622,14 @@ applyTheme("light");
 #mjPill .ajci{width:24px!important;height:24px!important;font-size:13px!important}
 #mjPill #ajPt{font-size:13px!important;white-space:nowrap}
 .iconbtn{width:40px!important;height:40px!important;border-radius:50%!important}
+</style>
+<style id="bootColor">
+html body #boot{background:linear-gradient(160deg,#1E1B4B,#5B21B6 55%,#DB2777)!important}
+html body #boot *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #boot .bootcore{background:linear-gradient(135deg,#F59E0B,#EC4899)!important;box-shadow:0 0 40px rgba(251,191,36,.6)!important}
+html body #boot .bootname{background:none!important}
+html body #boot .bootbar2{background:rgba(255,255,255,.2)!important;border-color:rgba(255,255,255,.3)!important}
+html body #boot .bootbar2 .bfill{background:linear-gradient(90deg,#FDE047,#F59E0B)!important}
 </style>
 </body>
 </html>
