@@ -387,10 +387,24 @@ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #
 .nbox{border-radius:16px!important;background:linear-gradient(135deg,#EFF4FF,#F0FDF4)!important;border:1px solid #BFD3FF!important}
 .empty{color:#94A3B8}.empty i{background:linear-gradient(135deg,#FF3B5C,#3B82F6,#22C55E);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
+<style>
+#lgGate{position:fixed;inset:0;z-index:100001;display:none;place-items:center;background:radial-gradient(900px 640px at 50% 36%,#0E1A52 0,#060B26 62%,#03061A 100%);padding:20px}
+#lgGate.on{display:grid}
+#lgGate .bx{width:min(340px,100%);background:rgba(255,255,255,.06);border:1px solid rgba(147,170,255,.25);border-radius:20px;padding:26px 20px;text-align:center;color:#fff;font-family:'Hind Siliguri',sans-serif}
+#lgGate h2{margin:0 0 4px;font-size:22px}
+#lgGate p{margin:0 0 16px;font-size:13px;color:#B6C3F0}
+#lgGate input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(147,170,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:16px;outline:none;text-align:center}
+#lgGate button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,#2563EB,#6D5BFF);cursor:pointer}
+#lgGate button:disabled{opacity:.6}
+#lgGate .er{min-height:18px;margin-top:10px;font-size:13px;color:#FCA5A5}
+</style>
 </head>
 <body>
 <div id="pxSplash"><div class="dust" id="pxDust"></div><div class="bx"><div class="cr"><span></span><span></span><span></span><i class="fa-solid fa-sliders"></i></div><h2>Admin Panel</h2><em>PREMIUM</em><div class="pb"><b id="pxFill"><u></u></b></div><div class="pc"><span id="pxPct">0</span><small>%</small></div><div class="st" id="pxSt">প্যানেল প্রস্তুত হচ্ছে…</div></div></div>
 
+<div id="lgGate"><div class="bx"><h2>🔒 Admin Login</h2><p>পাসওয়ার্ড দিন</p>
+<input type="password" id="lgPass" placeholder="পাসওয়ার্ড" autocomplete="current-password">
+<button id="lgBtn">লগইন</button><div class="er" id="lgErr"></div></div></div>
 <div id="toast"></div>
 <div id="load"><div class="sp"></div></div>
 
@@ -804,7 +818,7 @@ function stg(){ if(!_stg) _stg=firebase.storage(); return _stg; }
 const DEF = {
   appName:"𝗕𝗗 𝗖𝗔𝗦𝗛𝗕𝗘𝗘 🧩", symbol:"৳", decimals:2,
   botUsername:"Bd_Cash_Bee_Bot", botToken:"", notifyToken:"", support:"https://t.me/BdMIRAJ_VAI", paymentChannel:"https://t.me/EARNX_ASHIK",
-  refReward:20, refRules:"", minRefWithdraw:0,
+  refReward:1, refRules:"", minRefWithdraw:20,
   minWithdraw:50, maxWithdraw:0,
   withdrawSteps:[{amount:50,fee:5},{amount:100,fee:10},{amount:500,fee:25}],
   feeMode:"cut", withdrawNote:"পেমেন্ট ২৪–৭২ ঘণ্টার মধ্যে প্রসেস করা হয়।",
@@ -840,7 +854,23 @@ function short(ms){ if(!ms) return "—"; var d=new Date(num(ms));
   return d.toLocaleDateString("en-GB",{day:"2-digit",month:"short"}); }
 function initial(n){ return esc(String(n||"U").trim().charAt(0).toUpperCase()); }
 function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
-function botToken(){ return String(CFG.notifyToken||CFG.botToken||"").trim(); }
+var WORKER="https://shrill-sun-669acashbee-api.mirajvai105010.workers.dev";
+var ADMIN_TOKEN=null;
+function loadAdminToken(){
+  try{ var t=sessionStorage.getItem("adm_tok")||""; var exp=Number(t.split(".")[0]);
+    if(t && exp>Date.now()) return t; }catch(e){}
+  return null;
+}
+async function adminLogin(pass){
+  try{
+    var r=await fetch(WORKER+"/admin-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:pass})});
+    var j=await r.json();
+    if(j&&j.ok&&j.token){ try{sessionStorage.setItem("adm_tok",j.token);}catch(e){} ADMIN_TOKEN=j.token; return true; }
+  }catch(e){}
+  return false;
+}
+/* বট টোকেন এখন Worker-এ থাকে; এখানে শুধু "চালু আছে" বোঝাতে */
+function botToken(){ return ADMIN_TOKEN?"worker":""; }
 
 function copyText(txt){
   var v=String(txt==null?"":txt);
@@ -918,11 +948,28 @@ function fastBlob(file,maxW,quality,cb){
 }
 
 /* ================= START ================= */
-window.addEventListener("load", async function(){
+async function startPanel(){
   await loadConfig();
   $("brandName").textContent=CFG.appName||"Earn BD";
   fillAll(); drawAll(); bindLive(); refreshStats();
   setInterval(refreshStats,45000);
+}
+window.addEventListener("load", function(){
+  ADMIN_TOKEN=loadAdminToken();
+  if(ADMIN_TOKEN){ startPanel(); return; }
+  var g=$("lgGate"), inp=$("lgPass"), btn=$("lgBtn"), er=$("lgErr");
+  g.classList.add("on");
+  async function go(){
+    var p=inp.value; if(!p) return;
+    btn.disabled=true; er.textContent="";
+    var ok=await adminLogin(p);
+    btn.disabled=false;
+    if(!ok){ er.textContent="পাসওয়ার্ড ভুল"; inp.value=""; return; }
+    g.classList.remove("on"); inp.value=""; startPanel();
+  }
+  btn.onclick=go;
+  inp.addEventListener("keydown",function(e){ if(e.key==="Enter") go(); });
+  inp.focus();
 });
 
 async function loadConfig(){
@@ -1055,8 +1102,8 @@ function fillAll(){
   $("c_paymentChannel").value=CFG.paymentChannel||"";
   $("c_botToken").value=CFG.botToken||"";
   $("c_notifyToken").value=CFG.notifyToken||"";
-  $("c_refReward").value=num(CFG.refReward,0);
-  $("c_minRefWithdraw").value=num(CFG.minRefWithdraw,0);
+  $("c_refReward").value=(CFG.refV===2?num(CFG.refReward,0):1);
+  $("c_minRefWithdraw").value=(CFG.refV===2?num(CFG.minRefWithdraw,0):20);
   $("c_refRules").value=CFG.refRules||"";
   $("c_minWithdraw").value=num(CFG.minWithdraw,0);
   $("c_maxWithdraw").value=num(CFG.maxWithdraw,0);
@@ -1096,7 +1143,7 @@ function saveBrand(){ savePatch({
   paymentChannel:$("c_paymentChannel").value.trim()},"ব্র্যান্ড সেভ হয়েছে"); }
 function saveTokens(){ savePatch({botToken:($("c_botToken").value||"").trim(),
   notifyToken:($("c_notifyToken").value||"").trim()},"টোকেন সেভ হয়েছে"); }
-function saveReferral(){ savePatch({refReward:num($("c_refReward").value,0),
+function saveReferral(){ savePatch({refV:2,refReward:num($("c_refReward").value,0),
   minRefWithdraw:num($("c_minRefWithdraw").value,0),refRules:$("c_refRules").value},"রেফার সেটিং সেভ হয়েছে"); }
 function saveWithdrawSettings(){ savePatch({minWithdraw:num($("c_minWithdraw").value,0),
   maxWithdraw:num($("c_maxWithdraw").value,0),feeMode:$("c_feeMode").value,
@@ -1547,16 +1594,13 @@ async function sendUserNotice(){
   closeSheet(); toast("নোটিশ পাঠানো হয়েছে","ok");
 }
 async function sendBot(uid,text,photo,buttons){
-  var tk=botToken();
-  if(!tk||!uid) return false;
-  var body={chat_id:String(uid),parse_mode:"HTML",disable_web_page_preview:true};
-  if(photo){ body.photo=photo; body.caption=text; } else { body.text=text; }
-  if(buttons&&buttons.length){
-    body.reply_markup={inline_keyboard:buttons.map(function(b){ return [{text:b.name,url:b.url}]; })};
-  }
+  if(!ADMIN_TOKEN||!uid) return false;
+  var body={token:ADMIN_TOKEN,chat_id:String(uid),text:text};
+  if(photo) body.photo=photo;
+  if(buttons&&buttons.length) body.buttons=buttons.map(function(b){ return {name:b.name,url:b.url}; });
   try{
-    var r=await fetch("https://api.telegram.org/bot"+tk+(photo?"/sendPhoto":"/sendMessage"),{
-      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    var r=await fetch(WORKER+"/admin-send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    if(r.status===401){ try{sessionStorage.removeItem("adm_tok");}catch(e){} toast("সেশন শেষ — আবার লগইন করুন","err"); setTimeout(function(){location.reload();},900); return false; }
     var j=await r.json(); return !!(j&&j.ok===true);
   }catch(e){ return false; }
 }
@@ -2316,13 +2360,13 @@ async function mjAdjust(id,sign){
 
   /* ---------- ২) অ্যাপের সব সেটিং ---------- */
   var G=[
-   ['🧮 ম্যাথ কুইজ',[['mathMin','সঠিক উত্তরে সর্বনিম্ন টাকা',1],['mathMax','সঠিক উত্তরে সর্বোচ্চ টাকা',3],['mathLimit','দৈনিক কুইজ লিমিট',10]]],
+   ['🧮 ম্যাথ কুইজ',[['mathMin','সঠিক উত্তরে সর্বনিম্ন টাকা',1],['mathMax','সঠিক উত্তরে সর্বোচ্চ টাকা',3],['mathLimit','দৈনিক কুইজ লিমিট',5]]],
    ['🎡 লাকি স্পিন',[['spinLimit','দৈনিক স্পিন লিমিট',2],['spinPrizes','প্রাইজ (কমা দিয়ে, কমপক্ষে ৩টা)','2,3,5,4,2,3','list']]],
    ['🎟️ স্ক্র্যাচ কার্ড',[['scratchLimit','দৈনিক কার্ড লিমিট',3],['scratchMin','সর্বনিম্ন প্রাইজ',1],['scratchMax','সর্বোচ্চ প্রাইজ',4]]],
    ['🎁 ৭ দিনের ডেইলি রিওয়ার্ড',[['dailyRewards','৭ দিনের টাকা (কমা দিয়ে, ঠিক ৭টা)','3,4,5,6,7,10,15','list7']]],
    ['👥 রেফার',[['refGoal','রেফার মিশন (কয় জন)',20],['refGoalBonus','মিশন বোনাস',55],['refCommission','বন্ধুর কাজের কমিশন (%)',2],['refMinTasks','রেফার গণনার জন্য বন্ধুর মিন টাস্ক',5]]],
    ['💸 উত্তোলন',[['withdrawFee','ফিক্সড চার্জ (ফাঁকা = ধাপের চার্জ)',''],['wdDailyLimit','দৈনিক উত্তোলন লিমিট (বার)',3],['wdMinAds','উত্তোলনে মিন অ্যাড',0],['usdRate','ডলার রেট (১$ = ? ৳)',120]]],
-   ['📺 অ্যাড (পপআপ / সুপার রিওয়ার্ড)',[['monetagZone','মনিট্যাগ জোন ID',''],['monetagReward','মনিট্যাগ রিওয়ার্ড',0.15],['monetagLimit','মনিট্যাগ দৈনিক লিমিট',20],['adsgramBlockId','অ্যাডসগ্রাম ব্লক ID',''],['adsgramReward','অ্যাডসগ্রাম রিওয়ার্ড',0.5],['adsgramLimit','অ্যাডসগ্রাম দৈনিক লিমিট',25],['gigaId','GigaPub প্রজেক্ট ID (@gigapubbot থেকে) — দিলে দুই অ্যাড বাটনেই GigaPub অ্যাড চলবে',''],['adBackup','ব্যাকআপ অ্যাড লিংক','']]],
+   ['📺 অ্যাড (পপআপ / সুপার রিওয়ার্ড)',[['monetagZone','মনিট্যাগ জোন ID',''],['monetagReward','মনিট্যাগ রিওয়ার্ড',0.15],['monetagLimit','মনিট্যাগ দৈনিক লিমিট',20],['adsgramBlockId','অ্যাডসগ্রাম ব্লক ID',''],['adsgramReward','অ্যাডসগ্রাম রিওয়ার্ড',0.5],['adsgramLimit','অ্যাডসগ্রাম দৈনিক লিমিট',25],['gigaId','Giga ID',''],['adBackup','ব্যাকআপ অ্যাড লিংক','']]],
    ['⚙️ অ্যাপ',[['miniAppName','মিনি অ্যাপ নাম (লিংকের জন্য)',''],['appRules','অ্যাপ ব্যবহারের নিয়মাবলী (প্রতি লাইনে একটা)','','text']]]
   ];
   var html='<div class="hint">এখানকার সব মান অ্যাপে সাথে সাথে কাজ করবে। ফাঁকা রাখলে অ্যাপের ডিফল্ট মান ব্যবহার হবে।</div>';
