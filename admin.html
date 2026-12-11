@@ -954,17 +954,25 @@ async function startPanel(){
   fillAll(); drawAll(); bindLive(); refreshStats();
   setInterval(refreshStats,45000);
 }
+var ADM_PASS_H="7cfc15f1047f0eb894a2d289e71b223f96cefe91aff3e7ce87d8990347cd66d0";
+async function sha256(t){
+  var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");
+}
 window.addEventListener("load", function(){
-  ADMIN_TOKEN=loadAdminToken();
-  if(ADMIN_TOKEN){ startPanel(); return; }
+  /* প্রতিবার পেজ খুললেই পাসওয়ার্ড চাইবে (আগের লগইন মনে রাখবে না) */
+  try{ sessionStorage.removeItem("adm_tok"); }catch(e){}
+  ADMIN_TOKEN=null;
   var g=$("lgGate"), inp=$("lgPass"), btn=$("lgBtn"), er=$("lgErr");
   g.classList.add("on");
   async function go(){
     var p=inp.value; if(!p) return;
     btn.disabled=true; er.textContent="";
-    var ok=await adminLogin(p);
+    var ok=false;
+    try{ ok=(await sha256(p)===ADM_PASS_H); }catch(x){}
+    if(!ok){ btn.disabled=false; er.textContent="পাসওয়ার্ড ভুল"; inp.value=""; return; }
+    await adminLogin(p); /* Worker টোকেন পাওয়ার চেষ্টা (টেলিগ্রাম মেসেজের জন্য) */
     btn.disabled=false;
-    if(!ok){ er.textContent="পাসওয়ার্ড ভুল"; inp.value=""; return; }
     g.classList.remove("on"); inp.value=""; startPanel();
   }
   btn.onclick=go;
