@@ -1221,7 +1221,7 @@ body[data-hoff~="withdraw"] [data-h="withdraw"],body[data-hoff~="lb"] [data-h="l
 #boot::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,rgba(255,59,92,.45),rgba(59,130,246,.5),rgba(34,197,94,.4),rgba(139,92,246,.5),rgba(255,59,92,.45));filter:blur(90px);opacity:.7;animation:pbSpin 18s linear infinite}
 #boot::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.5px);background-size:46px 46px;opacity:.08;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 10%,transparent 72%);mask-image:radial-gradient(circle at 50% 40%,#000 10%,transparent 72%)}
 #boot>*{position:relative;z-index:2}
-#boot .ld-coin,#boot .ld-shadow,#boot #bootName,#boot .ld-bar,#boot .ld-pct{display:none!important}
+#boot .ld-coin,#boot .ld-shadow,#boot .ld-bar,#boot .ld-pct{display:none!important}
 .pb-wrap{display:flex;flex-direction:column;align-items:center;width:min(310px,80vw);animation:pbIn .8s cubic-bezier(.22,1,.36,1) both}
 .pb-logo{position:relative;width:132px;height:132px;display:grid;place-items:center;margin-bottom:26px}
 .pb-halo{position:absolute;inset:-26px;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,59,92,.5),rgba(59,130,246,.5),rgba(34,197,94,.5),rgba(255,59,92,.5));filter:blur(22px);animation:pbPulse 3s ease-in-out infinite}
@@ -1253,7 +1253,7 @@ body[data-hoff~="withdraw"] [data-h="withdraw"],body[data-hoff~="lb"] [data-h="l
   <div id="bootDust" hidden></div>
   <div class="pb-wrap">
     <div class="pb-logo"><div class="pb-halo"></div><div class="pb-ring"></div><div class="pb-ring2"></div><div class="pb-core"><span>🧩</span></div></div>
-    <div class="pb-name">BD CASHBEE</div>
+    <div class="pb-name" id="bootName">BD CASHBEE</div>
     <div class="pb-tag">PREMIUM</div>
     <div class="pb-bar"><div id="bootFill"></div></div>
     <div class="pb-pct"><span id="bootPct">0</span>%</div>
@@ -1704,6 +1704,12 @@ d.innerHTML='<div style="font-size:46px">📡</div><div style="font-size:19px;fo
 document.body.appendChild(d)})();
 </script>
 <script>
+setTimeout(function(){var b=document.getElementById("boot");if(!b||b.style.display==="none"||document.getElementById("bootWD"))return;
+var d=document.createElement("div");d.id="bootWD";d.style.cssText="position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;font-family:sans-serif;background:linear-gradient(160deg,#8B5CF6,#4B22C5)";
+d.innerHTML='<div style="font-size:46px">⏳</div><div style="font-size:19px;font-weight:700">লোড হতে বেশি সময় লাগছে</div><div style="font-size:14px;opacity:.9;line-height:1.6">নেটওয়ার্ক বা VPN চেক করে আবার চেষ্টা করুন।</div><button onclick="location.reload()" style="border:0;border-radius:99px;padding:12px 30px;font-size:15px;font-weight:700;color:#4B22C5;background:#fff">আবার চেষ্টা করুন</button>';
+document.body.appendChild(d)},20000);
+</script>
+<script>
 /* ============================================================
    FIREBASE
    ============================================================ */
@@ -1938,7 +1944,11 @@ function initTheme() {
 /* ============================================================
    BOOT
    ============================================================ */
-window.addEventListener("load", boot);
+var __bootStarted = false;
+function __startBoot() { if (__bootStarted) return; __bootStarted = true; boot(); }
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", __startBoot);
+else __startBoot();
+window.addEventListener("load", __startBoot);
 
 async function boot() {
   initTheme();
@@ -2006,7 +2016,10 @@ function gateOn() {
    ============================================================ */
 async function loadConfig() {
   try {
-    const s = await db.ref("config").once("value");
+    const s = await Promise.race([
+      db.ref("config").once("value"),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 7000))
+    ]);
     CFG = normalise(s.val() || {});
   } catch (e) { CFG = normalise({}); }
 
