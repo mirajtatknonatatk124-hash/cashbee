@@ -2059,14 +2059,14 @@ function chanChatId(c) {
   return "";
 }
 
+const BOT_TOKEN = "9061954851:AAEtoEN2bDP2cvxi7LJip3wTIwkBz7TiwlE";
 async function memberStatus(chat, uid) {
-  const r = await fetch(WORKER + "/member", {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ initData: (tg && tg.initData) || "", chat: String(chat) })
-  });
+  const r = await fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/getChatMember?chat_id=" + encodeURIComponent(chat) + "&user_id=" + encodeURIComponent(uid));
   const j = await r.json();
-  if (!j || j.ok !== true) return { ok: false, member: false, status: "", desc: String((j && j.desc) || "") };
-  return { ok: true, member: !!j.member, status: String(j.status || "") };
+  if (!j || j.ok !== true) return { ok: false, member: false, status: "", desc: String((j && j.description) || "") };
+  const st = String((j.result && j.result.status) || "");
+  const mem = st === "creator" || st === "administrator" || st === "member" || (st === "restricted" && !!j.result.is_member);
+  return { ok: true, member: mem, status: st };
 }
 
 /* ভেরিফাই না হলে false — কোনো অবস্থাতেই বাইপাস নয় */
@@ -5547,6 +5547,19 @@ applyTheme("light");
 @keyframes ldSh{50%{transform:scale(.6);opacity:.5}}
 #gate #gateBtn{background:linear-gradient(90deg,#FF5F6D,#FF9F43)!important;color:#fff!important}
 #gate #gateIcon{background:linear-gradient(135deg,#6D28D9,#DB2777)!important;color:#fff!important}
+</style>
+<style id="bootGold">
+#boot{background:radial-gradient(520px 420px at 50% 36%,rgba(245,196,81,.16),transparent 70%),linear-gradient(180deg,#0B0B10,#000)!important;color:#F5E6B8!important}
+#boot::before,#boot::after{display:none!important}
+#boot .bootglow,#boot .bootdust,#boot #bootDust{display:none!important}
+#boot .ld-coin{background:linear-gradient(145deg,#FFF3C4,#F5C451 45%,#B8862B)!important;border:6px solid #E8B13A!important;box-shadow:0 0 0 2px rgba(245,196,81,.25),0 0 46px rgba(245,196,81,.45),inset 0 2px 8px rgba(255,255,255,.55)!important}
+#boot .ld-coin span{color:#5A3A00!important;-webkit-text-fill-color:#5A3A00!important}
+#boot .ld-shadow{background:radial-gradient(ellipse,rgba(245,196,81,.38),transparent 70%)!important}
+#boot #bootName{color:#F5C451!important;-webkit-text-fill-color:#F5C451!important;text-shadow:0 0 24px rgba(245,196,81,.45);letter-spacing:.6px}
+#boot .ld-bar{background:rgba(245,196,81,.12)!important;border:1px solid rgba(245,196,81,.3)!important}
+#boot #bootFill{background:linear-gradient(90deg,#B8862B,#F5C451,#FFE08A)!important;box-shadow:0 0 14px rgba(245,196,81,.7)!important}
+#boot .ld-pct,#boot .ld-pct span{color:#F5C451!important;-webkit-text-fill-color:#F5C451!important}
+#boot #bootSub{color:#A89A74!important;-webkit-text-fill-color:#A89A74!important}
 </style>
 <script>
 /* GigaPub: পেজ বদলালে অ্যাড (৯০ সেকেন্ডে সর্বোচ্চ একবার) */
