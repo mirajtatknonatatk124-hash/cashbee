@@ -2037,6 +2037,7 @@ async function loadConfig() {
 
 function normalise(v) {
   const c = Object.assign({}, DEF, v);
+  c.miniAppName = "cashbee_app";
   if (!(v && v.refV === 2)) { c.refReward = 1; c.minRefWithdraw = 20; }
   if (!Array.isArray(c.channels)) c.channels = [];
   if (!Array.isArray(c.methods) || !c.methods.length) c.methods = DEF.methods.slice();
