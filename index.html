@@ -1213,13 +1213,51 @@ body[data-hoff~="withdraw"] [data-h="withdraw"],body[data-hoff~="lb"] [data-h="l
 <body data-theme="dark">
 
 <!-- BOOT -->
+<style id="bootPremium">
+#boot{position:fixed!important;inset:0!important;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;color:#fff;text-align:center;
+ background:radial-gradient(900px 700px at 50% 34%,#8B5CF6 0,#5B2FD6 45%,#3D1CB0 100%)!important;font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif}
+#boot::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,rgba(255,59,92,.45),rgba(59,130,246,.5),rgba(34,197,94,.4),rgba(139,92,246,.5),rgba(255,59,92,.45));filter:blur(90px);opacity:.7;animation:pbSpin 18s linear infinite}
+#boot::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.5px);background-size:46px 46px;opacity:.08;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 10%,transparent 72%);mask-image:radial-gradient(circle at 50% 40%,#000 10%,transparent 72%)}
+#boot>*{position:relative;z-index:2}
+#boot .ld-coin,#boot .ld-shadow,#boot #bootName,#boot .ld-bar,#boot .ld-pct{display:none!important}
+.pb-wrap{display:flex;flex-direction:column;align-items:center;width:min(310px,80vw);animation:pbIn .8s cubic-bezier(.22,1,.36,1) both}
+.pb-logo{position:relative;width:132px;height:132px;display:grid;place-items:center;margin-bottom:26px}
+.pb-halo{position:absolute;inset:-26px;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,59,92,.5),rgba(59,130,246,.5),rgba(34,197,94,.5),rgba(255,59,92,.5));filter:blur(22px);animation:pbPulse 3s ease-in-out infinite}
+.pb-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0,transparent 30%,#FF3B5C 48%,#3B82F6 68%,#22C55E 88%,#fff 100%);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));animation:pbSpin 1.5s linear infinite;filter:drop-shadow(0 0 10px rgba(59,130,246,.9))}
+.pb-ring2{position:absolute;inset:-9px;border-radius:50%;border:2px dotted rgba(255,255,255,.45);animation:pbSpin 14s linear infinite reverse}
+.pb-core{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:42px;
+ background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.35);
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(60,20,160,.45),inset 0 2px 10px rgba(255,255,255,.3),0 0 40px rgba(251,191,36,.3)}
+.pb-core span{animation:pbFloat 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(60,20,160,.45))}
+.pb-core::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:pbGloss 2.8s ease-in-out infinite}
+.pb-name{font-size:27px;font-weight:800;letter-spacing:2.4px;text-align:center;background:linear-gradient(100deg,#fff 20%,#FFE08A 45%,#fff 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pbShine 3s linear infinite;text-shadow:none}
+.pb-tag{margin:8px 0 26px;padding:3px 16px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:4px;color:#fff;background:linear-gradient(135deg,#FF3B5C,#3B82F6 55%,#22C55E);box-shadow:0 6px 18px rgba(59,130,246,.5)}
+.pb-bar{width:100%;height:7px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;box-shadow:inset 0 1px 3px rgba(60,20,160,.35)}
+#bootFill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FF3B5C,#FF8A3D,#3B82F6,#22C55E);box-shadow:0 0 16px rgba(59,130,246,.75);position:relative;transition:width .25s ease-out;overflow:hidden}
+#bootFill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);background-size:200% 100%;animation:pbBar 1.4s linear infinite}
+.pb-pct{margin-top:12px;font:700 15px 'Space Grotesk',system-ui,sans-serif;color:#fff;letter-spacing:1px;text-shadow:0 0 12px rgba(59,130,246,.9)}
+#bootSub{margin-top:8px;min-height:20px;font-size:13.5px!important;color:#F0EAFF!important;text-align:center;transition:opacity .22s linear}
+.pb-foot{position:absolute!important;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-size:11px;color:rgba(255,255,255,.7);letter-spacing:1px;display:flex;gap:6px;align-items:center}
+@keyframes pbSpin{to{transform:rotate(360deg)}}
+@keyframes pbPulse{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+@keyframes pbFloat{0%,100%{transform:translateY(2px) rotate(-6deg)}50%{transform:translateY(-5px) rotate(6deg)}}
+@keyframes pbGloss{0%{background-position:150% 0}60%,100%{background-position:-100% 0}}
+@keyframes pbShine{to{background-position:-220% 0}}
+@keyframes pbBar{to{background-position:-200% 0}}
+@keyframes pbIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+</style>
 <div id="boot">
   <div id="bootDust" hidden></div>
-  <div class="ld-coin"><span>৳</span></div><div class="ld-shadow"></div>
-  <div id="bootName">𝗕𝗗 𝗖𝗔𝗦𝗛𝗕𝗘𝗘 🧩</div>
-  <div class="ld-bar"><div id="bootFill"></div></div>
-  <div class="ld-pct"><span id="bootPct">0</span>%</div>
-  <div id="bootSub">আপনার ওয়ালেট প্রস্তুত হচ্ছে…</div>
+  <div class="pb-wrap">
+    <div class="pb-logo"><div class="pb-halo"></div><div class="pb-ring"></div><div class="pb-ring2"></div><div class="pb-core"><span>🧩</span></div></div>
+    <div class="pb-name">BD CASHBEE</div>
+    <div class="pb-tag">PREMIUM</div>
+    <div class="pb-bar"><div id="bootFill"></div></div>
+    <div class="pb-pct"><span id="bootPct">0</span>%</div>
+    <div id="bootSub">আপনার ওয়ালেট প্রস্তুত হচ্ছে…</div>
+  </div>
+  <div class="pb-foot">🔒 নিরাপদ ও সুরক্ষিত</div>
 </div>
 <script>
 (function(){var m=["আপনার অ্যাকাউন্ট প্রস্তুত হচ্ছে…","নিরাপদ সংযোগ যাচাই হচ্ছে…","ব্যালেন্স ও টাস্ক লোড হচ্ছে…","প্রায় শেষ, একটু অপেক্ষা করুন…"],i=0,e=document.getElementById("bootSub");
@@ -2471,12 +2509,43 @@ async function creditReferral(refId, member) {
   refId = String(refId || "");
   if (!refId || refId === UID) return;
   try {
-    const r = await fetch(WORKER + "/referral", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ initData: (tg && tg.initData) || "", refId: refId })
-    });
-    const j = await r.json();
-    if (j && j.ok) leadAt = 0;
+    /* একবারের বেশি নয়: refCredited ফ্ল্যাগ আগে দখল করি */
+    const flag = await db.ref("users/" + UID + "/refCredited").transaction(c => (c === true ? undefined : true));
+    if (!flag || !flag.committed) return;
+
+    const bonus = num(CFG.refReward, 1);
+    let ok = false;
+    try {
+      const r = await db.ref("users/" + refId).transaction(u => {
+        if (!u) return u;
+        u.refCount = num(u.refCount) + 1;
+        u.refEarned = r4(num(u.refEarned) + bonus);
+        u.balance = r4(num(u.balance) + bonus);
+        u.totalEarned = r4(num(u.totalEarned) + bonus);
+        return u;
+      });
+      ok = !!(r && r.committed && r.snapshot && r.snapshot.exists());
+    } catch (e) { try { console.log("ref credit error:", e); } catch (_) {} }
+
+    if (!ok) {
+      try { await db.ref("users/" + UID + "/refCredited").set(null); } catch (e) {}
+      return;
+    }
+
+    const name = (member && member.name) || "User";
+    try {
+      await db.ref("referrals/" + refId + "/" + UID).set({
+        uid: UID, name: name, username: (member && member.username) || "",
+        photo: (member && member.photo) || "", bonus: bonus, at: Date.now()
+      });
+    } catch (e) {}
+    try {
+      await db.ref("users/" + refId + "/history").push({
+        type: "referral", note: "রেফারেল বোনাস — " + name, amount: bonus, status: "done", time: Date.now()
+      });
+    } catch (e) {}
+    leadAt = 0;
+    try { await notifyReferrer(refId, member, bonus); } catch (e) {}
   } catch (e) {}
 }
 
@@ -2505,7 +2574,23 @@ function startRefWatch(tgUser) {
   }, 5000);
 }
 
-async function notifyReferrer() { /* মেসেজ এখন সার্ভার পাঠায় */ }
+async function notifyReferrer(refId, member, bonus) {
+  const h = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const name = (member && member.name) || "User";
+  const un = member && member.username;
+  const who = un
+    ? '<a href="https://t.me/' + h(un) + '">' + h(name) + "</a>"
+    : '<a href="tg://user?id=' + h(UID) + '">' + h(name) + "</a>";
+  const text = "🎉 <b>নতুন রেফারেল</b>\n\n🎉 আপনার রেফার লিংকে নতুন ইউজার জয়েন করছে ✨\n\n" +
+    "🆔 <b>ইউজার আইডি:</b> <code>" + h(UID) + "</code>\n" +
+    "✨ <b>ইউজার নেম:</b> " + who + "\n" +
+    "💰 <b>রেফার বোনাস:</b> " + sym() + Number(bonus).toFixed(2) + "\n\n" +
+    "💼 ব্যালেন্সে যোগ হয়েছে";
+  await fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: String(refId), parse_mode: "HTML", disable_web_page_preview: true, text: text })
+  });
+}
 
 /* ============================================================
    RENDER MAIN
@@ -4332,9 +4417,6 @@ html[data-theme]{--bg:#F3F0FB;--ink:#161026;--muted:#564F6B;--dim:#7E9787;--card
 .topbar .bname,.topbar .bmeta{color:#fff!important;-webkit-text-fill-color:#fff}
 #themeBtn{display:none}
 .balcard,.balcard *{color:#fff}
-#boot{background:linear-gradient(#fff,#ECE8F9)!important}
-#boot *{color:#301580!important;-webkit-text-fill-color:#301580}
-#boot .bootglow,#boot .bootdust{display:none}
 .gsheet{background:#fff!important;color:#161026}
 .nav{background:#fff!important;overflow:visible!important}
 .nav button.on{color:#3916A3!important}
@@ -4414,7 +4496,7 @@ function mjChat(){
   var cur=0,sx=null,sy=0;
   function blist(){var b=art.banners;if(b&&!Array.isArray(b))b=Object.keys(b).sort().map(function(k){return b[k]});return(b||[]).filter(Boolean)}
   function slide(step){
-    var r=+CFG.minRefWithdraw||0;card.textContent=r?"🎁 উত্তোলন করতে "+r+" জন রেফার লাগবে — রেফার করুন ›":"🎁 বন্ধুদের রেফার করে আয় করুন ›";
+    var r=+CFG.minRefWithdraw||0;card.textContent=r?"🎁 প্রতি রেফার "+sym()+(+CFG.refReward||0)+" + "+(+CFG.refCommission||10)+"% কমিশন · উত্তোলনে "+r+" জন রেফার লাগবে ›":"🎁 বন্ধুদের রেফার করে আয় করুন ›";
     var l=blist(),b=document.getElementById("mjBan");
     b.classList.toggle("img",!!l.length);
     if(!l.length)return;
@@ -4590,7 +4672,7 @@ applyTheme("light");
 /* রেফার ব্যানার */
 .ajban{display:grid;grid-template-columns:96px 1fr;gap:10px;background:linear-gradient(135deg,#8C6EE7,#3916A3);border:3px solid #fff;border-radius:26px;padding:14px;margin:0 0 14px;box-shadow:0 8px 22px rgba(42,22,101,.18);position:relative}
 .ajlogo{width:88px;height:88px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.15)}
-.ajlogo b{font-size:13px;color:#301580;font-style:italic;margin-top:3px}
+.ajlogo b{font-size:11.5px;color:#301580;font-style:italic;margin-top:3px;white-space:nowrap;letter-spacing:-.2px}
 .ajbanr{background:#fff;border-radius:20px;padding:12px 12px 10px;grid-column:1/3;color:#241453}
 .ajbt{font-size:17px;font-weight:700}.ajbt span{font-size:30px;color:#3916A3;margin:0 2px}
 .ajbrow{display:flex;align-items:center;gap:10px;margin-top:6px}
@@ -4748,7 +4830,7 @@ applyTheme("light");
   var refBox=document.createElement("div");refBox.id="ajRef";g("page-team").prepend(refBox);
   function goal(){return Math.max(1,num(CFG.refGoal,20))}
   function goalBonus(){return num(CFG.refGoalBonus,55)}
-  function comm(){return num(CFG.refCommission,2)}
+  function comm(){return num(CFG.refCommission,10)}
   function renderRef(){
     if(!U)return;
     var G=goal(),B=goalBonus(),have=num(U.refCount),claimed=!!U.refGoalClaimed,pct=Math.min(100,have/G*100);
@@ -4766,7 +4848,12 @@ applyTheme("light");
       return '<div class="ajrefrow"><div class="av">'+(r.photo?'<img src="'+esc(r.photo)+'" alt="">':esc(String(nm).charAt(0).toUpperCase()))+'</div><div class="m">'+esc(nm)+'<small>'+dt(r.at)+'</small></div><div class="a">+'+money(r.bonus!=null?r.bonus:CFG.refReward)+'</div></div>'}).join("")
       :'<div class="ajempty">এখনো কোনো বন্ধু জয়েন করেনি। আপনার লিংক শেয়ার করে আয় শুরু করুন!</div>';
     refBox.innerHTML=
-      '<div class="ajban"><div class="ajlogo">🧩<b>Ajker Kaj</b></div><div></div>'+
+      (function(){var NR=num(CFG.minRefWithdraw,0),RW=num(CFG.refReward,1),pr=NR?Math.min(100,have/NR*100):100;
+        return '<div class="ajc" style="text-align:center"><div style="font-weight:800;font-size:16px">প্রতি রেফার '+sym()+bn(RW)+' · কমিশন '+bn(comm())+'%</div>'+
+        (NR?'<div style="margin:6px 0 2px;font-size:13px">টাকা তুলতে কমপক্ষে <b>'+bn(NR)+' জন</b> রেফার লাগবে</div>'+
+          '<div class="ajprog"><span>আপনার রেফার: '+bn(Math.min(have,NR))+'/'+bn(NR)+' জন</span><b>'+(have>=NR?"উত্তোলন চালু ✅":"আরও "+bn(NR-have)+" জন বাকি")+'</b></div>'+
+          '<div class="ajtrack"><i style="width:'+pr+'%"></i></div>':'')+'</div>'})()+
+      '<div class="ajban"><div class="ajlogo">🧩<b>BD CASHBEE</b></div><div></div>'+
         '<div class="ajbanr"><div class="ajbt">মাত্র <span>'+G+'</span> জনকে রেফার করলেই</div>'+
           '<div class="ajbrow"><div class="ajpill">👥<br>'+G+'টি রেফার</div><i class="fa-solid fa-arrow-right"></i><div class="ajamt">'+sym()+B+'<small>বোনাস!</small></div></div></div>'+
         '<div class="ajonly"><i class="fa-regular fa-circle-info"></i> শুধুমাত্র নতুন ব্যবহারকারীদের জন্য প্রযোজ্য।</div></div>'+
@@ -4855,6 +4942,8 @@ applyTheme("light");
     ai.oninput=function(){S.touched=true};
     /* শর্ত চিপ */
     var wr=CFG.withdrawRequire||{},needT=wr.enabled===true?num(wr.minTasks,0):0,needA=num(CFG.wdMinAds,0),lim=num(CFG.wdDailyLimit,3),rq="";
+    var needR=num(CFG.minRefWithdraw,0),haveR=num(U.refCount);
+    if(needR>0)rq+='<span style="font-weight:800"><i class="fa-solid fa-user-group" style="color:#3916A3"></i> রেফার: '+bn(haveR)+'/'+bn(needR)+(haveR>=needR?' ✅':' (লাগবে)')+'</span>';
     rq+='<span><i class="fa-solid fa-list-check" style="color:#3916A3"></i> টাস্ক: '+bn(doneTaskCount())+(needT?'/'+bn(needT):'')+'</span>';
     if(needA>0)rq+='<span><b style="background:#241453;color:#fff;border-radius:4px;padding:0 4px;font-size:11px">Ad</b> ন্যূনতম অ্যাড: '+bn(needA)+'টি</span>';
     if(lim>0)rq+='<span><i class="fa-solid fa-calendar-day" style="color:#3916A3"></i> দৈনিক লিমিট: '+bn(lim)+' বার</span>';
@@ -5262,8 +5351,20 @@ applyTheme("light");
         if(r&&r.done===false)throw new Error("skip");
       }
       await payProv(k);
-    }catch(e){toast("এই মুহূর্তে অ্যাড নেই, পরে চেষ্টা করুন","err")}
+    }catch(e){
+      var why="";try{why=typeof e==="string"?e:(e&&(e.message||e.error||e.reason||e.description))||JSON.stringify(e)||""}catch(_){}
+      why=String(why||"").replace(/\s+/g," ").slice(0,60);
+      try{console.log("ad error:",e)}catch(_){}
+      var skipped=(why==="skip");
+      if(why==="sdk")why="SDK লোড হয়নি";else if(why==="no")why="জোন আইডি ভুল";else if(skipped)why="অ্যাড শেষ পর্যন্ত দেখা হয়নি";
+      var bk=String(CFG.adBackup||"").trim();
+      if(bk&&!skipped)return backupWatch(k,bk);
+      toast("এই মুহূর্তে অ্যাড নেই, পরে চেষ্টা করুন"+(why?" ("+why+")":""),"err")}
     adBusy=false;renderTasksTop()}
+  function backupWatch(k,link){
+    toast("ব্যাকআপ অ্যাড খুলছে — ১৫ সেকেন্ড অপেক্ষা করুন","ok");
+    try{openLink(link)}catch(e){try{window.open(link,"_blank")}catch(_){}}
+    setTimeout(function(){payProv(k).then(function(){},function(){}).then(function(){adBusy=false;renderTasksTop()})},15000)}
   function adCard(k){var p=P[k],id=p.id(),u=adUsed(k),l=p.lim(),off=!id,end=u>=l;
     return '<div class="ajad '+p.cls+'"><div class="h"><span class="n"><i class="fa-solid '+p.icon+'"></i> '+p.name+'</span><span class="r">+'+bm(p.rw())+'</span></div><h4>'+p.title+'</h4><p>আজ: '+bn(u)+'/'+bn(l)+'</p><button data-k="'+k+'" '+((off||end)?"disabled":"")+'>'+(off?"শীঘ্রই চালু হচ্ছে":end?"আজকের লিমিট শেষ":"অ্যাড দেখুন ▶")+'</button></div>'}
   function renderTasksTop(){
@@ -5535,12 +5636,10 @@ applyTheme("light");
 .iconbtn{width:40px!important;height:40px!important;border-radius:50%!important}
 </style>
 <style id="newSkin">
-#boot{flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#3B1D8F,#12082E 70%)!important;color:#fff;text-align:center}
 .ld-coin{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#FFE58A,#F59E0B);border:7px solid #FFD04D;box-shadow:0 0 40px #F59E0B88;font-size:52px;font-weight:800;color:#7C3A00;animation:ldFlip 1.5s ease-in-out infinite}
 .ld-shadow{width:80px;height:10px;margin:18px 0 26px;border-radius:50%;background:#0008;animation:ldSh 1.5s ease-in-out infinite}
 #bootName{font-size:23px;font-weight:800;margin-bottom:18px}
 .ld-bar{width:min(240px,70vw);height:12px;border-radius:20px;background:#ffffff1f;padding:2px}
-#boot #bootFill{height:100%;width:0;border-radius:20px;animation:none!important;transform:none!important;background:linear-gradient(90deg,#FF6B6B,#FBBF24)!important;transition:width .12s}
 .ld-pct{margin:10px 0 4px;font-weight:700;color:#FBBF24}
 #bootSub{font-size:13px;color:#C9BDF5}
 @keyframes ldFlip{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-22px) rotateY(180deg)}}
@@ -5548,19 +5647,7 @@ applyTheme("light");
 #gate #gateBtn{background:linear-gradient(90deg,#FF5F6D,#FF9F43)!important;color:#fff!important}
 #gate #gateIcon{background:linear-gradient(135deg,#6D28D9,#DB2777)!important;color:#fff!important}
 </style>
-<style id="bootGold">
-#boot{background:radial-gradient(520px 420px at 50% 36%,rgba(245,196,81,.16),transparent 70%),linear-gradient(180deg,#0B0B10,#000)!important;color:#F5E6B8!important}
-#boot::before,#boot::after{display:none!important}
-#boot .bootglow,#boot .bootdust,#boot #bootDust{display:none!important}
-#boot .ld-coin{background:linear-gradient(145deg,#FFF3C4,#F5C451 45%,#B8862B)!important;border:6px solid #E8B13A!important;box-shadow:0 0 0 2px rgba(245,196,81,.25),0 0 46px rgba(245,196,81,.45),inset 0 2px 8px rgba(255,255,255,.55)!important}
-#boot .ld-coin span{color:#5A3A00!important;-webkit-text-fill-color:#5A3A00!important}
-#boot .ld-shadow{background:radial-gradient(ellipse,rgba(245,196,81,.38),transparent 70%)!important}
-#boot #bootName{color:#F5C451!important;-webkit-text-fill-color:#F5C451!important;text-shadow:0 0 24px rgba(245,196,81,.45);letter-spacing:.6px}
-#boot .ld-bar{background:rgba(245,196,81,.12)!important;border:1px solid rgba(245,196,81,.3)!important}
-#boot #bootFill{background:linear-gradient(90deg,#B8862B,#F5C451,#FFE08A)!important;box-shadow:0 0 14px rgba(245,196,81,.7)!important}
-#boot .ld-pct,#boot .ld-pct span{color:#F5C451!important;-webkit-text-fill-color:#F5C451!important}
-#boot #bootSub{color:#A89A74!important;-webkit-text-fill-color:#A89A74!important}
-</style>
+
 <script>
 /* GigaPub: পেজ বদলালে অ্যাড (৯০ সেকেন্ডে সর্বোচ্চ একবার) */
 (function(){var last=Date.now(),old=window.goPage;if(typeof old!=="function")return;
