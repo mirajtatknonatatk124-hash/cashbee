@@ -854,7 +854,7 @@ function stg(){ if(!_stg) _stg=firebase.storage(); return _stg; }
 /* ================= DEFAULTS ================= */
 const DEF = {
   appName:"𝗕𝗗 𝗣𝗥𝗢𝗙𝗜𝗧𝗫 ⚡", symbol:"৳", decimals:2,
-  botUsername:"", botToken:"", notifyToken:"", support:"", paymentChannel:"", miniAppName:"profitx",
+  botUsername:"BD_ProfitX_Bot", botToken:"", notifyToken:"", support:"", paymentChannel:"", miniAppName:"profitx_app",
   refReward:1, refRules:"", minRefWithdraw:0,
   minWithdraw:50, maxWithdraw:0,
   withdrawSteps:[{amount:50,fee:5},{amount:100,fee:10},{amount:500,fee:25}],
@@ -1101,7 +1101,7 @@ function fillAll(){
   $("c_appName").value=CFG.appName||"";
   $("c_symbol").value=CFG.symbol||"";
   $("c_decimals").value=num(CFG.decimals,2);
-  $("c_botUsername").value=(CFG.botUsername||"").replace(/^@/,""); $("c_miniAppName").value=CFG.miniAppName||"profitx";
+  $("c_botUsername").value=(CFG.botUsername||"BD_ProfitX_Bot").replace(/^@/,""); $("c_miniAppName").value=CFG.miniAppName||"profitx_app";
   $("c_support").value=CFG.support||"";
   $("c_paymentChannel").value=CFG.paymentChannel||"";
   $("c_botToken").value="";
@@ -1142,7 +1142,7 @@ function saveBrand(){ savePatch({
   appName:$("c_appName").value.trim()||"Earn BD",
   symbol:$("c_symbol").value.trim()||"৳",
   decimals:Math.min(4,Math.max(0,Math.round(num($("c_decimals").value,2)))),
-  botUsername:($("c_botUsername").value||"").replace(/^@/,"").trim(), miniAppName:($("c_miniAppName").value||"").replace(/^\/+/,"").trim()||"profitx",
+  botUsername:($("c_botUsername").value||"").replace(/^@/,"").trim(), miniAppName:($("c_miniAppName").value||"").replace(/^\/+/,"").trim()||"profitx_app",
   support:$("c_support").value.trim(),
   paymentChannel:$("c_paymentChannel").value.trim()},"ব্র্যান্ড সেভ হয়েছে"); }
 function saveTokens(){

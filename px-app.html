@@ -1733,8 +1733,8 @@ if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
    ============================================================ */
 const DEF = {
   appName: "𝗕𝗗 𝗣𝗥𝗢𝗙𝗜𝗧𝗫 ⚡", symbol: "৳", decimals: 2,
-  botUsername: "", botToken: "", notifyToken: "",
-  miniAppName: "profitx",
+  botUsername: "BD_ProfitX_Bot", botToken: "", notifyToken: "",
+  miniAppName: "profitx_app",
   support: "", paymentChannel: "",
   refReward: 1, refRules: "", minRefWithdraw: 0, refMinTasks: 0,
   minWithdraw: 55, maxWithdraw: 0, usdRate: 120,
@@ -1789,8 +1789,8 @@ const payTxt = (v, name) => methodCur(name) === "USD" ? usd(v) : money(v);
 function effMax(minAll) { const mx = num(CFG.maxWithdraw, 0); return (mx > 0 && mx < minAll) ? 0 : mx; }
 const verifyToken = () => "";
 const notifyToken = () => "";
-const botName = () => String(CFG.botUsername || "").replace(/^@/, "").trim();
-const appSlug = () => String(CFG.miniAppName || "app").replace(/^\/+/, "").trim() || "app";
+const botName = () => String(CFG.botUsername || "BD_ProfitX_Bot").replace(/^@/, "").trim();
+const appSlug = () => { const n = String(CFG.miniAppName || "").replace(/^\/+/, "").trim(); return (!n || n === "profitx" || n === "app") ? "profitx_app" : n; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function esc(s) {
@@ -4574,8 +4574,8 @@ function mjChat(){
 #page-wallet .balcard{background:#fff!important;border:1px solid #ddf3f0}
 #page-wallet .balcard,#page-wallet .balcard *{color:#102623!important;-webkit-text-fill-color:#102623}
 #page-wallet .mgrid{grid-template-columns:1fr 1fr!important}
-#page-wallet .mcard{min-height:108px}
-#page-wallet .mcard .mi,#page-wallet .mcard .mi img{width:50px;height:50px;object-fit:contain;margin:auto}
+#page-wallet .mcard{min-height:84px}
+#page-wallet .mcard .mi,#page-wallet .mcard .mi img{width:32px;height:32px;object-fit:contain;margin:auto}
 .mjDays{display:flex;justify-content:space-between;margin-top:10px;font-size:10px;text-align:center}
 .mjDays em{display:block;width:30px;height:30px;line-height:30px;border-radius:50%;border:2px solid #bcf6ef;font-style:normal;margin:0 auto 4px}
 .mjDays .ok em{background:#12b7a1;color:#fff}
@@ -4888,8 +4888,8 @@ applyTheme("light");
           '<div class="ajprog"><span>আপনার রেফার: '+bn(Math.min(have,NR))+'/'+bn(NR)+' জন</span><b>'+(have>=NR?"উত্তোলন চালু ✅":"আরও "+bn(NR-have)+" জন বাকি")+'</b></div>'+
           '<div class="ajtrack"><i style="width:'+pr+'%"></i></div>':'')+'</div>'})()+
       '<div class="ajban"><div class="ajlogo">⚡<b>BD PROFITX</b></div><div></div>'+
-        '<div class="ajbanr"><div class="ajbt">মাত্র <span>'+G+'</span> জনকে রেফার করলেই</div>'+
-          '<div class="ajbrow"><div class="ajpill">👥<br>'+G+'টি রেফার</div><i class="fa-solid fa-arrow-right"></i><div class="ajamt">'+sym()+B+'<small>বোনাস!</small></div></div></div>'+
+        '<div class="ajbanr"><div class="ajbt">বন্ধুদের <span>রেফার</span> করে আয় করুন</div>'+
+          '<div class="ajbrow"><div class="ajpill">👥<br>প্রতি রেফার</div><i class="fa-solid fa-arrow-right"></i><div class="ajamt">'+sym()+bn(num(CFG.refReward,1))+'<small>+ '+bn(comm())+'% কমিশন!</small></div></div></div>'+
         '<div class="ajonly"><i class="fa-regular fa-circle-info"></i> শুধুমাত্র নতুন ব্যবহারকারীদের জন্য প্রযোজ্য।</div></div>'+
       '<div class="ajc" style="text-align:center"><span class="ajtag"><i class="fa-solid fa-percent"></i> বন্ধুর প্রতিটি কাজের '+bn(comm())+'% লাইফটাইম কমিশন!</span>'+
         '<button class="ajtgbtn" onclick="g_(\'shareBtn\').click()"><i class="fa-brands fa-telegram"></i> টেলিগ্রামে বন্ধুদের শেয়ার করুন</button>'+
@@ -5707,6 +5707,58 @@ return r}})();
 #bootSub{color:#ccfbf1!important}
 @keyframes pxSpin{to{transform:rotate(360deg)}}
 @keyframes pxPulse{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+
+/* ---- Ads card: brighter colour ---- */
+#adCard.adcard{background:linear-gradient(135deg,#6d28d9 0%,#c026d3 58%,#f97316 100%)!important;border:2px solid rgba(255,255,255,.55)!important;box-shadow:0 14px 32px rgba(124,58,237,.38)!important}
+#adCard .at{color:#fff!important}
+#adCard .as{color:rgba(255,255,255,.92)!important}
+#adCard .adrw{background:rgba(255,255,255,.2)!important;border:1px solid rgba(255,255,255,.7)!important}
+#adCard .adrw small{color:#fff!important}#adCard .adrw b{color:#fff!important}
+#adCard .adbtn{background:#fff!important;color:#6d28d9!important;box-shadow:0 8px 18px rgba(0,0,0,.25)!important}
+#adCard .adprog .pl{color:#fff!important}
+#adCard .adprog .pb{background:rgba(255,255,255,.3)!important}
+#adCard .adprog .pf{background:linear-gradient(90deg,#fde047,#fff)!important}
+
+/* ---- Bot menu button: colour + draggable ---- */
+#mjBot{background:linear-gradient(135deg,#ff2d95 0%,#c026d3 55%,#6d28d9 100%)!important;border:3px solid #fff!important;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+ box-shadow:0 0 0 0 rgba(255,45,149,.55),0 8px 22px rgba(162,28,175,.55);animation:mjPulse 2.2s ease-out infinite}
+@keyframes mjPulse{0%{box-shadow:0 0 0 0 rgba(255,45,149,.55),0 8px 22px rgba(162,28,175,.55)}70%{box-shadow:0 0 0 14px rgba(255,45,149,0),0 8px 22px rgba(162,28,175,.55)}100%{box-shadow:0 0 0 0 rgba(255,45,149,0),0 8px 22px rgba(162,28,175,.55)}}
 </style>
+<script>
+(function(){
+  var KEY="px_bot_pos", moved=false;
+  function place(b,x,y){
+    var w=b.offsetWidth,h=b.offsetHeight;
+    x=Math.max(4,Math.min(window.innerWidth-w-4,x));
+    y=Math.max(60,Math.min(window.innerHeight-h-90,y));
+    b.style.setProperty("left",x+"px","important");b.style.setProperty("top",y+"px","important");
+    b.style.setProperty("right","auto","important");b.style.setProperty("bottom","auto","important");
+  }
+  function snap(b){
+    var r=b.getBoundingClientRect(),w=b.offsetWidth;
+    var x=(r.left+w/2<window.innerWidth/2)?4:window.innerWidth-w-4;
+    b.style.transition="left .2s";place(b,x,r.top);
+    setTimeout(function(){b.style.transition=""},250);
+    try{localStorage.setItem(KEY,JSON.stringify({x:x,y:r.top}))}catch(e){}
+  }
+  function init(b){
+    if(b._pxDrag)return;b._pxDrag=1;
+    try{var p=JSON.parse(localStorage.getItem(KEY)||"null");if(p)place(b,p.x,p.y)}catch(e){}
+    var sx,sy,ox,oy,down=false;
+    b.addEventListener("pointerdown",function(e){down=true;moved=false;sx=e.clientX;sy=e.clientY;var r=b.getBoundingClientRect();ox=r.left;oy=r.top;try{b.setPointerCapture(e.pointerId)}catch(_){}});
+    b.addEventListener("pointermove",function(e){
+      if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;
+      if(!moved&&Math.abs(dx)+Math.abs(dy)<8)return;
+      moved=true;place(b,ox+dx,oy+dy);e.preventDefault();
+    });
+    function end(){if(!down)return;down=false;if(moved)snap(b);setTimeout(function(){moved=false},80)}
+    b.addEventListener("pointerup",end);b.addEventListener("pointercancel",end);
+  }
+  document.addEventListener("click",function(e){
+    if(moved&&e.target.closest&&e.target.closest("#mjBot")){e.stopImmediatePropagation();e.preventDefault()}
+  },true);
+  setInterval(function(){var b=document.getElementById("mjBot");if(b)init(b)},800);
+})();
+</script>
 </body>
 </html>
