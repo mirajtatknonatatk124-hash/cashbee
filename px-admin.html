@@ -729,6 +729,26 @@ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #
     </details>
 
     <details>
+      <summary><span class="ic"><i class="fa-solid fa-dice"></i></span> গেম ও বোনাস (কুইজ, স্ক্র্যাচ, স্পিন)
+        <i class="fa-solid fa-chevron-down ar"></i></summary>
+      <div class="body">
+        <div class="g2">
+          <div class="f"><label>ম্যাথ কুইজ মিন (৳)</label><input type="number" step="0.01" id="c_mathMin"></div>
+          <div class="f"><label>ম্যাথ কুইজ সর্বোচ্চ (৳)</label><input type="number" step="0.01" id="c_mathMax"></div>
+        </div>
+        <div class="f"><label>ম্যাথ কুইজ দৈনিক লিমিট (টি)</label><input type="number" id="c_mathLimit"></div>
+        <div class="g2">
+          <div class="f"><label>স্ক্র্যাচ মিন (৳)</label><input type="number" step="0.01" id="c_scratchMin"></div>
+          <div class="f"><label>স্ক্র্যাচ সর্বোচ্চ (৳)</label><input type="number" step="0.01" id="c_scratchMax"></div>
+        </div>
+        <div class="f"><label>স্ক্র্যাচ দৈনিক লিমিট (টি)</label><input type="number" id="c_scratchLimit"></div>
+        <div class="f"><label>লাকি স্পিন পুরস্কার (কমা দিয়ে, কমপক্ষে ৩টা) যেমন 1,2,3,4,5</label><input id="c_spinPrizes"></div>
+        <div class="f"><label>স্পিন দৈনিক লিমিট (বার)</label><input type="number" id="c_spinLimit"></div>
+        <button class="btn" onclick="saveGames()"><i class="fa-solid fa-floppy-disk"></i> সংরক্ষণ</button>
+      </div>
+    </details>
+
+    <details>
       <summary><span class="ic"><i class="fa-solid fa-play"></i></span> বিজ্ঞাপন সিস্টেম (GigaPub)
         <i class="fa-solid fa-chevron-down ar"></i></summary>
       <div class="body">
@@ -855,7 +875,7 @@ function stg(){ if(!_stg) _stg=firebase.storage(); return _stg; }
 const DEF = {
   appName:"𝗕𝗗 𝗣𝗥𝗢𝗙𝗜𝗧𝗫 ⚡", symbol:"৳", decimals:2,
   botUsername:"BD_ProfitX_Bot", botToken:"", notifyToken:"", support:"", paymentChannel:"", miniAppName:"profitx_app",
-  refReward:1, refRules:"", minRefWithdraw:0,
+  refReward:1, refRules:"", minRefWithdraw:15,
   minWithdraw:50, maxWithdraw:0,
   withdrawSteps:[{amount:50,fee:5},{amount:100,fee:10},{amount:500,fee:25}],
   feeMode:"cut", withdrawNote:"পেমেন্ট ২৪–৭২ ঘণ্টার মধ্যে প্রসেস করা হয়।",
@@ -1107,7 +1127,7 @@ function fillAll(){
   $("c_botToken").value="";
   $("c_notifyToken").value=botToken();
   $("c_refReward").value=num(CFG.refReward,0);
-  $("c_minRefWithdraw").value=num(CFG.minRefWithdraw,0);
+  $("c_minRefWithdraw").value=num(CFG.minRefWithdraw,15);
   $("c_refRules").value=CFG.refRules||"";
   $("c_minWithdraw").value=num(CFG.minWithdraw,0);
   $("c_maxWithdraw").value=num(CFG.maxWithdraw,0);
@@ -1120,6 +1140,9 @@ function fillAll(){
   $("c_adLink").value=CFG.adBackup||CFG.adLink||"";
   $("c_adReward").value=num(CFG.adReward,0.5);
   $("c_dailyAdLimit").value=num(CFG.dailyAdLimit,10);
+  $("c_mathMin").value=num(CFG.mathMin,1); $("c_mathMax").value=num(CFG.mathMax,1); $("c_mathLimit").value=num(CFG.mathLimit,3);
+  $("c_scratchMin").value=num(CFG.scratchMin,1); $("c_scratchMax").value=num(CFG.scratchMax,4); $("c_scratchLimit").value=num(CFG.scratchLimit,3);
+  $("c_spinPrizes").value=(Array.isArray(CFG.spinPrizes)&&CFG.spinPrizes.length?CFG.spinPrizes:[1,2,3,4,5]).join(","); $("c_spinLimit").value=num(CFG.spinLimit,2);
   $("c_adCountdown").value=num(CFG.adCountdown,10);
   $("c_multiAccount").checked=CFG.multiAccount!==false;
   $("c_maintenance").checked=CFG.maintenance===true;
@@ -1150,13 +1173,21 @@ function saveTokens(){
   catch(e){ return toast("এই ব্রাউজারে টোকেন রাখা যাচ্ছে না","err"); }
   savePatch({botToken:"",notifyToken:""},"টোকেন শুধু এই ফোনে সেভ হয়েছে"); }
 function saveReferral(){ savePatch({refReward:num($("c_refReward").value,0),
-  minRefWithdraw:num($("c_minRefWithdraw").value,0),refRules:$("c_refRules").value},"রেফার সেটিং সেভ হয়েছে"); }
+  minRefWithdraw:num($("c_minRefWithdraw").value,15),refRules:$("c_refRules").value},"রেফার সেটিং সেভ হয়েছে"); }
 function saveWithdrawSettings(){ savePatch({minWithdraw:num($("c_minWithdraw").value,0),
   maxWithdraw:num($("c_maxWithdraw").value,0),feeMode:$("c_feeMode").value,
   withdrawNote:$("c_withdrawNote").value},"উত্তোলন সেটিং সেভ হয়েছে"); }
 function saveAds(){ savePatch({adZone:$("c_adZone").value.trim(),adLink:$("c_adLink").value.trim(),gigaId:$("c_adZone").value.trim(),adBackup:$("c_adLink").value.trim(),
   adReward:num($("c_adReward").value,0),dailyAdLimit:Math.max(1,num($("c_dailyAdLimit").value,10)),
   adCountdown:Math.max(5,num($("c_adCountdown").value,10))},"বিজ্ঞাপন সেটিং সেভ হয়েছে"); }
+function saveGames(){
+  var pr=String($("c_spinPrizes").value).split(/[,\s]+/).map(Number).filter(function(x){return x>0});
+  if(pr.length<3) return toast("স্পিনে কমপক্ষে ৩টা পুরস্কার দিন","err");
+  var mm=num($("c_mathMin").value,1), mx=num($("c_mathMax").value,1), sm=num($("c_scratchMin").value,1), sx=num($("c_scratchMax").value,4);
+  if(mx<mm||sx<sm) return toast("সর্বোচ্চ কম হতে পারে না","err");
+  savePatch({mathMin:mm,mathMax:mx,mathLimit:Math.max(1,num($("c_mathLimit").value,3)),
+    scratchMin:sm,scratchMax:sx,scratchLimit:Math.max(1,num($("c_scratchLimit").value,3)),
+    spinPrizes:pr,spinLimit:Math.max(1,num($("c_spinLimit").value,2))},"গেম সেটিং সেভ হয়েছে"); }
 function saveSecurity(){ savePatch({multiAccount:$("c_multiAccount").checked,
   maintenance:$("c_maintenance").checked},"সিকিউরিটি সেভ হয়েছে"); }
 function saveAssets(){ savePatch({uploadImage:CFG.uploadImage||"",

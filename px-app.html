@@ -1736,7 +1736,7 @@ const DEF = {
   botUsername: "BD_ProfitX_Bot", botToken: "", notifyToken: "",
   miniAppName: "profitx_app",
   support: "", paymentChannel: "",
-  refReward: 1, refRules: "", minRefWithdraw: 0, refMinTasks: 0,
+  refReward: 1, refRules: "", minRefWithdraw: 15, refMinTasks: 0,
   minWithdraw: 55, maxWithdraw: 0, usdRate: 120,
   withdrawSteps: [{ amount: 55, fee: 5 }, { amount: 105, fee: 5 }, { amount: 205, fee: 5 }],
   feeMode: "cut",
@@ -5097,7 +5097,7 @@ applyTheme("light");
   function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
   function dayOf(ms){return new Date(ms+6*3600*1000).toISOString().slice(0,10)}
   var L={spins:function(){return Math.max(1,num(CFG.spinLimit,2))},cards:function(){return Math.max(1,num(CFG.scratchLimit,3))}};
-  var prizes=function(){return [1,2,3,4,5]};
+  var prizes=function(){var p=CFG.spinPrizes;if(typeof p==="string")p=p.split(/[,\s]+/);p=Array.isArray(p)?p.map(Number).filter(function(x){return x>0}):[];return p.length>=3?p:[1,2,3,4,5]};
   var COL=["#24c3ae","#FFE600","#5ef4e0","#12b7a1","#FF6A00","#3df4e8"];
   var local={day:"",spins:0,cards:0},deg=0,busy=false,card=null;
 
@@ -5157,7 +5157,7 @@ applyTheme("light");
   }
 
   /* ---------- স্ক্র্যাচ কার্ড ---------- */
-  var smin=function(){return 1},smax=function(){return 4};
+  var smin=function(){return Math.max(0,num(CFG.scratchMin,1))},smax=function(){return Math.max(smin(),num(CFG.scratchMax,4))};
   function scrHTML(){
     var has=left("cards")>0;
     return top("বাকি কার্ড","cards")+
@@ -5200,9 +5200,9 @@ applyTheme("light");
   }
 
   /* ---------- ম্যাথ কুইজ (স্টিকারে ক্লিক) ---------- */
-  function mathMin(){return 1}
-  function mathMax(){return 4}
-  function mathLimit(){return Math.max(1,num(CFG.mathLimit,5))}
+  function mathMin(){return Math.max(0,num(CFG.mathMin,1))}
+  function mathMax(){return Math.max(mathMin(),num(CFG.mathMax,1))}
+  function mathLimit(){return Math.max(1,num(CFG.mathLimit,3))}
   window.mjQuiz=async function(){
     if(!U)return;
     var day=dayKey(),s={};
