@@ -1880,8 +1880,9 @@ function readRefFromUrl() {
       .forEach(k => { const v = sp.get(k); if (v) out.push(v); });
   } catch (e) {}
   try {
+    /* হ্যাশের পুরো টেক্সট স্ক্যান করলে নিজের user id ধরে ফেলত — শুধু tgWebAppStartParam নিই */
     const h = String(location.hash || "").replace(/^#/, "");
-    if (h) out.push(h);
+    if (h) { const hp = new URLSearchParams(h).get("tgWebAppStartParam"); if (hp) out.push(hp); }
   } catch (e) {}
   try {
     const m = String(location.pathname || "").match(/(?:ref|start)[_-]?(\d{4,20})/i);
@@ -1906,7 +1907,9 @@ function captureRef() {
   const fromTg = readRefFromTg();
   let stored = "";
   try { stored = localStorage.getItem(REF_STORE) || ""; } catch (e) {}
-  const best = fromUrl || fromTg || stored;
+  if (stored && UID && stored === String(UID)) { stored = ""; try { localStorage.removeItem(REF_STORE); } catch (e) {} }
+  let best = fromTg || fromUrl || stored;
+  if (best && UID && best === String(UID)) best = "";
   if (best) {
     try { if (best !== stored) localStorage.setItem(REF_STORE, best); } catch (e) {}
   }
@@ -2484,8 +2487,8 @@ function bindTaskCounts() {
    REFERRAL CREDIT — ভেরিফাই ছাড়া কখনো নয়
    ============================================================ */
 function refTasksOk() {
-  const need = num(CFG.refMinTasks, 0);
-  return need <= 0 || doneTaskCount() >= need;
+  /* রেফার কাউন্ট হবে বটে ঢুকে চ্যানেল জয়েন করলেই — টাস্কের শর্ত নেই */
+  return true;
 }
 
 async function maybeCreditReferral(tgUser) {
@@ -5094,7 +5097,7 @@ applyTheme("light");
   function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
   function dayOf(ms){return new Date(ms+6*3600*1000).toISOString().slice(0,10)}
   var L={spins:function(){return Math.max(1,num(CFG.spinLimit,2))},cards:function(){return Math.max(1,num(CFG.scratchLimit,3))}};
-  var prizes=function(){var p=CFG.spinPrizes;return(Array.isArray(p)&&p.length>=3)?p.map(Number).filter(function(x){return x>0}):[2,3,5,4,2,3]};
+  var prizes=function(){return [1,2,3,4,5]};
   var COL=["#24c3ae","#FFE600","#5ef4e0","#12b7a1","#FF6A00","#3df4e8"];
   var local={day:"",spins:0,cards:0},deg=0,busy=false,card=null;
 
@@ -5154,7 +5157,7 @@ applyTheme("light");
   }
 
   /* ---------- স্ক্র্যাচ কার্ড ---------- */
-  var smin=function(){return Math.max(0,num(CFG.scratchMin,1))},smax=function(){return Math.max(smin(),num(CFG.scratchMax,4))};
+  var smin=function(){return 1},smax=function(){return 4};
   function scrHTML(){
     var has=left("cards")>0;
     return top("বাকি কার্ড","cards")+
@@ -5197,8 +5200,8 @@ applyTheme("light");
   }
 
   /* ---------- ম্যাথ কুইজ (স্টিকারে ক্লিক) ---------- */
-  function mathMin(){return Math.max(0,num(CFG.mathMin,1))}
-  function mathMax(){return Math.max(mathMin(),num(CFG.mathMax,3))}
+  function mathMin(){return 1}
+  function mathMax(){return 4}
   function mathLimit(){return Math.max(1,num(CFG.mathLimit,5))}
   window.mjQuiz=async function(){
     if(!U)return;
