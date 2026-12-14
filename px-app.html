@@ -1355,6 +1355,7 @@ new MutationObserver(function(){
     <div class="authF" id="authRowName"><label>আপনার নাম</label><input id="authName" type="text" autocomplete="name" placeholder="নাম লিখুন"></div>
     <div class="authF"><label>মোবাইল নম্বর</label><input id="authPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
     <div class="authF"><label>পাসওয়ার্ড</label><input id="authPw" type="password" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর"></div>
+    <div class="authF" id="authRowRef"><label>রেফার কোড (থাকলে)</label><input id="authRef" type="text" autocapitalize="characters" autocomplete="off" placeholder="যেমন K7M2QX9PAB"></div>
     <div class="authF" id="authRowPw2"><label>পাসওয়ার্ড আবার দিন</label><input id="authPw2" type="password" autocomplete="new-password" placeholder="একই পাসওয়ার্ড আবার লিখুন"></div>
     <div id="authMsg"></div>
     <button id="authBtn" type="button">সাইন আপ করুন</button>
@@ -1772,7 +1773,7 @@ const DEF = {
   botUsername: "BD_ProfitX_Bot", botToken: "", notifyToken: "",
   miniAppName: "profitx_app",
   support: "", paymentChannel: "",
-  refReward: 1, refRules: "", minRefWithdraw: 15, refMinTasks: 0,
+  refReward: 3, refRules: "", minRefWithdraw: 15, refMinTasks: 0,
   minWithdraw: 55, maxWithdraw: 0, usdRate: 120,
   withdrawSteps: [{ amount: 55, fee: 5 }, { amount: 105, fee: 5 }, { amount: 205, fee: 5 }],
   feeMode: "cut",
@@ -1908,6 +1909,13 @@ function digitsOnly(v) {
   const m = s.match(/(\d{4,20})/);
   return m ? m[1] : "";
 }
+const RESOLVED = {};
+function isCodeTok(v) { return !!v && !/^\d+$/.test(String(v)); }
+function refNorm(v) {
+  let t = String(v == null ? "" : v).trim().replace(/^(ref|start)[_-]?/i, "");
+  if (/^[A-Za-z0-9]{10}$/.test(t) && /[A-Za-z]/.test(t)) return t.toUpperCase();
+  return digitsOnly(t);
+}
 function readRefFromUrl() {
   const out = [];
   try {
@@ -1925,7 +1933,7 @@ function readRefFromUrl() {
     if (m) out.push(m[1]);
   } catch (e) {}
   for (let i = 0; i < out.length; i++) {
-    const d = digitsOnly(out[i]);
+    const d = refNorm(out[i]);
     if (d) return d;
   }
   return "";
@@ -1933,7 +1941,7 @@ function readRefFromUrl() {
 function readRefFromTg() {
   try {
     const sp = tg && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : "";
-    const d = digitsOnly(sp);
+    const d = refNorm(sp);
     if (d) return d;
   } catch (e) {}
   return "";
@@ -1944,13 +1952,61 @@ function captureRef() {
   let stored = "";
   try { stored = localStorage.getItem(REF_STORE) || ""; } catch (e) {}
   if (stored && UID && stored === String(UID)) { stored = ""; try { localStorage.removeItem(REF_STORE); } catch (e) {} }
-  let best = fromTg || fromUrl || stored;
-  if (best && UID && best === String(UID)) best = "";
-  if (best) {
-    try { if (best !== stored) localStorage.setItem(REF_STORE, best); } catch (e) {}
+  const raw = fromTg || fromUrl || stored;
+  let best = raw;
+  if (raw && isCodeTok(raw)) best = rcDecode(raw);
+  const keep = best || raw;
+  if (keep) {
+    try { if (keep !== stored) localStorage.setItem(REF_STORE, keep); } catch (e) {}
   }
+  if (best && UID && best === String(UID)) best = "";
   return best;
 }
+/* রেফার কোড = ইউজার আইডির লুকানো রূপ (ডাটাবেস লাগে না) */
+const RC_A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", RC_M = (1n << 50n), RC_K = 0x1B873593A5C3Fn | 1n;
+function rcInvMod(a, m) {
+  let r0 = m, r1 = a % m, t0 = 0n, t1 = 1n;
+  while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [t0, t1] = [t1, t0 - q * t1]; }
+  return ((t0 % m) + m) % m;
+}
+const RC_KI = rcInvMod(RC_K, RC_M);
+function rcChk(u) { return Number(((u * 2654435761n + 40503n) >> 11n) & 0x3fffn); }
+function rcEncode(uid) {
+  try {
+    if (!/^\d{1,11}$/.test(String(uid))) return "";
+    const u = BigInt(String(uid));
+    if (u >= (1n << 36n)) return "";
+    const v = (u << 14n) | BigInt(rcChk(u));
+    const x = (v * RC_K) % RC_M;
+    let c = "";
+    for (let i = 0; i < 10; i++) c += RC_A[Number((x >> BigInt(5 * (9 - i))) & 31n)];
+    return /[A-Z]/.test(c) ? c : "";
+  } catch (e) { return ""; }
+}
+function rcDecode(code) {
+  try {
+    code = String(code || "").trim().toUpperCase();
+    if (code.length !== 10) return "";
+    let x = 0n;
+    for (let i = 0; i < 10; i++) {
+      const k = RC_A.indexOf(code[i]);
+      if (k < 0) return "";
+      x = (x << 5n) | BigInt(k);
+    }
+    const v = (x * RC_KI) % RC_M;
+    const u = v >> 14n;
+    if (Number(v & 0x3fffn) !== rcChk(u)) return "";
+    return u.toString();
+  } catch (e) { return ""; }
+}
+async function lookupRefCode(code) { return rcDecode(code); }
+async function resolveRefCode() { return; }
+async function ensureRefCode() {
+  if (!U || !UID) return;
+  const c = rcEncode(UID);
+  if (c) U.refCode = c;
+}
+
 function startParam() { return captureRef() || ""; }
 function clearStoredRef() { try { localStorage.removeItem(REF_STORE); } catch (e) {} }
 
@@ -2024,6 +2080,7 @@ async function startUser(tgUser) {
     return;
   }
 
+  await resolveRefCode();
   /* রেফার আগে সেভ (কিন্তু refCredited=false, joinedVerified=false) */
   await saveRefEarly(tgUser);
 
@@ -2436,6 +2493,7 @@ function authFlow() {
       $("authTabL").classList.toggle("on", !su);
       $("authRowName").style.display = su ? "" : "none";
       $("authRowPw2").style.display = su ? "" : "none";
+      $("authRowRef").style.display = (su && !(U && U.refBy)) ? "" : "none";
       $("authTitle").textContent = su ? "অ্যাকাউন্ট খুলুন" : "লগ ইন করুন";
       $("authSub").textContent = su ? "একবার সাইন আপ করলে যেকোনো সময় লগ ইন করে আপনার অ্যাকাউন্ট পাবেন" : "মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে আপনার অ্যাকাউন্টে ঢুকুন";
       $("authPw").autocomplete = su ? "new-password" : "current-password";
@@ -2461,6 +2519,14 @@ function authFlow() {
           if (taken && String(taken) !== String(UID)) { setMsg("এই নম্বর আগেই ব্যবহার হয়েছে — লগ ইন করুন"); return; }
           await db.ref("creds/" + UID).set({ phone: phone, pw: hash, name: name, at: Date.now() });
           try { await db.ref("phones/" + phone).set(String(UID)); } catch (e) {}
+          const rc = String($("authRef").value || "").trim();
+          if (rc && U && !U.refBy && U.refCredited !== true) {
+            let ruid = isCodeTok(rc) ? await lookupRefCode(rc) : digitsOnly(rc);
+            if (!ruid && /^[A-Za-z0-9]{10}$/.test(rc)) ruid = await lookupRefCode(rc);
+            if (!ruid || String(ruid) === String(UID)) { setMsg("রেফার কোড সঠিক নয় — ঠিক করুন অথবা ঘরটা খালি রাখুন"); return; }
+            await db.ref("users/" + UID).update({ refBy: String(ruid) });
+            U.refBy = String(ruid);
+          }
           await db.ref("users/" + UID).update({ acctOk: true, phone: phone, accName: name });
           if (U) { U.acctOk = true; U.phone = phone; U.accName = name; }
           ov.classList.remove("on");
@@ -2501,6 +2567,7 @@ async function proceed(tgUser) {
   try {
     await ensureUser(tgUser || CURRENT_USER);
     if (U && U.banned !== true && U.acctOk !== true) await authFlow();
+    try { await ensureRefCode(); } catch (e) {}
     $("app").classList.remove("hide");
     $("boot").style.display = "none";
 
@@ -2623,6 +2690,7 @@ function refTasksOk() {
 
 async function maybeCreditReferral(tgUser) {
   if (!U || !UID) return;
+  if (U.acctOk !== true) return; /* সাইন আপ শেষ হলেই রেফার গোনা হবে */
   if (U.refCredited === true) { clearStoredRef(); return; }
 
   const refId = String(U.refBy || startParam() || "");
@@ -2663,7 +2731,7 @@ async function creditReferral(refId, member) {
     const flag = await db.ref("users/" + UID + "/refCredited").transaction(c => (c === true ? undefined : true));
     if (!flag || !flag.committed) return;
 
-    const bonus = num(CFG.refReward, 1);
+    const bonus = num(CFG.refReward, 3);
     let ok = false;
     try {
       const r = await db.ref("users/" + refId).transaction(u => {
@@ -2798,7 +2866,7 @@ function renderAll() {
 function refShareLink() {
   const b = botName();
   if (!b || !UID) return "";
-  return "https://t.me/" + b + "/" + appSlug() + "?startapp=" + UID;
+  return "https://t.me/" + b + "/" + appSlug() + "?startapp=" + ((U && U.refCode) ? U.refCode : UID);
 }
 
 function doneTaskCount() {
@@ -4996,6 +5064,7 @@ applyTheme("light");
 
   /* ---------- রেফার পেজ ---------- */
   var refBox=document.createElement("div");refBox.id="ajRef";g("page-team").prepend(refBox);
+  window.ajCopyCode=function(){var c=(U&&U.refCode)||String(UID);try{navigator.clipboard.writeText(c).then(function(){toast("রেফার কোড কপি হয়েছে","ok")},function(){toast(c,"ok")})}catch(e){toast(c,"ok")}};
   function goal(){return Math.max(1,num(CFG.refGoal,20))}
   function goalBonus(){return num(CFG.refGoalBonus,55)}
   function comm(){return num(CFG.refCommission,10)}
@@ -5016,18 +5085,19 @@ applyTheme("light");
       return '<div class="ajrefrow"><div class="av">'+(r.photo?'<img src="'+esc(r.photo)+'" alt="">':esc(String(nm).charAt(0).toUpperCase()))+'</div><div class="m">'+esc(nm)+'<small>'+dt(r.at)+'</small></div><div class="a">+'+money(r.bonus!=null?r.bonus:CFG.refReward)+'</div></div>'}).join("")
       :'<div class="ajempty">এখনো কোনো বন্ধু জয়েন করেনি। আপনার লিংক শেয়ার করে আয় শুরু করুন!</div>';
     refBox.innerHTML=
-      (function(){var NR=num(CFG.minRefWithdraw,0),RW=num(CFG.refReward,1),pr=NR?Math.min(100,have/NR*100):100;
+      (function(){var NR=num(CFG.minRefWithdraw,0),RW=num(CFG.refReward,3),pr=NR?Math.min(100,have/NR*100):100;
         return '<div class="ajc" style="text-align:center"><div style="font-weight:800;font-size:16px">প্রতি রেফার '+sym()+bn(RW)+' · কমিশন '+bn(comm())+'%</div>'+
         (NR?'<div style="margin:6px 0 2px;font-size:13px">টাকা তুলতে কমপক্ষে <b>'+bn(NR)+' জন</b> রেফার লাগবে</div>'+
           '<div class="ajprog"><span>আপনার রেফার: '+bn(Math.min(have,NR))+'/'+bn(NR)+' জন</span><b>'+(have>=NR?"উত্তোলন চালু ✅":"আরও "+bn(NR-have)+" জন বাকি")+'</b></div>'+
           '<div class="ajtrack"><i style="width:'+pr+'%"></i></div>':'')+'</div>'})()+
       '<div class="ajban"><div class="ajlogo">⚡<b>BD PROFITX</b></div><div></div>'+
         '<div class="ajbanr"><div class="ajbt">বন্ধুদের <span>রেফার</span> করে আয় করুন</div>'+
-          '<div class="ajbrow"><div class="ajpill">👥<br>প্রতি রেফার</div><i class="fa-solid fa-arrow-right"></i><div class="ajamt">'+sym()+bn(num(CFG.refReward,1))+'<small>+ '+bn(comm())+'% কমিশন!</small></div></div></div>'+
+          '<div class="ajbrow"><div class="ajpill">👥<br>প্রতি রেফার</div><i class="fa-solid fa-arrow-right"></i><div class="ajamt">'+sym()+bn(num(CFG.refReward,3))+'<small>+ '+bn(comm())+'% কমিশন!</small></div></div></div>'+
         '<div class="ajonly"><i class="fa-regular fa-circle-info"></i> শুধুমাত্র নতুন ব্যবহারকারীদের জন্য প্রযোজ্য।</div></div>'+
       '<div class="ajc" style="text-align:center"><span class="ajtag"><i class="fa-solid fa-percent"></i> বন্ধুর প্রতিটি কাজের '+bn(comm())+'% লাইফটাইম কমিশন!</span>'+
         '<button class="ajtgbtn" onclick="g_(\'shareBtn\').click()"><i class="fa-brands fa-telegram"></i> টেলিগ্রামে বন্ধুদের শেয়ার করুন</button>'+
-        '<div class="ajlink"><i class="fa-solid fa-link l"></i><span>'+esc(refShareLink()||"")+'</span><button onclick="g_(\'copyBtn\').click()">কপি</button></div></div>'+
+        '<div class="ajlink"><i class="fa-solid fa-link l"></i><span>'+esc(refShareLink()||"")+'</span><button onclick="g_(\'copyBtn\').click()">কপি</button></div>'+
+          '<div class="ajlink" style="margin-top:8px"><i class="fa-solid fa-hashtag l"></i><span>রেফার কোড: <b id="ajCodeTxt">'+esc((U&&U.refCode)||String(UID))+'</b></span><button onclick="ajCopyCode()">কপি</button></div></div>'+
       '<div class="ajst3"><div><span>সফল রেফার</span><b>'+bn(have)+' জন</b></div><div><span>মোট রেফার আয়</span><b>'+sym()+bn(nf(U.refEarned,2))+'</b></div><div><span>টাস্ক কমিশন</span><b>'+bn(comm())+'%</b></div></div>'+
       '<div class="ajc"><div class="ajgh"><span><i class="fa-solid fa-chart-column" style="color:#24c3ae"></i> দৈনিক রেফার আয়ের গ্রাফ</span><em>৭ দিন: '+sym()+bn(nf(tot))+'</em></div><div class="ajbars">'+bars+'</div></div>'+
       '<div class="ajc"><div class="ajgh"><span><i class="fa-solid fa-bullseye" style="color:#24c3ae"></i> '+bn(G)+' জন রেফার বোনাস</span><span class="ajchip">'+sym()+bn(B)+' ক্যাশ</span></div>'+
