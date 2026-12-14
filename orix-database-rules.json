@@ -1,0 +1,85 @@
+{
+  "rules": {
+    ".read": "auth != null && auth.uid === 'YOUR_ADMIN_UID'",
+    ".write": "auth != null && auth.uid === 'YOUR_ADMIN_UID'",
+    "config": {
+      ".read": true
+    },
+    "tasks": {
+      ".read": true
+    },
+    "refCodes": {
+      ".read": true,
+      "$c": {
+        ".write": "auth != null && !data.exists()"
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !data.exists()",
+        "orx": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= (data.exists() ? data.val() : 0) + root.child('config/maxStep').val()"
+        },
+        "usdc": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= (data.exists() ? data.val() : 0) + root.child('config/maxStep').val()"
+        },
+        "done": {
+          "$t": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists()"
+          }
+        },
+        "name": {
+          ".write": "auth != null && auth.uid === $uid"
+        },
+        "tg": {
+          ".write": "auth != null && auth.uid === $uid"
+        },
+        "code": {
+          ".write": "auth != null && auth.uid === $uid"
+        },
+        "joined": {
+          ".write": "auth != null && auth.uid === $uid"
+        },
+        "streak": {
+          ".write": "auth != null && auth.uid === $uid"
+        },
+        "last": {
+          ".write": "auth != null && auth.uid === $uid"
+        },
+        "refBy": {
+          ".write": "auth != null && auth.uid === $uid"
+        },
+        "spin": {
+          ".write": "auth != null && auth.uid === $uid"
+        },
+        "eth": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= (data.exists() ? data.val() : 0) + root.child('config/maxStep').val()"
+        },
+        "bnb": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= (data.exists() ? data.val() : 0) + root.child('config/maxStep').val()"
+        }
+      }
+    },
+    "referrals": {
+      "$ref": {
+        ".read": "auth != null && auth.uid === $ref",
+        "$u": {
+          ".write": "auth != null && ((!data.exists() && auth.uid === $u) || auth.uid === $ref)"
+        }
+      }
+    },
+    "withdrawals": {
+      ".indexOn": [
+        "t"
+      ],
+      "$w": {
+        ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid && newData.child('status').val() === 'pending'"
+      }
+    }
+  }
+}
