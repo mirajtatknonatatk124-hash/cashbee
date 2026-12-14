@@ -744,6 +744,12 @@ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #
         <div class="f"><label>স্ক্র্যাচ দৈনিক লিমিট (টি)</label><input type="number" id="c_scratchLimit"></div>
         <div class="f"><label>লাকি স্পিন পুরস্কার (কমা দিয়ে, কমপক্ষে ৩টা) যেমন 1,2,3,4,5</label><input id="c_spinPrizes"></div>
         <div class="f"><label>স্পিন দৈনিক লিমিট (বার)</label><input type="number" id="c_spinLimit"></div>
+        <div class="f"><label>৭ দিনের ডেইলি বোনাস (৭টা সংখ্যা, কমা দিয়ে) যেমন 1,2,3,4,5,6,7</label><input id="c_dailyRewards"></div>
+        <div class="f"><label>সাইন আপ (ওয়েলকাম) বোনাস (৳)</label><input type="number" step="0.01" id="c_welcomeReward"></div>
+        <div class="f"><label>ক্লিকে অ্যাড দেখানো</label><select id="c_clickAdOn"><option value="1">চালু</option><option value="0">বন্ধ</option></select></div>
+        <div class="f"><label>দুইটা অ্যাডের মধ্যে বিরতি (সেকেন্ড, কমপক্ষে ১০)</label><input type="number" id="c_clickAdGap"></div>
+        <div class="f"><label>Monetag জোন আইডি (ক্লিক অ্যাড ও ১৫ সেকেন্ড অ্যাড)</label><input id="c_monetagZone"></div>
+        <div class="f"><label>Adsgram ব্লক আইডি</label><input id="c_adsgramBlockId"></div>
         <button class="btn" onclick="saveGames()"><i class="fa-solid fa-floppy-disk"></i> সংরক্ষণ</button>
       </div>
     </details>
@@ -1142,6 +1148,10 @@ function fillAll(){
   $("c_dailyAdLimit").value=num(CFG.dailyAdLimit,10);
   $("c_mathMin").value=num(CFG.mathMin,1); $("c_mathMax").value=num(CFG.mathMax,1); $("c_mathLimit").value=num(CFG.mathLimit,3);
   $("c_scratchMin").value=num(CFG.scratchMin,1); $("c_scratchMax").value=num(CFG.scratchMax,4); $("c_scratchLimit").value=num(CFG.scratchLimit,3);
+  $("c_dailyRewards").value=(Array.isArray(CFG.dailyRewards)&&CFG.dailyRewards.length>=7?CFG.dailyRewards:[1,2,3,4,5,6,7]).join(",");
+  $("c_welcomeReward").value=(CFG.welcomeReward!==undefined&&CFG.welcomeReward!==""?CFG.welcomeReward:2);
+  $("c_clickAdOn").value=(CFG.clickAdOn===false||CFG.clickAdOn==="false")?"0":"1"; $("c_clickAdGap").value=num(CFG.clickAdGap,45);
+  $("c_monetagZone").value=CFG.monetagZone||""; $("c_adsgramBlockId").value=CFG.adsgramBlockId||"";
   $("c_spinPrizes").value=(Array.isArray(CFG.spinPrizes)&&CFG.spinPrizes.length?CFG.spinPrizes:[1,2,3,4,5]).join(","); $("c_spinLimit").value=num(CFG.spinLimit,2);
   $("c_adCountdown").value=num(CFG.adCountdown,10);
   $("c_multiAccount").checked=CFG.multiAccount!==false;
@@ -1185,9 +1195,14 @@ function saveGames(){
   if(pr.length<3) return toast("স্পিনে কমপক্ষে ৩টা পুরস্কার দিন","err");
   var mm=num($("c_mathMin").value,1), mx=num($("c_mathMax").value,1), sm=num($("c_scratchMin").value,1), sx=num($("c_scratchMax").value,4);
   if(mx<mm||sx<sm) return toast("সর্বোচ্চ কম হতে পারে না","err");
+  var dr=String($("c_dailyRewards").value).split(/[,\s]+/).filter(function(x){return x!==""}).map(Number);
+  if(dr.length!==7||dr.some(function(x){return isNaN(x)||x<0})) return toast("ডেইলি বোনাসে ঠিক ৭টা সংখ্যা দিন","err");
   savePatch({mathMin:mm,mathMax:mx,mathLimit:Math.max(1,num($("c_mathLimit").value,3)),
     scratchMin:sm,scratchMax:sx,scratchLimit:Math.max(1,num($("c_scratchLimit").value,3)),
-    spinPrizes:pr,spinLimit:Math.max(1,num($("c_spinLimit").value,2))},"গেম সেটিং সেভ হয়েছে"); }
+    spinPrizes:pr,spinLimit:Math.max(1,num($("c_spinLimit").value,2)),
+    dailyRewards:dr,welcomeReward:Math.max(0,num($("c_welcomeReward").value,2)),
+    clickAdOn:$("c_clickAdOn").value==="1",clickAdGap:Math.max(10,num($("c_clickAdGap").value,45)),
+    monetagZone:$("c_monetagZone").value.trim(),adsgramBlockId:$("c_adsgramBlockId").value.trim()},"গেম সেটিং সেভ হয়েছে"); }
 function saveSecurity(){ savePatch({multiAccount:$("c_multiAccount").checked,
   maintenance:$("c_maintenance").checked},"সিকিউরিটি সেভ হয়েছে"); }
 function saveAssets(){ savePatch({uploadImage:CFG.uploadImage||"",
@@ -1518,12 +1533,14 @@ function drawUsers(){
       +'<div class="mid"><div class="t1">'+esc(u.name||"User")
       +(banned?' <span class="pill banned">banned</span>':"")+'</div>'
       +'<div class="t2">'+esc(x.uid)+uname+' · 👥 '+num(u.refCount)+'</div>'
+      +'<div class="t2">📱 '+esc(u.phone||"সাইন আপ হয়নি")+(u.accName?' · 👤 '+esc(u.accName):"")+'</div>'
       +'<div class="t2">▶ আজ অ্যাড '+(u.ads&&u.ads.day===bdKey(Date.now())?num(u.ads.count):0)+' (বোনাস) · মোট '+num(u.adTotal)+'</div></div>'
       +'<div class="amt in">'+money(u.balance)+'</div>'
       +'<div class="acts full">'
       +'<button class="mb plus" data-act="adj" data-uid="'+esc(x.uid)+'" data-sign="1"><i class="fa-solid fa-plus"></i></button>'
       +'<button class="mb minus" data-act="adj" data-uid="'+esc(x.uid)+'" data-sign="-1"><i class="fa-solid fa-minus"></i></button>'
       +'<button class="mb '+(banned?"unban":"ban")+'" data-act="ban" data-uid="'+esc(x.uid)+'"><i class="fa-solid fa-'+(banned?"unlock":"ban")+'"></i></button>'
+      +'<button class="mb note" data-act="pw" data-uid="'+esc(x.uid)+'"><i class="fa-solid fa-key"></i></button>'
       +'<button class="mb note" data-act="note" data-uid="'+esc(x.uid)+'"><i class="fa-solid fa-envelope"></i></button>'
       +'<button class="mb del" data-act="delUser" data-uid="'+esc(x.uid)+'"><i class="fa-solid fa-trash"></i></button>'
       +'</div></div>';
@@ -1644,6 +1661,30 @@ async function sendBot(uid,text,photo,buttons){
       method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     var j=await r.json(); return !!(j&&j.ok===true);
   }catch(e){ return false; }
+}
+/* ইউজারের পাসওয়ার্ড রিসেট (পাসওয়ার্ড হ্যাশ করে রাখা হয়, তাই দেখা যায় না — নতুন দেওয়া যায়) */
+function acctHash(phone, pw){
+  var str=phone+":"+pw+":pxsalt1";
+  try{ if(window.crypto&&crypto.subtle&&window.TextEncoder){
+    return crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}); } }catch(e){}
+  var h=5381; for(var i=0;i<str.length;i++) h=((h<<5)+h+str.charCodeAt(i))|0;
+  return Promise.resolve("f"+(h>>>0).toString(16));
+}
+function openPwReset(uid){
+  openSheet("পাসওয়ার্ড রিসেট · "+uid,
+    '<div class="f"><label>নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="pwNew" type="text" placeholder="নতুন পাসওয়ার্ড"></div>'
+    +'<button class="btn" onclick="doPwReset(\''+esc(uid)+'\')"><i class="fa-solid fa-key"></i> রিসেট করুন</button>');
+}
+async function doPwReset(uid){
+  var np=String($("pwNew").value||"");
+  if(np.length<6) return toast("কমপক্ষে ৬ অক্ষর দিন","err");
+  busy(true);
+  try{
+    var cr=(await db.ref("creds/"+uid).once("value")).val();
+    if(!cr||!cr.phone){ busy(false); return toast("এই ইউজার এখনো সাইন আপ করেনি","err"); }
+    await db.ref("creds/"+uid).update({pw:await acctHash(cr.phone,np)});
+    busy(false); toast("পাসওয়ার্ড বদলানো হয়েছে","ok");
+  }catch(e){ busy(false); toast("ব্যর্থ","err"); }
 }
 async function delUser(uid){
   confirmDanger("ইউজার ডিলিট · "+uid,"এই ইউজারের সব ডাটা মুছে যাবে।","DELETE",async function(){
@@ -2218,6 +2259,7 @@ document.addEventListener("click",function(ev){
   if(a==="adj"){ openAdjust(uid,parseInt(el.getAttribute("data-sign"),10)); return; }
   if(a==="ban"){ toggleBan(uid); return; }
   if(a==="note"){ openNoticeTo(uid); return; }
+  if(a==="pw"){ openPwReset(uid); return; }
   if(a==="delUser"){ delUser(uid); return; }
   if(a==="sendNotice"){ sendUserNotice(); return; }
   if(a==="wdOk"){ approveWd(k); return; }

@@ -1211,6 +1211,26 @@ body[data-hoff~="withdraw"] [data-h="withdraw"],body[data-hoff~="lb"] [data-h="l
 #adCard .adprog .pb{height:7px;border-radius:7px;background:rgba(255,255,255,.12)!important;overflow:hidden}
 #adCard .adprog .pf{height:100%;border-radius:7px;background:linear-gradient(90deg,#FDE047,#F59E0B,#4aeaaf)!important}
 </style>
+<style id="authCss">
+#authOv{position:fixed;inset:0;z-index:9995;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto;
+  background:radial-gradient(900px 500px at 15% -10%,var(--glow-a),transparent 60%),radial-gradient(700px 480px at 100% 0%,var(--glow-b),transparent 60%),var(--bg);color:var(--ink);font-family:inherit}
+#authOv.on{display:flex}
+.authBox{width:100%;max-width:400px;background:linear-gradient(160deg,var(--card-a),var(--card-b));border:1px solid var(--stroke);border-radius:24px;padding:22px 18px 18px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.authLogo{width:56px;height:56px;margin:0 auto 10px;border-radius:18px;display:grid;place-items:center;font-size:24px;color:#fff;background:linear-gradient(140deg,#24c3ae,#17a28f);box-shadow:0 12px 28px rgba(34,197,175,.4)}
+.authBox h2{margin:0;text-align:center;font-size:20px}
+.authBox .asub{margin:4px 0 14px;text-align:center;font-size:13px;color:var(--muted)}
+.authTabs{display:flex;gap:6px;background:var(--soft);border:1px solid var(--stroke);border-radius:14px;padding:4px;margin-bottom:14px}
+.authTabs button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:800;font-size:14px;padding:9px 0;border-radius:11px;cursor:pointer}
+.authTabs button.on{background:linear-gradient(140deg,#24c3ae,#17a28f);color:#fff;box-shadow:0 6px 16px rgba(34,197,175,.35)}
+.authF{margin-bottom:11px}
+.authF label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin:0 0 5px 2px}
+.authF input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1.5px solid var(--stroke);background:var(--input-bg);color:var(--ink);font:inherit;font-size:15px;outline:none}
+.authF input:focus{border-color:#24c3ae;box-shadow:0 0 0 3px rgba(36,195,174,.18)}
+#authMsg{min-height:18px;margin:2px 2px 8px;font-size:12.5px;font-weight:700;color:#FB7185;text-align:center}
+#authBtn{width:100%;border:0;border-radius:15px;padding:14px;font:inherit;font-size:15.5px;font-weight:900;color:#fff;cursor:pointer;background:linear-gradient(140deg,#24c3ae,#17a28f);box-shadow:0 10px 24px rgba(34,197,175,.38)}
+#authBtn:disabled{opacity:.6}
+.authNote{margin-top:10px;text-align:center;font-size:11.5px;color:var(--dim)}
+</style>
 </head>
 <body data-theme="dark">
 
@@ -1326,6 +1346,22 @@ new MutationObserver(function(){
 </div>
 
 <!-- GATE -->
+<div id="authOv">
+  <div class="authBox">
+    <div class="authLogo"><i class="fa-solid fa-user-shield"></i></div>
+    <h2 id="authTitle">অ্যাকাউন্ট খুলুন</h2>
+    <p class="asub" id="authSub">একবার সাইন আপ করলে যেকোনো সময় লগ ইন করে আপনার অ্যাকাউন্ট পাবেন</p>
+    <div class="authTabs"><button id="authTabS" class="on" type="button">সাইন আপ</button><button id="authTabL" type="button">লগ ইন</button></div>
+    <div class="authF" id="authRowName"><label>আপনার নাম</label><input id="authName" type="text" autocomplete="name" placeholder="নাম লিখুন"></div>
+    <div class="authF"><label>মোবাইল নম্বর</label><input id="authPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+    <div class="authF"><label>পাসওয়ার্ড</label><input id="authPw" type="password" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর"></div>
+    <div class="authF" id="authRowPw2"><label>পাসওয়ার্ড আবার দিন</label><input id="authPw2" type="password" autocomplete="new-password" placeholder="একই পাসওয়ার্ড আবার লিখুন"></div>
+    <div id="authMsg"></div>
+    <button id="authBtn" type="button">সাইন আপ করুন</button>
+    <div class="authNote">পাসওয়ার্ড মনে রাখুন, অন্য কাউকে দেবেন না</div>
+  </div>
+</div>
+
 <div id="gate" class="overlay">
   <div class="sheet gsheet" id="gateSheet">
     <div class="gicon" id="gateIcon"><i class="fa-solid fa-shield-halved"></i></div>
@@ -1978,6 +2014,7 @@ async function boot() {
 async function startUser(tgUser) {
   CURRENT_USER = tgUser;
   UID = String(tgUser.id);
+  try { const o = localStorage.getItem("px_uid"); if (o) UID = String(o); } catch (e) {}
   GATE_DONE = false;
 
   if (!deviceAllowed()) {
@@ -2366,11 +2403,104 @@ async function saveRefEarly(tgUser) {
 /* ============================================================
    PROCEED
    ============================================================ */
+/* ============================================================
+   সাইন আপ / লগ ইন
+   ============================================================ */
+function acctHash(phone, pw) {
+  const str = phone + ":" + pw + ":pxsalt1";
+  try {
+    if (window.crypto && crypto.subtle && window.TextEncoder) {
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str))
+        .then(b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join(""));
+    }
+  } catch (e) {}
+  let h = 5381;
+  for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+  return Promise.resolve("f" + (h >>> 0).toString(16));
+}
+function acctPhone(v) {
+  let d = String(v || "").replace(/[০-৯]/g, c => "০১২৩৪৫৬৭৮৯".indexOf(c)).replace(/\D/g, "");
+  if (d.indexOf("880") === 0) d = d.slice(2);
+  if (d.length === 10 && d[0] === "1") d = "0" + d;
+  return /^01[3-9]\d{8}$/.test(d) ? d : "";
+}
+function authFlow() {
+  return new Promise(resolve => {
+    const ov = $("authOv"), msg = $("authMsg"), btn = $("authBtn");
+    let mode = "signup", busy = false;
+    const setMsg = t => { msg.textContent = t || ""; };
+    function setMode(m) {
+      mode = m; setMsg("");
+      const su = m === "signup";
+      $("authTabS").classList.toggle("on", su);
+      $("authTabL").classList.toggle("on", !su);
+      $("authRowName").style.display = su ? "" : "none";
+      $("authRowPw2").style.display = su ? "" : "none";
+      $("authTitle").textContent = su ? "অ্যাকাউন্ট খুলুন" : "লগ ইন করুন";
+      $("authSub").textContent = su ? "একবার সাইন আপ করলে যেকোনো সময় লগ ইন করে আপনার অ্যাকাউন্ট পাবেন" : "মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে আপনার অ্যাকাউন্টে ঢুকুন";
+      $("authPw").autocomplete = su ? "new-password" : "current-password";
+      btn.textContent = su ? "সাইন আপ করুন" : "লগ ইন করুন";
+    }
+    $("authTabS").onclick = () => setMode("signup");
+    $("authTabL").onclick = () => setMode("login");
+    btn.onclick = async () => {
+      if (busy) return;
+      const phone = acctPhone($("authPhone").value);
+      const pw = $("authPw").value;
+      if (!phone) return setMsg("সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)");
+      if (pw.length < 6) return setMsg("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন");
+      busy = true; btn.disabled = true; setMsg("");
+      try {
+        const hash = await acctHash(phone, pw);
+        if (mode === "signup") {
+          const name = $("authName").value.trim();
+          if (name.length < 2) { setMsg("আপনার নাম লিখুন"); return; }
+          if (pw !== $("authPw2").value) { setMsg("দুইটা পাসওয়ার্ড মিলছে না"); return; }
+          let taken = null;
+          try { taken = (await db.ref("phones/" + phone).once("value")).val(); } catch (e) {}
+          if (taken && String(taken) !== String(UID)) { setMsg("এই নম্বর আগেই ব্যবহার হয়েছে — লগ ইন করুন"); return; }
+          await db.ref("creds/" + UID).set({ phone: phone, pw: hash, name: name, at: Date.now() });
+          try { await db.ref("phones/" + phone).set(String(UID)); } catch (e) {}
+          await db.ref("users/" + UID).update({ acctOk: true, phone: phone, accName: name });
+          if (U) { U.acctOk = true; U.phone = phone; U.accName = name; }
+          ov.classList.remove("on");
+          haptic("ok");
+          resolve();
+        } else {
+          let uid = null;
+          try { uid = (await db.ref("phones/" + phone).once("value")).val(); } catch (e) {}
+          if (!uid) { setMsg("এই নম্বরে অ্যাকাউন্ট পাওয়া যায়নি"); return; }
+          const cr = (await db.ref("creds/" + uid).once("value")).val();
+          if (!cr || cr.pw !== hash) { setMsg("পাসওয়ার্ড ভুল"); return; }
+          if (String(uid) === String(UID)) {
+            await db.ref("users/" + UID).update({ acctOk: true, phone: phone });
+            if (U) { U.acctOk = true; U.phone = phone; }
+            ov.classList.remove("on");
+            resolve();
+          } else {
+            try { localStorage.setItem("px_uid", String(uid)); localStorage.setItem("ebd_device", String(uid)); } catch (e) {}
+            location.reload();
+          }
+        }
+      } catch (e) {
+        console.error(e);
+        setMsg("কানেকশন সমস্যা, আবার চেষ্টা করুন");
+      } finally {
+        busy = false; btn.disabled = false;
+      }
+    };
+    $("boot").style.display = "none";
+    setMode("signup");
+    ov.classList.add("on");
+  });
+}
+
 async function proceed(tgUser) {
   CURRENT_USER = tgUser || CURRENT_USER;
   
   try {
     await ensureUser(tgUser || CURRENT_USER);
+    if (U && U.banned !== true && U.acctOk !== true) await authFlow();
     $("app").classList.remove("hide");
     $("boot").style.display = "none";
 
@@ -4386,6 +4516,7 @@ function bind2(){
  document.querySelectorAll(".rz-lk").forEach(function(b){b.onclick=function(){try{openLink(this.getAttribute("data-url"))}catch(e){window.open(this.getAttribute("data-url"),"_blank")}}})}
 function merge(v){v=v||{};var n=v.n||{},o=JSON.parse(JSON.stringify(DEFN));
  ["welcome","adm","friday","weekly","scratch","wheel","hilo","coin","flash","happy","profile"].forEach(function(k){N[k]=Object.assign({},o[k],(n[k]&&typeof n[k]==="object")?n[k]:{})});
+ if(CFG.welcomeReward!==undefined&&CFG.welcomeReward!==null&&CFG.welcomeReward!==""){N.welcome.reward=num(CFG.welcomeReward,2)}
  N.wheel.prizes=Array.isArray(n.wheel&&n.wheel.prizes)&&n.wheel.prizes.length?n.wheel.prizes:o.wheel.prizes;
  N.win={};["morning","noon","night"].forEach(function(k){N.win[k]=Object.assign({},o.win[k],(n.win&&n.win[k])||{})});
  ["refMile","taskMile","earnMile","login","guide"].forEach(function(k){N[k]=Array.isArray(n[k])?n[k]:o[k]});
@@ -4825,7 +4956,7 @@ applyTheme("light");
   window.ajClose=close;
 
   /* ---------- ডেইলি রিওয়ার্ড ---------- */
-  function rewards(){var r=CFG.dailyRewards;return(Array.isArray(r)&&r.length>=7)?r.slice(0,7).map(Number):[3,4,5,6,7,10,15]}
+  function rewards(){var r=CFG.dailyRewards;return(Array.isArray(r)&&r.length>=7)?r.slice(0,7).map(Number):[1,2,3,4,5,6,7]}
   function dailyModal(streak,claimedNow,amt){
     var R=rewards(),h='<div class="ajgi"><i class="fa-solid fa-gift"></i></div><h2>৭ দিনের ডেইলি রিওয়ার্ড</h2><div class="ajdays">';
     for(var d=1;d<=7;d++){var on=d<=streak;
@@ -5429,7 +5560,7 @@ applyTheme("light");
   dCard.className="ajdc";mCard.className="ajms";vCard.className="ajvd";vCard.style.display="none";
   if(anchor){anchor.after(dCard);dCard.after(mCard);mCard.after(vCard)}
   try{db.ref("config/mjArt/video").on("value",function(s){vLink=s.val()||"";vCard.style.display=vLink?"flex":"none"})}catch(e){}
-  function rewardsList(){var r=CFG.dailyRewards;return(Array.isArray(r)&&r.length>=7)?r.slice(0,7).map(Number):[3,4,5,6,7,10,15]}
+  function rewardsList(){var r=CFG.dailyRewards;return(Array.isArray(r)&&r.length>=7)?r.slice(0,7).map(Number):[1,2,3,4,5,6,7]}
   function renderHome(){
     if(!U)return;
     var d=U.ajDaily||{},k=dayKey(),yest=dayOf(Date.now()-864e5),got=d.last===k,n=(got||d.last===yest)?num(d.streak):0,R=rewardsList(),h="";
@@ -5761,6 +5892,60 @@ return r}})();
     if(moved&&e.target.closest&&e.target.closest("#mjBot")){e.stopImmediatePropagation();e.preventDefault()}
   },true);
   setInterval(function(){var b=document.getElementById("mjBot");if(b)init(b)},800);
+})();
+</script>
+<script id="clickAds">
+/* ক্লিকে অ্যাড: বাটন/মেনুতে ক্লিক করলে (নির্দিষ্ট বিরতিতে) অ্যাড দেখিয়ে তারপর কাজটা চলে */
+(function(){
+  var last=Date.now(),busy=false,pass=false,sdkP={};
+  function zone(){return String((CFG&&CFG.monetagZone)||"").trim()}
+  function giga(){try{return String((CFG&&(CFG.gigaId||CFG.adZone))||"").trim()}catch(e){return ""}}
+  function on(){return !!CFG&&CFG.clickAdOn!==false&&CFG.clickAdOn!=="false"&&(zone()||giga())}
+  function gap(){var g=parseFloat(CFG&&CFG.clickAdGap);return Math.max(10,isNaN(g)?45:g)*1000}
+  function loadMonetag(id){
+    if(typeof window["show_"+id]==="function")return Promise.resolve();
+    if(sdkP[id])return sdkP[id];
+    sdkP[id]=new Promise(function(res,rej){var el=document.createElement("script");el.src="https://libtl.com/sdk.js";el.setAttribute("data-zone",id);el.setAttribute("data-sdk","show_"+id);
+      el.onload=function(){setTimeout(res,500)};el.onerror=function(){delete sdkP[id];rej(new Error("sdk"))};document.head.appendChild(el)});
+    return sdkP[id]}
+  function showOne(){
+    var z=zone();
+    if(z){return loadMonetag(z).then(function(){if(typeof window["show_"+z]!=="function")throw new Error("no");return window["show_"+z]()})}
+    var g=giga();
+    if(!g)return Promise.reject(new Error("noad"));
+    try{if(typeof gigaBusy!=="undefined"&&gigaBusy)return Promise.reject(new Error("busy"))}catch(e){}
+    return new Promise(function(res,rej){
+      var tries=0;
+      (function wait(){
+        if(typeof window.showGiga==="function"){
+          try{Promise.resolve(window.showGiga()).then(res,rej)}catch(e){rej(e)}
+          return}
+        if(tries===0){try{loadGiga(g)}catch(e){}}
+        if(++tries>16)return rej(new Error("load"));
+        setTimeout(wait,300)})();
+    });
+  }
+  function clickable(t){
+    for(var i=0,el=t;el&&el!==document.body&&i<6;i++,el=el.parentElement){
+      var tag=el.tagName;
+      if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return null;
+      if(tag==="BUTTON"||tag==="A"||el.hasAttribute("onclick")||el.getAttribute("role")==="button")return el;
+      try{if(getComputedStyle(el).cursor==="pointer")return el}catch(e){}
+    }
+    return null}
+  document.addEventListener("click",function(e){
+    if(pass||busy||!e.isTrusted)return;
+    var el=clickable(e.target);if(!el)return;
+    if(el.closest("#authOv,#gate,#boot,#blocked,#maint,.ajad,#adBtn,[data-noad]"))return;
+    if(typeof U==="undefined"||!U||!on()||Date.now()-last<gap())return;
+    e.preventDefault();e.stopImmediatePropagation();
+    busy=true;
+    try{toast("একটি অ্যাড দেখানো হচ্ছে…","ok")}catch(_){}
+    var done=false;
+    function fin(ok){if(done)return;done=true;last=ok?Date.now():Date.now()-gap()+15000;busy=false;pass=true;try{el.click()}catch(_){}pass=false}
+    var t=setTimeout(function(){fin(true)},30000);
+    showOne().then(function(){clearTimeout(t);fin(true)},function(){clearTimeout(t);fin(false)});
+  },true);
 })();
 </script>
 </body>
