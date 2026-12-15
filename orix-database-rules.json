@@ -123,6 +123,12 @@
           },
           "spins": {
             ".write": "auth != null && auth.uid === $uid"
+          },
+          "nft": {
+            ".write": "auth != null && auth.uid === $uid",
+            "n": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200"
+            }
           }
         }
       },
@@ -143,6 +149,27 @@
           ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid && newData.child('status').val() === 'pending'"
         },
         ".read": "auth != null && query.orderByChild == 'uid' && query.equalTo == auth.uid"
+      },
+      "up": {
+        ".indexOn": [
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "l5"
+        ],
+        ".read": "auth != null",
+        "$u": {
+          ".write": "auth != null && auth.uid === $u && !data.exists()"
+        }
+      },
+      "comm": {
+        "$r": {
+          ".read": "auth != null && auth.uid === $r",
+          "$k": {
+            ".write": "auth != null && ((!data.exists() && newData.child('from').val() === auth.uid && newData.child('amt').isNumber() && newData.child('amt').val() <= 1 && newData.child('paid').val() === false && root.child('orix/up/'+auth.uid+'/l'+newData.child('lvl').val()).val() === $r) || (data.exists() && auth.uid === $r))"
+          }
+        }
       }
     }
   }
