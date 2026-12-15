@@ -10,7 +10,7 @@ body{background:var(--bg);color:var(--tx);font:15px/1.4 Inter,system-ui,sans-ser
 #splash{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;z-index:9}
 #splash.off{display:none}
 .logo{width:150px;height:150px;border-radius:34px;box-shadow:0 0 70px rgba(45,212,191,.28);animation:fl 2.4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
-.bar{width:190px;height:6px;border-radius:6px;background:#1a2523;overflow:hidden}.bar i{display:block;height:100%;width:8%;border-radius:6px;background:linear-gradient(90deg,#14b8a6,#f59e0b);transition:width .6s ease}
+.bar{width:190px;height:6px;border-radius:6px;background:#0c0c0c;border:1px solid #2b2b2b;overflow:hidden}.bar i{display:block;height:100%;width:8%;border-radius:6px;background:linear-gradient(90deg,#6b7280,#ffffff);box-shadow:0 0 10px rgba(255,255,255,.55);transition:width .6s ease}
 h1{font-size:34px;letter-spacing:-.5px}h2{font-size:18px;margin:20px 0 10px}.mu{color:var(--mu)}.acc{color:var(--pu)}
 .pt{font-size:36px;margin:14px 0 6px}.tagl{color:var(--pu);letter-spacing:2px;font-size:13px;font-weight:700}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:16px;margin-bottom:12px}
@@ -51,6 +51,91 @@ nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color
 <script>
 const FB={apiKey:"AIzaSyCD_CuIjfJTDGY22xvd9EVbgCPIXUxU-2c",authDomain:"zorix-ad9b9.firebaseapp.com",databaseURL:"https://zorix-ad9b9-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"zorix-ad9b9"};
 const BOT="ZORiXe_Bot",APP="zorix_app";
+/* ===== Language system (English / Русский) ===== */
+let LANG,HAS_LANG=false;try{LANG=localStorage.getItem("lang");HAS_LANG=!!LANG}catch(e){}
+if(LANG!=="ru"&&LANG!=="en"){HAS_LANG=false;const _u=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user;LANG=_u&&/^(ru|uk|be|kk)/i.test(_u.language_code||"")?"ru":"en"}
+document.documentElement.lang=LANG;
+const RU={
+"Home":"Главная","Activity":"Активность","My":"Профиль","Initializing System...":"Инициализация системы...",
+"Portfolio Net Value":"Стоимость портфеля","Withdraw":"Вывод","Token Swap":"Обмен токенов","Referral":"Рефералы","Earn":"Заработок",
+"Daily Check-in":"Ежедневный бонус","Reward ready to claim":"Награда готова к получению","Wallet Assets":"Активы кошелька","Asset Balances":"Балансы активов",
+"ZORiX Token":"Токен ZORiX","Discussion Group":"Группа обсуждения","Global Community":"Мировое сообщество","Official Channel":"Официальный канал","Network Updates":"Новости сети",
+"Verified ✓":"Проверено ✓","Join Now ↗":"Вступить ↗","Unlock ecosystem rewards & multiplier events":"Получайте награды экосистемы и бонусные события",
+"STREAK":"СЕРИЯ","TASKS":"ЗАДАНИЯ","LOTTERY":"ЛОТЕРЕЯ","VAULT":"ХРАНИЛИЩЕ","WITHDRAW":"ВЫВОД","SWAP":"ОБМЕН","NETWORK":"СЕТЬ",
+"Open Calendar →":"Открыть календарь →","Open Tasks →":"Открыть задания →","Launch Wheel →":"Запустить колесо →",
+"Ecosystem Tasks":"Задания экосистемы","Complete partner & social tasks to earn ZORiX and unlock spins":"Выполняйте партнёрские и социальные задания, чтобы получать ZORiX и открывать вращения",
+"Lucky Draw Wheel":"Колесо удачи","Spin the wheel vault to win instant rewards":"Крутите колесо и выигрывайте мгновенные награды",
+"Invite Friends, Go Earning":"Приглашайте друзей и зарабатывайте","Earn ZORiX rewards for every friend you invite":"Получайте ZORiX за каждого приглашённого друга",
+"Free NFT":"Бесплатный NFT","Active":"Активен","Completed":"Завершено","Minted":"Выпущен","Mint":"Выпустить","Mint Price":"Цена выпуска","FREE":"БЕСПЛАТНО",
+"Daily Yield":"Ежедневный доход","Vault Cycle":"Цикл хранилища","Days":"дн.","Total Mint Yield":"Общий доход","Days Claimed":"Получено дней",
+"Next claim":"Следующее получение","Ready to claim":"Готово к получению","Cycle Completed":"Цикл завершён",
+"Partner Program":"Партнёрская программа","Expand your network and earn ZORiX rewards":"Расширяйте сеть и получайте награды ZORiX",
+"Your Referral Code":"Ваш реферальный код","Referral Link":"Реферальная ссылка","Share Invite":"Поделиться приглашением","Copy link":"Копировать ссылку",
+"Bonus per friend":"Бонус за друга","5-Tier Commission Structure":"5-уровневая структура комиссий",
+"Earn daily ZORiX commissions automatically whenever members across your 5-tier network claim their NFT yield.":"Получайте ежедневные комиссии ZORiX автоматически, когда участники вашей 5-уровневой сети получают доход от NFT.",
+"Network Members":"Участники сети","All":"Все","No members yet":"Участников пока нет",
+"Help":"Помощь","Customer Service":"Поддержка","About Us":"О нас","Sound Effects":"Звуковые эффекты","Language":"Язык",
+"Withdrawal history":"История выводов","Loading...":"Загрузка...","None yet":"Пока нет","Unavailable":"Недоступно",
+"Connect Nodes, Build the Future Together":"Соединяем узлы, строим будущее вместе","ZORiX - Connect Nodes, Build the Future Together":"ZORiX — соединяем узлы, строим будущее вместе",
+"pending":"Ожидает","paid":"Выплачено","rejected":"Отклонено",
+"Withdraw Amount":"Сумма вывода","Available Balance":"Доступный баланс","Destination Wallet Address":"Адрес кошелька получателя",
+"Paste your BEP-20 (BSC) wallet address":"Вставьте адрес кошелька BEP-20 (BSC)","Minimum Withdrawal":"Минимальный вывод","Submit Withdrawal":"Отправить заявку на вывод",
+"Current Streak":"Текущая серия","Next Reward":"Следующая награда","✓ Done":"✓ Готово","Today":"Сегодня","Locked":"Закрыто","Claimed":"Получено",
+"Complete tasks to earn ZORiX & unlock spins":"Выполняйте задания, чтобы получать ZORiX и открывать вращения","Remaining":"Осталось","Start":"Начать","No tasks yet":"Заданий пока нет",
+"Reward Wheel":"Колесо наград","Spin to unlock instant ZORiX & USDC tokens":"Крутите и получайте мгновенные токены ZORiX и USDC",
+"Available Spins":"Доступно вращений","Daily Limit Used":"Использовано за день","SPIN":"КРУТИТЬ","Tap the center bolt or action button to spin":"Нажмите на центр колеса или на кнопку, чтобы крутить","Spin Now":"Крутить",
+"invite a friend to earn +1 spin":"пригласите друга и получите +1 вращение",
+"Instant cross-asset conversion across the ZORiX ecosystem":"Мгновенный обмен активов в экосистеме ZORiX","From Asset":"Из актива","You Receive":"Вы получите","Conversion Rate":"Курс обмена",
+"Quotes update automatically based on current token rates":"Котировки обновляются автоматически по текущим курсам токенов","Confirm Swap":"Подтвердить обмен",
+"Select Source Asset":"Выбор исходного актива","Select Target Asset":"Выбор целевого актива",
+"Mint ZORiX NFT":"Выпуск ZORiX NFT","Your free":"Ваш бесплатный","will be activated in":"будет активирован в разделе","and yield":"и будет приносить","daily for":"ежедневно в течение",". No payment needed.":" Оплата не требуется.",
+"Hold NFT":"Хранение NFT","Cancel":"Отмена","Confirm Mint":"Подтвердить выпуск","MINT SUCCESSFUL":"ВЫПУСК УСПЕШЕН","ZORiX NFT Minted!":"ZORiX NFT выпущен!",
+"Vault Name":"Название хранилища","Cycle Duration":"Длительность цикла","Awesome, Got It":"Отлично, понятно","day":"день",
+"Active Vaults":"Активные хранилища","Free Mint":"Бесплатный выпуск","Cycle Remaining":"Осталось по циклу","Mint Free NFT":"Выпустить бесплатный NFT","← Back":"← Назад",
+"Not available yet":"Пока недоступно","Already verified":"Уже подтверждено","Verifying...":"Проверка...","Verified":"Подтверждено","Already claimed":"Уже получено",
+"Failed, try again":"Ошибка, попробуйте снова","Invalid amount":"Неверная сумма","Amount too small":"Слишком маленькая сумма","Swapped":"Обмен выполнен",
+"Swap failed, try a smaller amount":"Не удалось обменять, попробуйте меньшую сумму","Insufficient balance":"Недостаточно средств","Invalid BEP-20 address":"Неверный адрес BEP-20",
+"Request submitted":"Заявка отправлена","No spins available":"Нет доступных вращений","Copied":"Скопировано",
+"Join ZORiX and start earning free ZORiX rewards. Open the app now!":"Присоединяйся к ZORiX и начни получать бесплатные награды ZORiX. Открой приложение прямо сейчас!"
+};
+const RX=[
+[/^Claim \+([\d.]+) ZORiX$/,"Получить +$1 ZORiX"],
+[/^Claim Day (\d+) \(\+([\d.]+) ZORiX\)$/,"Получить день $1 (+$2 ZORiX)"],
+[/^Next claim in ([\d:]+)$/,"Следующее получение через $1"],
+[/^Claim progressive token rewards daily up to ([\d.]+) ZORiX$/,"Получайте прогрессивные награды ежедневно — до $1 ZORiX"],
+[/^(\d+) Pending$/,"$1 в ожидании"],
+[/^(\d+) Days$/,"$1 дн."],[/^(\d+)-Day Progressive Yield Matrix$/,"Прогрессивная матрица дохода на $1 дн."],
+[/^Day (\d+)$/,"День $1"],
+[/^Lv(\d) \((\d)(?:st|nd|rd|th) Level\)$/,"Ур.$1 ($2-й уровень)"],[/^Lv(\d)$/,"Ур.$1"],
+[/^(\d)(?:st|nd|rd|th) Level \((\d+)\)$/,"$1-й уровень ($2)"],[/^All \((\d+)\)$/,"Все ($1)"],
+[/^Daily ([\d.]+)% ZORiX Reward$/,"Ежедневная награда $1% ZORiX"],
+[/^Earned: ([^·]+)$/,"Заработано: $1"],[/^(\d+) Members$/,"$1 уч."],
+[/^No referrals in Level (\d) yet\.$/,"На уровне $1 пока нет рефералов."],
+[/^Withdraw (\S+)$/,"Вывод $1"],[/^Send (.+) securely via (.+)$/,"Безопасная отправка $1 через $2"],
+[/^Swappable Balance (.+)$/,"Доступно для обмена $1"],
+[/^Max (\d+) spins per day$/,"Макс. $1 вращений в день"],
+[/^Minimum (.+)$/,"Минимум: $1"],[/^You won (.+)$/,"Вы выиграли $1"],
+[/^\+([\d.]+) ZORiX commission$/,"+$1 ZORiX комиссия"],
+[/^Your ZORiX NFT vault is now active in Hold NFT generating \+(.+) ZORiX daily!$/,"Ваше хранилище ZORiX NFT активно в разделе «Хранение NFT» и приносит +$1 ZORiX ежедневно!"]
+];
+function tr1(k){if(Object.prototype.hasOwnProperty.call(RU,k))return RU[k];for(const [re,to] of RX){if(re.test(k))return k.replace(re,to)}return null}
+function trk(k){const r=tr1(k);if(r!==null)return r;for(const sep of [" · "," / "]){if(k.indexOf(sep)>0)return k.split(sep).map(p=>{const t=p.trim();return t?trk(t):p}).join(sep)}return k}
+function tr(s){s=String(s);const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[2]?m[1]+trk(m[2])+m[3]:s}
+const _o=new WeakMap();
+function trNode(n){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;const v=n.nodeValue;if(!v||!v.trim())return;
+ let r=_o.get(n);if(!r||v!==r.t){r={o:v,t:v}}
+ const d=LANG==="ru"?tr(r.o):r.o;if(d!==v)n.nodeValue=d;r.t=d;_o.set(n,r)}
+function trPh(e){const o=e.dataset.ph0||(e.dataset.ph0=e.getAttribute("placeholder")||"");const t=LANG==="ru"?tr(o):o;if(e.getAttribute("placeholder")!==t)e.setAttribute("placeholder",t)}
+function trWalk(root){if(!root)return;if(root.nodeType===3){trNode(root);return}if(root.nodeType!==1)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const a=[];while((n=w.nextNode()))a.push(n);a.forEach(trNode);
+ if(root.hasAttribute&&root.hasAttribute("placeholder"))trPh(root);root.querySelectorAll&&root.querySelectorAll("[placeholder]").forEach(trPh)}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")trNode(m.target);else m.addedNodes.forEach(trWalk)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+trWalk(document.body);
+function setLang(l){LANG=l;HAS_LANG=true;try{localStorage.setItem("lang",l)}catch(e){}document.documentElement.lang=l;if(typeof mclose==="function")mclose();trWalk(document.body);if(typeof U!=="undefined"&&U&&typeof render==="function")render()}
+function langPick(){modal('<h2 style="margin:0 0 6px;font-size:22px">Language — Язык</h2><p class="mu" style="margin-bottom:18px">Choose your language · Выберите язык</p><div class="row"><button class="btn'+(LANG==="en"?"":" g")+'" style="flex:1" onclick="setLang(\'en\')">English</button><button class="btn'+(LANG==="ru"?"":" g")+'" style="flex:1" onclick="setLang(\'ru\')">Русский</button></div>')}
+/* ===== end language system ===== */
+const T=s=>LANG==="ru"?tr(s):s;
+
 const pg=p=>{const e=document.getElementById("pb");if(e)e.style.width=p+"%"};setTimeout(()=>pg(25),150);
 if(/YOUR_/.test(JSON.stringify(FB))){document.querySelector("#splash").innerHTML="<div style='color:#fbbf24;padding:24px;text-align:center'>Firebase config missing.</div>";throw new Error("Firebase config missing")}
 firebase.initializeApp(FB);const db0=firebase.database(),db={ref:p=>db0.ref("orix/"+p)},$=s=>document.querySelector(s);
@@ -92,7 +177,7 @@ function setA(side,k){if(side=="f"){if(k==stt)stt=sf;sf=k}else{if(k==sf)sf=stt;s
 let U,C,uid,tasks={},tab="home",refs={},rot=0,wa="usdc";
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const day=()=>new Date().toISOString().slice(0,10),f=(n,d=2)=>(+n||0).toFixed(d);
-const fd=t=>new Date(t).toLocaleDateString("en",{month:"short",day:"numeric",year:"numeric"});
+const fd=t=>new Date(t).toLocaleDateString(LANG==="ru"?"ru":"en",{month:"short",day:"numeric",year:"numeric"});
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)};
 let SND=true;try{SND=localStorage.getItem("snd")!=="0"}catch(e){}
 let AC;function tick(){if(!SND)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=720;g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.08);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.09)}catch(e){}}
@@ -120,7 +205,7 @@ async function boot(){
  }else U=s.val();
  refs=(await db.ref("referrals/"+uid).get()).val()||{};
  for(const [k,r] of Object.entries(refs)) if(!r.paid){await db.ref("referrals/"+uid+"/"+k+"/paid").set(true);if(+C.refBonus>0)await add("orx",+C.refBonus);await add("spins",1);r.paid=true}
- UP=(await db.ref("up/"+uid).get()).val()||{};loadNet();pg(100);await new Promise(r=>setTimeout(r,500));render();$("#splash").innerHTML='<div class="spin"></div>';await new Promise(r=>setTimeout(r,1100));$("#splash").classList.add("off");
+ UP=(await db.ref("up/"+uid).get()).val()||{};loadNet();pg(100);await new Promise(r=>setTimeout(r,500));render();$("#splash").innerHTML='<div class="spin"></div>';await new Promise(r=>setTimeout(r,1100));$("#splash").classList.add("off");if(!HAS_LANG)langPick();
 }
 function render(){
  const v=$("#v");document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.t==tab));
@@ -145,8 +230,8 @@ function render(){
   <div class="vault"><div class="cube"><img src="${LOGO}" alt=""></div><div class="plat"></div><span class="pill" style="font-weight:700;font-size:20px;padding:10px 26px;border-radius:14px">ZORiX NFT</span></div>
   <div style="padding:18px;border-top:1px solid var(--ln)"><div class="row"><div class="row" style="gap:10px;justify-content:flex-start"><b style="font-size:22px;white-space:nowrap">ZORiX NFT</b>${mint?'<span class="chip gn" style="background:#0b2a26;color:#4ade80;padding:3px 10px">Active</span>':""}</div>${mint?`<span class="chip" style="font-size:15px;padding:8px 16px;color:#4ade80">${fin?"Completed":"Minted"}</span>`:`<button class="btn" style="padding:12px 34px;border-radius:999px;font-size:16px" onclick="nftAsk()">Mint</button>`}</div>
   <div class="stat" style="text-align:left;margin-top:16px;row-gap:18px"><div><div class="mu">Mint Price</div><div class="b2">FREE</div><div class="mu">&asymp; 0 USDC</div></div><div style="padding-left:16px"><div class="mu">Daily Yield</div><div class="b2 acc">+${NY} <span style="font-size:15px">ZORiX</span></div><div class="mu">&asymp; ${f(usd,2)} USDC</div></div><div style="border-left:0"><div class="mu">Vault Cycle</div><div class="b2">${ND} <span style="font-size:15px">Days</span></div></div><div style="padding-left:16px"><div class="mu">Total Mint Yield</div><div class="b2">${f(ND*NY,0)} <span style="font-size:15px">ZORiX</span></div></div></div>
-  <div class="row" style="margin-top:18px"><span class="mu">Days Claimed</span><b>${n} / ${ND}</b></div><div class="prog"><i style="width:${Math.min(100,n/ND*100)}%"></i></div>
-  ${mint?`<button class="btn" style="width:100%;margin-top:18px" ${done||fin?"disabled":""} onclick="nftClaim()">${fin?"Cycle Completed":done?"Claimed Today":"Claim +"+NY+" ZORiX"}</button>`:""}</div></div>`}
+  <div class="row" style="margin-top:18px"><span class="mu">Days Claimed</span><b>${n} / ${ND}</b></div><div class="row" style="margin-top:12px"><span class="mu">Next claim</span><b class="nftTm">${mint?(nftLeft(N)>0?nftHms(nftLeft(N)):"Ready to claim"):"-"}</b></div><div class="prog"><i class="nftBr" style="width:${mint?nftPct(N):0}%"></i></div>
+  ${mint?`<button class="btn nftBt" style="width:100%;margin-top:18px" ${fin||nftLeft(N)>0?"disabled":""} onclick="nftClaim()">${nftLabel(N,ND,NY)}</button>`:""}</div></div>`}
  if(tab=="ref"){if(Date.now()-netAt>15000){netAt=Date.now();loadNet().then(()=>{if(tab=="ref")render()})}
  const link=`https://t.me/${BOT}/${APP}?startapp=${U.code}`,L=Object.values(refs).sort((a,b)=>b.t-a.t);
   v.innerHTML=`<span class="tagl">ZORiX / NETWORK</span><h1 class="pt">Partner Program<span class="acc">.</span></h1><p class="mu" style="margin-bottom:14px">Expand your network and earn ZORiX rewards</p>
@@ -160,7 +245,7 @@ function render(){
  if(tab=="my"){const full=((TU.first_name||"")+" "+(TU.last_name||"")).trim()||U.name;const ini=esc((full||"?")[0].toUpperCase());
  const I={help:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.4-1.1.9-1.1 1.7M12 17h.01"/></svg>',cs:'<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.2-1.5 2-4 2h-2"/></svg>',ab:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5h.01"/></svg>',sd:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>'};
  v.innerHTML=`<div class="mhead"><div class="mav">${ini}${TU.photo_url?`<img src="${esc(TU.photo_url)}" onerror="this.remove()" alt="">`:""}</div><div class="mname">${esc(full)}</div><div class="muser">${TU.username?esc(TU.username):"ID "+esc(U.tg)}</div></div>
- <div class="card" style="padding:4px 18px"><div class="mi" onclick="openL(C.helpUrl)">${I.help}<span>Help</span><i class="ch">&rsaquo;</i></div><div class="mi" onclick="openL(C.supportUrl)">${I.cs}<span>Customer Service</span><i class="ch">&rsaquo;</i></div><div class="mi" onclick="toast('ZORiX - Connect Nodes, Build the Future Together')">${I.ab}<span>About Us</span><i class="ch">&rsaquo;</i></div><div class="mi" onclick="toggleSnd()">${I.sd}<span>Sound Effects</span><div class="sw ${SND?"on":""}" id="sw"><i></i></div></div></div>
+ <div class="card" style="padding:4px 18px"><div class="mi" onclick="openL(C.helpUrl)">${I.help}<span>Help</span><i class="ch">&rsaquo;</i></div><div class="mi" onclick="openL(C.supportUrl)">${I.cs}<span>Customer Service</span><i class="ch">&rsaquo;</i></div><div class="mi" onclick="toast('ZORiX - Connect Nodes, Build the Future Together')">${I.ab}<span>About Us</span><i class="ch">&rsaquo;</i></div><div class="mi" onclick="toggleSnd()">${I.sd}<span>Sound Effects</span><div class="sw ${SND?"on":""}" id="sw"><i></i></div></div><div class="mi" onclick="langPick()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/></svg><span>Language</span><b class="acc" style="font-size:15px">${LANG==="ru"?"Русский":"English"}</b></div></div>
  <div class="card"><b>Withdrawal history</b><div id="wh" class="mu">Loading...</div></div>
  <div class="mfoot"><b>ZORiX.</b><div class="mu">Connect Nodes, Build the Future Together</div><div class="mu" style="font-size:12px;letter-spacing:3px;font-weight:700">ZORiX &middot; WEB3</div></div>`,wh()}
 }
@@ -181,7 +266,7 @@ function go(x){const v=$("#v"),back='<button class="btn g" onclick="render()">&l
   v.innerHTML=hdr("VAULT","Reward Wheel","Spin to unlock instant ZORiX &amp; USDC tokens")+`<div class="card stat"><div><div class="mu">Available Spins</div><div class="b2 acc">${sp}</div></div><div><div class="mu">Daily Limit Used</div><div class="b2">${used} / ${C.spinLimit}</div></div></div><div class="wwrap"><div class="wpin"></div><div id="wheel" style="background:conic-gradient(${grad})">${lab}</div><button class="hub" id="sp2" onclick="spin()" ${off?"disabled":""}><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>SPIN</button></div><p class="mu" style="text-align:center;margin-bottom:14px">Tap the center bolt or action button to spin</p><button class="btn" style="width:100%" id="sp" onclick="spin()" ${off?"disabled":""}>Spin Now</button><p class="mu" style="text-align:center;margin-top:12px;font-size:13px">Max ${C.spinLimit} spins per day &middot; invite a friend to earn +1 spin</p>`}
 }
 const refLink=()=>`https://t.me/${BOT}/${APP}?startapp=${U.code}`;
-function shareRef(){const u="https://t.me/share/url?url="+encodeURIComponent(refLink())+"&text="+encodeURIComponent("Join ZORiX and start earning free ZORiX rewards. Open the app now!");
+function shareRef(){const u="https://t.me/share/url?url="+encodeURIComponent(refLink())+"&text="+encodeURIComponent(T("Join ZORiX and start earning free ZORiX rewards. Open the app now!"));
  if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,"_blank")}
 async function copyRef(){try{await navigator.clipboard.writeText(refLink())}catch(e){const t=document.createElement("input");t.value=refLink();document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}toast("Copied")}
 async function checkin(){if(U.last==day())return;let st=streak();if(st>=C.checkin.length)st=0;const r=+C.checkin[st];
@@ -196,7 +281,7 @@ async function loadNet(){if(netBusy)return;netBusy=true;try{const a=[];for(let k
 async function payUp(){const NY=+C.nftDaily||1,P=CP();for(let k=1;k<=5;k++){const u=UP["l"+k],p=+P[k-1]||0;if(!u||p<=0)continue;
  try{await db.ref("comm/"+u+"/"+day()+"_"+uid).set({from:uid,lvl:k,amt:+(NY*p/100).toFixed(4),paid:false,t:Date.now(),name:U.name})}catch(e){}}}
 function homeNft(){const ND=+C.nftDays||200,NY=+C.nftDaily||1,N=U.nft,mint=!!N,n=mint?(+N.n||0):0,done=mint&&N.last==day(),fin=n>=ND,LOGO=LGS.orx.match(/src="([^"]+)"/)[1];
- return `<div class="row" style="margin-top:20px"><h2 style="margin:0">Hold NFT</h2><span class="mu" onclick="tab='nft';render()">${mint?"Active Vaults":"Free Mint"}</span></div><div class="card" style="padding:0;overflow:hidden;margin-top:10px"><div class="vault" style="padding:20px 0 4px"><div class="cube" style="width:96px;height:96px;border-radius:22px;padding:8px"><img src="${LOGO}" alt="" style="border-radius:15px"></div><div class="plat" style="width:180px;height:36px;margin:16px auto 12px"></div><span class="pill" style="font-weight:700;padding:8px 22px;border-radius:14px">ZORiX NFT</span></div><div style="padding:16px;border-top:1px solid var(--ln);margin-top:16px"><b style="font-size:24px">ZORiX NFT</b><div class="stat" style="text-align:left;row-gap:14px;margin-top:12px"><div><div class="mu">Daily Yield</div><div class="b2 acc">+${NY} <span style="font-size:14px">ZORiX</span></div><div class="mu">&asymp; ${f(NY*C.price.orx,2)} USD</div></div><div style="padding-left:16px"><div class="mu">Cycle Remaining</div><div class="b2">${mint?ND-n:ND} <span style="font-size:14px">Days</span></div></div></div><div class="row" style="margin-top:14px"><span class="mu">Claimed</span><b>${f(n*NY,0)} ZORiX</b></div><button class="btn" style="width:100%;margin-top:14px" ${mint&&(done||fin)?"disabled":""} onclick="${mint?"nftClaim()":"nftAsk()"}">${!mint?"Mint Free NFT":fin?"Cycle Completed":done?"Claimed Today":"Claim +"+NY+" ZORiX"}</button></div></div>`}
+ return `<div class="row" style="margin-top:20px"><h2 style="margin:0">Hold NFT</h2><span class="mu" onclick="tab='nft';render()">${mint?"Active Vaults":"Free Mint"}</span></div><div class="card" style="padding:0;overflow:hidden;margin-top:10px"><div class="vault" style="padding:20px 0 4px"><div class="cube" style="width:96px;height:96px;border-radius:22px;padding:8px"><img src="${LOGO}" alt="" style="border-radius:15px"></div><div class="plat" style="width:180px;height:36px;margin:16px auto 12px"></div><span class="pill" style="font-weight:700;padding:8px 22px;border-radius:14px">ZORiX NFT</span></div><div style="padding:16px;border-top:1px solid var(--ln);margin-top:16px"><b style="font-size:24px">ZORiX NFT</b><div class="stat" style="text-align:left;row-gap:14px;margin-top:12px"><div><div class="mu">Daily Yield</div><div class="b2 acc">+${NY} <span style="font-size:14px">ZORiX</span></div><div class="mu">&asymp; ${f(NY*C.price.orx,2)} USD</div></div><div style="padding-left:16px"><div class="mu">Cycle Remaining</div><div class="b2">${mint?ND-n:ND} <span style="font-size:14px">Days</span></div></div></div><div class="row" style="margin-top:14px"><span class="mu">Claimed</span><b>${f(n*NY,0)} ZORiX</b></div><button class="btn${mint?" nftBt":""}" style="width:100%;margin-top:14px" ${mint&&(fin||nftLeft(N)>0)?"disabled":""} onclick="${mint?"nftClaim()":"nftAsk()"}">${!mint?"Mint Free NFT":nftLabel(N,ND,NY)}</button></div></div>`}
 function modal(h){const o=document.createElement("div");o.id="md";o.innerHTML='<div class="mc">'+h+'</div>';document.body.appendChild(o)}
 const mclose=()=>{const o=document.getElementById("md");if(o)o.remove()};
 function nftAsk(){if(U.nft)return;const ND=+C.nftDays||200,NY=+C.nftDaily||1;
@@ -204,8 +289,18 @@ function nftAsk(){if(U.nft)return;const ND=+C.nftDays||200,NY=+C.nftDaily||1;
 function nftDone(){const ND=+C.nftDays||200,NY=+C.nftDaily||1;
  modal(`<div class="okc"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></div><span class="okp">MINT SUCCESSFUL</span><h2 style="margin:18px 0 8px;font-size:28px">ZORiX NFT Minted!</h2><p class="mu" style="line-height:1.6">Your ZORiX NFT vault is now active in Hold NFT generating +${NY} ZORiX daily!</p><div class="card stat" style="text-align:left;margin:20px 0;row-gap:16px;padding:16px"><div><div class="mu">Vault Name</div><b>ZORiX NFT</b></div><div style="padding-left:16px"><div class="mu">Mint Price</div><b class="acc">FREE</b></div><div style="border-left:0"><div class="mu">Daily Yield</div><b class="acc">+${NY} ZORiX / day</b></div><div style="padding-left:16px"><div class="mu">Cycle Duration</div><b>${ND} Days</b></div></div><button class="btn" style="width:100%;padding:16px" onclick="mclose()">Awesome, Got It</button>`)}
 async function nftMint(){if(U.nft)return;try{const o={n:0,last:"",start:day()};await ur("nft").set(o);U.nft=o;render();nftDone()}catch(e){toast("Failed, try again")}}
-async function nftClaim(){const N=U.nft,ND=+C.nftDays||200,NY=+C.nftDaily||1;if(!N||N.last==day()||(+N.n||0)>=ND)return;
- try{await add("orx",NY);const o={n:(+N.n||0)+1,last:day(),start:N.start||day()};await ur("nft").set(o);U.nft=o;payUp();toast("+"+NY+" ZORiX");render()}catch(e){toast("Failed, try again")}}
+const NFT_MS=864e5;
+function nftTs(N){if(!N)return 0;if(+N.ts)return +N.ts;return N.last?(Date.parse(N.last+"T00:00:00Z")||0):0}
+function nftLeft(N){const t=nftTs(N);return t?Math.max(0,t+NFT_MS-Date.now()):0}
+function nftPct(N){const t=nftTs(N);if(!t)return 100;return Math.min(100,Math.max(1,(Date.now()-t)/NFT_MS*100))}
+function nftHms(ms){const s=Math.ceil(ms/1000),p=x=>String(x).padStart(2,"0");return p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60)}
+function nftLabel(N,ND,NY){return (+N.n||0)>=ND?"Cycle Completed":nftLeft(N)>0?"Next claim in "+nftHms(nftLeft(N)):"Claim +"+NY+" ZORiX"}
+setInterval(()=>{if(typeof U==="undefined"||!U||!U.nft||typeof C==="undefined"||!C)return;const N=U.nft,ND=+C.nftDays||200,NY=+C.nftDaily||1,r=nftLeft(N)<=0;
+ document.querySelectorAll(".nftBr").forEach(e=>e.style.width=nftPct(N)+"%");
+ document.querySelectorAll(".nftTm").forEach(e=>e.textContent=r?"Ready to claim":nftHms(nftLeft(N)));
+ document.querySelectorAll(".nftBt").forEach(e=>{e.textContent=nftLabel(N,ND,NY);e.disabled=(+N.n||0)>=ND||!r})},1000);
+async function nftClaim(){const N=U.nft,ND=+C.nftDays||200,NY=+C.nftDaily||1;if(!N||nftLeft(N)>0||(+N.n||0)>=ND)return;
+ try{await add("orx",NY);const o={n:(+N.n||0)+1,last:day(),ts:Date.now(),start:N.start||day()};await ur("nft").set(o);U.nft=o;payUp();toast("+"+NY+" ZORiX");render()}catch(e){toast("Failed, try again")}}
 async function swap(){const a=+$("#a").value;if(!(a>0)||a>(+U[sf]||0))return toast("Invalid amount");
  const o=+(a*rt()).toFixed(6);if(!(o>0))return toast("Amount too small");
  try{await add(sf,-a);await add(stt,o);toast("Swapped");render()}catch(e){toast("Swap failed, try a smaller amount")}}
