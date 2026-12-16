@@ -400,6 +400,135 @@ nav button.on .big { display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0
 .lb { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 15px; }
 .lb b:last-child { margin-left: auto; }
 
+.vip-lock-card {
+  background: linear-gradient(180deg, #173322, #0b1911);
+  border: 1.5px solid #22543d;
+  border-radius: 26px;
+  padding: 46px 18px 20px;
+  position: relative;
+  text-align: center;
+  width: 100%;
+  max-width: 368px;
+  box-shadow: 0 22px 55px rgba(0,0,0,0.85);
+}
+.vip-lock-badge {
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fbbf24, #d97706 72%, #92400e);
+  border: 5px solid #fde68a;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(245, 176, 39, 0.45);
+}
+.vip-lock-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  color: #cbd5e1;
+  font-weight: 800;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+}
+.vip-lock-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(5, 15, 10, 0.65);
+  border: 1px solid rgba(110, 231, 183, 0.25);
+  border-radius: 18px;
+  padding: 12px;
+  margin: 12px 0 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.vip-lock-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #9ca3af;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.vip-lock-option.picked .vip-lock-circle {
+  border-color: #34d399;
+  background: rgba(52, 211, 153, 0.2);
+}
+.vip-lock-option.picked .vip-lock-circle::after {
+  content: "✓";
+  color: #6ee7b7;
+  font-size: 13px;
+  font-weight: 900;
+}
+.vip-lock-note {
+  color: #f87171;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 8px 0 14px;
+}
+.vip-lock-deposit-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+  border-bottom: 3px solid #1e3a8a;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+#vipCopyToast {
+  display: none;
+  position: fixed;
+  top: 66px;
+  left: 14px;
+  right: 14px;
+  z-index: 60;
+  background: linear-gradient(145deg, #17203d, #0c1224);
+  border: 1.5px solid var(--accent);
+  border-left: 5px solid var(--accent);
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.75);
+  align-items: center;
+  gap: 12px;
+}
+#vipCopyToast.on { display: flex; animation: fadeIn 0.2s ease; }
+.toast-title { font-weight: 900; font-size: 14px; color: #fff; line-height: 1.25; }
+.toast-sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; line-height: 1.3; }
+.ref-friend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.ref-friend-item:last-child { border-bottom: 0; }
+.ref-friend-av {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+  color: #111827;
+  font-weight: 900;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
 #loader { position: fixed; inset: 0; z-index: 50; background: var(--bg-dark); display: grid; place-content: center; justify-items: center; gap: 16px; }
 .spin { width: 42px; height: 42px; border: 4px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: r 0.9s linear infinite; }
 @keyframes r { to { transform: rotate(360deg); } }
@@ -492,6 +621,13 @@ nav button.on .big { display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0
   </div>
   <div class="muted" style="font-weight:700; font-size:12px; margin:16px 4px 8px">REFERRAL TIERS</div>
   <div class="grid3" id="lv"></div>
+  <div class="card" id="refFriendsCard" style="margin-top:12px">
+    <div class="row sp" style="margin-bottom:8px">
+      <b style="font-size:14px">Referred Friends</b>
+      <span class="pill gold" id="refCountPill">0 Friends</span>
+    </div>
+    <div id="refFriendsList"><div class="muted" style="font-size:13px">No referred friends yet. Share your link to start earning.</div></div>
+  </div>
   <div class="empty">
     <div id="echip"></div>
     <h3 style="margin:10px 0 6px">Earn Instant Coins & USD</h3>
@@ -701,6 +837,42 @@ nav button.on .big { display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0
   </div>
 </div>
 
+<div id="vipCopyToast">
+  <span id="vipCopyChip"></span>
+  <div style="flex:1;min-width:0">
+    <div id="vipToastTitle" class="toast-title">Link copied</div>
+    <div id="vipToastSub" class="toast-sub">Send it to your friends</div>
+  </div>
+  <span class="pill gold" style="padding:3px 8px;font-size:10px">PINNED</span>
+</div>
+
+<div class="mask mid" id="vipWdMask" onclick="if(event.target==this)closeVipWdModal()">
+  <div class="vip-lock-card">
+    <div class="vip-lock-badge" id="vipWdLogo">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+      </svg>
+    </div>
+    <button type="button" class="vip-lock-x" onclick="closeVipWdModal()">✕</button>
+    <h2 style="color:#fff;font-size:24px;font-weight:900;line-height:1.15;margin:4px 0 8px">Withdrawals are<br>locked</h2>
+    <p id="vipWdDesc" style="color:#d1fae5;font-size:13.5px;line-height:1.45;margin:0 0 12px">
+      To unlock withdrawals, top up your balance with $1 or more in a single deposit.
+    </p>
+    <div class="vip-lock-option picked" id="vipLockOpt" onclick="this.classList.toggle('picked')">
+      <span style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border:2px solid #93c5fd;display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff;flex:none">+</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:900;font-size:14.5px;color:#fff;line-height:1.2">Deposit $1 or more at once</div>
+        <div style="color:#9ca3af;font-size:11.5px;line-height:1.3;margin-top:2px">Smaller deposits are credited but do not unlock withdrawals</div>
+      </div>
+      <span class="vip-lock-circle"></span>
+    </div>
+    <div class="vip-lock-note">This limit protects the platform from dishonest users.</div>
+    <button type="button" class="vip-lock-deposit-btn" onclick="closeVipWdModal();$('usd').value=Math.max(1,+$('usd').value||1);prev();show('deposit');">+ DEPOSIT</button>
+    <button type="button" style="display:block;width:100%;margin-top:12px;color:#cbd5e1;font-size:14px;font-weight:700" onclick="closeVipWdModal()">Close</button>
+  </div>
+</div>
+
 <div id="refAlertBanner" style="display:none;position:fixed;top:64px;left:12px;right:12px;z-index:40;background:linear-gradient(135deg,#065f46,#047857);border:1.5px solid #34d399;color:#ecfdf5;padding:12px 14px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,0.55);font-weight:700;font-size:13px"></div>
 
 <div class="mask mid" id="rmask"><div class="win" id="winbox"></div></div>
@@ -860,13 +1032,63 @@ function hist(t){
 }
 const log=(k,a,b)=>{(u[k]=u[k]||[]).unshift([a,b]);u[k]=u[k].slice(0,30)};
 
+let REF_MEMBERS=[];
+function showPinnedNotice(title, sub, col, sym){
+  const t=$('vipCopyToast');
+  if(!t)return;
+  if($('vipCopyChip')){
+    $('vipCopyChip').innerHTML=chip(col||BLU, sym||'★', 38);
+  }
+  if($('vipToastTitle'))$('vipToastTitle').textContent=title||'Notice';
+  if($('vipToastSub'))$('vipToastSub').textContent=sub||'';
+  t.classList.add('on');
+  clearTimeout(window._vipCopyTimer);
+  window._vipCopyTimer=setTimeout(()=>t.classList.remove('on'),3200);
+}
+window.alert=function(msg){
+  const txt=String(msg||'');
+  const parts=txt.split(' — ');
+  showPinnedNotice(parts[0]||'Notification', parts[1]||txt, ORG, '★');
+};
+function showVipCopyToast(){
+  showPinnedNotice('Link copied', 'Send it to your friends', BLU, '⧉');
+}
 function renderE(){
   $('rl').innerHTML=`<span class="muted">t.me/</span>${BOT}<span class="gold">?start=${u.id}</span>`;
-  $('lv').innerHTML=[0,1,2].map(i=>`<div class="tile" style="text-align:left;padding:10px"><div class="row sp">${chip([ORG,BLU,PUR][i],i+1,30)}<span class="gold" style="font-size:14px;background:rgba(0,0,0,0.4);border-radius:8px;padding:2px 6px">${c.ref[i]}%</span></div><div style="margin-top:8px;font-size:15px">Level ${i+1}</div><div class="muted" style="font-size:12px">${i?0:RC} users</div><div style="font-size:14px;margin-top:4px" class="gold">${i?'0 Coins':fmtCoins(u.refEarn||0)}</div></div>`).join('');
+  const totalRefs=Math.max(Number(RC||0),Array.isArray(REF_MEMBERS)?REF_MEMBERS.length:0);
+  $('lv').innerHTML=[0,1,2].map(i=>`<div class="tile" style="text-align:left;padding:10px"><div class="row sp">${chip([ORG,BLU,PUR][i],i+1,30)}<span class="gold" style="font-size:14px;background:rgba(0,0,0,0.4);border-radius:8px;padding:2px 6px">${c.ref[i]}%</span></div><div style="margin-top:8px;font-size:15px">Level ${i+1}</div><div class="muted" style="font-size:12px">${i?0:totalRefs} users</div><div style="font-size:14px;margin-top:4px" class="gold">${i?'0 Coins':fmtCoins(u.refEarn||0)}</div></div>`).join('');
+  if($('refCountPill'))$('refCountPill').textContent=totalRefs+' Friends';
+  if($('refFriendsList')){
+    if(Array.isArray(REF_MEMBERS)&&REF_MEMBERS.length){
+      $('refFriendsList').innerHTML=REF_MEMBERS.map(m=>{
+        const nm=m.referredName||m.name||('User '+(m.referredId||m.id||''));
+        const av=(nm.trim()[0]||'U').toUpperCase();
+        const dt=m.created?new Date(m.created).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Joined';
+        const earnAmt=Number(m.commissionCoins||bonus()||50);
+        return `<div class="ref-friend-item"><div class="row" style="gap:10px;min-width:0"><div class="ref-friend-av">${av}</div><div style="min-width:0"><div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${nm}</div><div class="muted" style="font-size:11px">since ${dt}</div></div></div><b class="gold" style="font-size:14px">+${earnAmt}</b></div>`;
+      }).join('');
+    }else if(totalRefs>0){
+      $('refFriendsList').innerHTML=`<div class="ref-friend-item"><div class="row" style="gap:10px"><div class="ref-friend-av">R</div><div><div style="font-weight:800;font-size:14px">${totalRefs} Referred Friends</div><div class="muted" style="font-size:11px">Referral bonus credited</div></div></div><b class="gold" style="font-size:14px">+${Number(u.refEarn||0)}</b></div>`;
+    }else{
+      $('refFriendsList').innerHTML='<div class="muted" style="font-size:13px">No referred friends yet. Share your link to start earning.</div>';
+    }
+  }
 }
 const link=()=>`https://t.me/${BOT}?start=${u.id}`;
 function invite(){tg?tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(link())):(navigator.share?navigator.share({url:link()}):copyRef())}
-function copyRef(){navigator.clipboard&&navigator.clipboard.writeText(link());alert('Referral link copied!')}
+function copyRef(){
+  const txt=link();
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).catch(()=>{});
+    }else{
+      const ta=document.createElement('textarea');
+      ta.value=txt;document.body.appendChild(ta);ta.select();
+      document.execCommand('copy');ta.remove();
+    }
+  }catch(e){}
+  showVipCopyToast();
+}
 
 let selTok=TOKENS[0],selSubNet=TOKENS[0].nets[0],net=0;
 const wnets=[['BNB','BNB Chain',ORG,'◆','bnb'],['USDT','BEP-20',GRN,'₮','usdt'],['TON','TON',BLU,'▽','ton']];
@@ -985,10 +1207,19 @@ function renderW(){drawNets();weq()}
 function wp(p){$('wamt').value=Math.floor(u.balance*p);weq()}
 function weq(){const v=+$('wamt').value||0;$('weq').textContent=fmtUsd(v)+' USD'}
 function wtab(i,b){Q('#withdraw .tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('wf').style.display=i?'none':'block';$('wh').style.display=i?'block':'none';$('wh').innerHTML=u.wd.length?u.wd.map(x=>`<div class="li"><span>${fmtCoins(x.a)} (${fmtUsd(x.a)})<div class="muted" style="font-size:12px">${x.d}</div></span><b class="gold">${x.s}</b></div>`).join(''):'<div class="muted">No withdrawals yet.</div>';if(i)wcloud()}
+function openVipWdModal(msg){
+  if($('vipWdDesc')&&msg)$('vipWdDesc').innerHTML=msg;
+  if($('vipWdMask'))$('vipWdMask').classList.add('on');
+}
+function closeVipWdModal(){
+  if($('vipWdMask'))$('vipWdMask').classList.remove('on');
+}
 function doWithdraw(){
   const v=+$('wamt').value||0,w=$('wwallet').value.trim(),minW=Number(c.minWithdraw||100);
-  if(v<minW)return alert('Minimum withdrawal is '+fmtCoins(minW)+' ('+fmtUsd(minW)+').');
-  if(v>u.balance)return alert('Insufficient coin balance.');
+  if(Number(u.balance||0)<minW || v<minW || v>Number(u.balance||0)){
+    openVipWdModal('To unlock withdrawals, top up your balance with $1 or more in a single deposit.');
+    return;
+  }
   if(w.length<6)return alert('Please enter your receiving wallet address.');
   if(!confirm('Withdraw '+fmtCoins(v)+' ('+fmtUsd(v)+') to '+w+'?'))return;
   u.balance-=v;u.wd.unshift({a:v,s:'Pending',d:new Date().toLocaleString()});
@@ -1036,7 +1267,7 @@ function primaryActionSpin(){
     currentBet=0;
     isFreeSpinActive=true;
     if($('yourBetTag'))$('yourBetTag').textContent='FREE SPIN';
-    if($('spinMessage'))$('spinMessage').textContent='Free spin spinning...';
+    if($('spinMessage'))$('spinMessage').textContent=fullTgName()+' is using a FREE SPIN...';
     log('glog','Free Spin Used','Free');
     sv();
     executeSpin(false);
@@ -1048,13 +1279,13 @@ function primaryActionSpin(){
     currentBet=stake;
     isFreeSpinActive=false;
     if($('yourBetTag'))$('yourBetTag').textContent=fmtCoins(currentBet);
-    if($('spinMessage'))$('spinMessage').textContent='Spinning with '+fmtCoins(currentBet)+' (5¢)...';
+    if($('spinMessage'))$('spinMessage').textContent=fullTgName()+' is spinning with '+fmtCoins(currentBet)+' (5¢)...';
     log('tlog','Spin Bet','-'+fmtCoins(currentBet));
     sv();
     executeSpin(false);
     return;
   }
-  alert('আপনার ফ্রি স্পিন এবং ৫ কয়েন (5¢) শেষ। স্পিন চালিয়ে যেতে ডিপোজিট করুন।');
+  openVipWdModal('Your free spins and 5 Coins (5¢) are used. Deposit minimum <b class="gold">$1.00 USD</b> to keep spinning.');
   show('deposit');
 }
 
@@ -1098,7 +1329,7 @@ function useFreeSpin(){
   currentBet=0;
   isFreeSpinActive=true;
   $('yourBetTag').textContent='FREE SPIN';
-  $('spinMessage').textContent='Free spin active! Free spins do not pay out to free users.';
+  $('spinMessage').textContent='Free spin active! Enjoy your daily free spin.';
   log('glog','Free Spin Used','0 Coins (No Win)');
   sv();
   executeSpin(false);
@@ -1205,16 +1436,113 @@ async function fbInit(){try{
  try{const cs=await F.getDoc(F.doc(DB,'config','main'));if(cs.exists()){localStorage.setItem(KEY,JSON.stringify(cs.data()));c=cfg();renderE();renderD();renderW();renderC();sv()}}catch(e){}
  const ur=F.doc(DB,'users',u.id);let us=null;try{us=await F.getDoc(ur)}catch(e){}
  if(us&&us.exists()){const d=us.data();u.balance=Number(d.balance||0);u.deposited=Number(d.deposited||0);u.net=Number(d.net||0);u.games=Number(d.games||0);u.refEarn=Number(d.refEarn||0);u.refBy=d.refBy||u.refBy;if(typeof d.freeSpinsLeft==='number')u.freeSpinsLeft=d.freeSpinsLeft;if(typeof d.freeSpinLastReset==='number')u.freeSpinLastReset=d.freeSpinLastReset;u.welcome=1}
- else{if(!u.welcome)grantWelcome();try{await F.setDoc(ur,{uid:AU.currentUser.uid,name:fullTgName(),username:tu.username||'',photoUrl:tu.photo_url||'',balance:u.balance,deposited:u.deposited,net:u.net,games:u.games,freeSpinsLeft:u.freeSpinsLeft||3,freeSpinLastReset:u.freeSpinLastReset||Date.now(),refBy:u.refBy||'',refEarn:0,created:Date.now()});if(u.refBy)await F.setDoc(F.doc(DB,'referrals',u.id),{referrer:u.refBy,paid:false,created:Date.now()})}catch(e){}}
+ else{
+  if(!u.welcome)grantWelcome();
+  if(u.refBy&&u.refBy!==u.id){
+    const joinBonus=Number(c&&c.refJoinCoins!=null?c.refJoinCoins:25)||25;
+    u.balance=Number((Number(u.balance||0)+joinBonus).toFixed(2));
+    log('tlog','Referral Start Bonus','+'+fmtCoins(joinBonus));
+  }
+  try{
+    await F.setDoc(ur,{uid:AU.currentUser.uid,name:fullTgName(),username:tu.username||'',photoUrl:tu.photo_url||'',balance:u.balance,deposited:u.deposited,net:u.net,games:u.games,freeSpinsLeft:u.freeSpinsLeft||3,freeSpinLastReset:u.freeSpinLastReset||Date.now(),refBy:u.refBy||'',refEarn:0,created:Date.now()});
+    if(u.refBy&&u.refBy!==u.id){
+      await F.setDoc(F.doc(DB,'referrals',u.id),{referrer:u.refBy,referredId:u.id,referredName:fullTgName(),commissionCoins:bonus(),paid:false,created:Date.now()},{merge:true});
+    }
+  }catch(e){}
+ }
+ if(ready===false && u.refBy&&u.refBy!==u.id){
+  try{
+    await F.setDoc(F.doc(DB,'referrals',u.id),{referrer:u.refBy,referredId:u.id,referredName:fullTgName(),commissionCoins:bonus(),paid:false,created:Date.now()},{merge:true});
+  }catch(e){}
+ }
  ready=true;sv();
- try{const q=await F.getDocs(F.query(F.collection(DB,'referrals'),F.where('referrer','==',u.id)));RC=q.size;let add=0;for(const d of q.docs){if(d.data().paid===false){await F.updateDoc(d.ref,{paid:true});add+=bonus()}}if(add){u.balance+=add;u.refEarn=(u.refEarn||0)+add;log('tlog','Referral Bonus','+'+fmtCoins(add));sv()}renderE()}catch(e){}
+ if(u.refBy&&u.refBy!==u.id){
+  claimStartReferralBonus(u.refBy).catch(()=>{});
+ }
+ async function processReferralDocs(snap){
+  if(!snap)return;
+  REF_MEMBERS=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.created||0)-(a.created||0));
+  RC=REF_MEMBERS.length;
+  let add=0, newlyJoinedNames=[];
+  for(const d of snap.docs){
+    const row=d.data();
+    if(row.paid===false){
+      const amt=Number(row.commissionCoins!=null?row.commissionCoins:bonus())||50;
+      try{await F.updateDoc(d.ref,{paid:true,commissionCoins:amt});}catch(e){}
+      add+=amt;
+      newlyJoinedNames.push(row.referredName||('User '+(row.referredId||d.id)));
+    }
+  }
+  if(add>0){
+    u.balance=Number((Number(u.balance||0)+add).toFixed(2));
+    u.refEarn=Number(((u.refEarn||0)+add).toFixed(2));
+    log('tlog','Referral Commission ('+(newlyJoinedNames.join(', ')||'Friend')+')','+'+fmtCoins(add));
+    sv();
+    if(typeof showRefJoinBanner==='function'){
+      showRefJoinBanner((newlyJoinedNames[0]||'A friend')+' joined via your link! +'+fmtCoins(add)+' credited.');
+    }
+  }
+  renderE();
+ }
+ try{
+  const refQuery=F.query(F.collection(DB,'referrals'),F.where('referrer','==',u.id));
+  const initSnap=await F.getDocs(refQuery);
+  await processReferralDocs(initSnap);
+  if(typeof F.onSnapshot==='function'){
+    F.onSnapshot(refQuery,function(liveSnap){
+      processReferralDocs(liveSnap).catch(()=>{});
+    });
+  }
+ }catch(e){renderE()}
  }catch(e){if(!u.welcome)grantWelcome()}}
 function cloudW(v,w){if(!ready)return;S.addDoc(S.collection(DB,'withdrawals'),{uid:AU.currentUser.uid,userId:u.id,name:fullTgName(),amount:v,usdValue:Number((v/rate()).toFixed(2)),wallet:w,network:wnets[net][0]+' ('+wnets[net][1]+')',status:'Pending',created:Date.now()}).catch(()=>{})}
 async function dcloud(){if(!ready)return;try{const q=await S.getDocs(S.query(S.collection(DB,'depositRequests'),S.where('uid','==',AU.currentUser.uid)));const l=q.docs.map(d=>d.data()).sort((a,b)=>b.created-a.created);if(l.length){const old=$('depositHistory');if(old)old.remove();const box=document.createElement('div');box.id='depositHistory';box.className='card';box.innerHTML='<b style="font-size:14px">Recent USD Deposits</b>'+l.map(x=>`<div class="li"><span>$${Number(x.amount).toFixed(2)} USD (${Number(x.coins||x.amount*rate())} Coins)<div class="muted" style="font-size:11px">${x.network||''} · ${new Date(x.created).toLocaleString()}</div></span><b class="gold">${x.status}</b></div>`).join('');$('s3').appendChild(box)}}catch(e){}}
 async function wcloud(){if(!ready)return;try{const q=await S.getDocs(S.query(S.collection(DB,'withdrawals'),S.where('uid','==',AU.currentUser.uid)));const l=q.docs.map(d=>d.data()).sort((a,b)=>b.created-a.created);if(l.length)$('wh').innerHTML=l.map(x=>`<div class="li"><span>${fmtCoins(x.amount)} (${fmtUsd(x.amount)})<div class="muted" style="font-size:11px">${new Date(x.created).toLocaleString()}</div></span><b class="gold">${x.status}</b></div>`).join('')}catch(e){}}
 
-const RP=new URLSearchParams(location.search),rf=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||RP.get('ref')||'';
-if(/^\d+$/.test(rf)&&!u.refBy&&rf!==u.id&&u.id!=='user'){u.refBy=rf;sv()}
+function extractRefCode(){
+  const RP=new URLSearchParams(location.search);
+  const hp=new URLSearchParams((location.hash||'').replace(/^#/, ''));
+  const raw=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||RP.get('ref')||RP.get('start')||hp.get('ref')||hp.get('start')||'';
+  return String(raw||'').trim();
+}
+async function claimStartReferralBonus(refCode){
+  const code=String(refCode||'').trim();
+  if(!code || code===u.id)return;
+  u.refBy=code;
+  const joinBonus=Number((c&&c.refJoinCoins)!=null?c.refJoinCoins:25)||25;
+  if(!u.refStartBonusClaimed){
+    u.balance=Number((Number(u.balance||0)+joinBonus).toFixed(2));
+    u.refStartBonusClaimed=true;
+    log('tlog','Referral Start Bonus','+'+fmtCoins(joinBonus));
+    if(typeof showPinnedNotice==='function'){
+      showPinnedNotice('Referral Bonus Added','+'+fmtCoins(joinBonus)+' added to your balance',GRN,'+');
+    }
+  }
+  sv();
+  if(ready && DB && S && AU && AU.currentUser){
+    try{
+      await S.setDoc(S.doc(DB,'referrals',u.id),{
+        referrer:code,
+        referredId:u.id,
+        referredName:fullTgName(),
+        commissionCoins:bonus(),
+        paid:false,
+        created:Date.now()
+      },{merge:true});
+    }catch(e){}
+  }
+}
+const rf=extractRefCode();
+if(rf && rf!==u.id){
+  u.refBy=rf;
+  const joinBonus=Number((D&&D.refJoinCoins)!=null?D.refJoinCoins:25)||25;
+  if(!u.refStartBonusClaimed){
+    u.balance=Number((Number(u.balance||0)+joinBonus).toFixed(2));
+    u.refStartBonusClaimed=true;
+    log('tlog','Referral Start Bonus','+'+fmtCoins(joinBonus));
+  }
+  sv();
+}
 
 c=cfg();renderTgBadge();Q('.ci').forEach(e=>e.innerHTML=chip(RED,'$',24));$('balchip').innerHTML=chip(ORG,'$',34);$('lchip').innerHTML=chip(ORG,'$',96);$('echip').innerHTML=chip(ORG,'$',76);$('e1').innerHTML=chip(BLU,'⏱',76);$('e2').innerHTML=chip(PUR,'★',76);Q('.ci2').forEach(e=>e.innerHTML=chip(ORG,'♛',56));
 renderE();renderD();renderW();renderC();onBetSlide(5);show('play');sv();fbInit();setTimeout(()=>{$('loader').style.display='none'},1100);
