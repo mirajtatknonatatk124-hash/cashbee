@@ -285,9 +285,9 @@ html, body {
       </div>
       <div class="grid2">
         <div class="field"><label>Free Welcome Coins (New User)</label><input id="x_welcome" type="number" min="0" step="1" value="5"></div>
-        <div class="field"><label>Referral Bonus (Coins)</label><input id="refBonus" type="number" min="0" step="1" value="50"></div>
+        <div class="field"><label>Referrer Reward per New Join (Coins)</label><input id="refBonus" type="number" min="0" step="1" value="2"></div>
       <div class="field"><label>Instant Referral Join Coins</label><input id="refJoinCoins" type="number" min="0" step="1" value="2"></div>
-        <div class="field"><label>Auto-Spin Interval (Seconds)</label><input id="roundSeconds" type="number" min="15" value="60"></div>
+        <div class="field"><label>Auto-Spin Interval (Seconds)</label><input id="roundSeconds" type="number" min="10" value="20"></div>
         <div class="field"><label>House Fee %</label><input id="x_house" type="number" min="0" max="50" value="5"></div>
         <div class="field"><label>Min Trade (Coins)</label><input id="x_minBet" type="number" min="1" value="1"></div>
         <div class="field"><label>Max Trade (Coins)</label><input id="x_maxBet" type="number" min="1" value="50000"></div>
@@ -335,12 +335,12 @@ const defaults = {
   minWithdraw: 100,
   quick: [1, 3, 10, 25, 50, 100],
   ref: [4, 2, 1],
-  roundSeconds: 60,
+  roundSeconds: 20,
   wallets: { bnb: '', usdt: '', ton: '', trx: '', btc: '', eth: '', sol: '' },
   welcomeCoins: 5,
   starsPerUsd: 77,
   refJoinCoins: 2,
-  refBonus: 50,
+  refBonus: 2,
   houseFee: 5,
   minBet: 1,
   maxBet: 50000,
@@ -461,7 +461,7 @@ function collectFormConfig() {
       eth: String(document.getElementById('ethWallet').value || '').trim(),
       sol: String(document.getElementById('solWallet').value || '').trim()
     },
-    roundSeconds: Math.max(15, Math.floor(Number(document.getElementById('roundSeconds').value) || 60)),
+    roundSeconds: Math.max(10, Math.floor(Number(document.getElementById('roundSeconds').value) || 20)),
     welcomeCoins: Math.max(0, Number(document.getElementById('x_welcome').value) || 0),
     refBonus: Math.max(0, Number(document.getElementById('refBonus').value) || 0),
     refJoinCoins: Math.max(0, Number(document.getElementById('refJoinCoins').value) || 0),
@@ -525,12 +525,10 @@ async function pull() {
   try {
     const snap = await S.getDoc(S.doc(DB, 'config', 'main'));
     if (snap.exists()) {
-      const merged = normalizeCfg(snap.data());
-      const localCfg = readStoredConfig();
-      const finalCfg = (Number(localCfg.updatedAt || 0) > Number(merged.updatedAt || 0)) ? localCfg : merged;
-      localStorage.setItem(KEY, JSON.stringify(finalCfg));
-      localStorage.setItem(BACKUP_KEY, JSON.stringify(finalCfg));
-      applyForm(finalCfg);
+      const cloudCfg = normalizeCfg(snap.data());
+      localStorage.setItem(KEY, JSON.stringify(cloudCfg));
+      localStorage.setItem(BACKUP_KEY, JSON.stringify(cloudCfg));
+      applyForm(cloudCfg);
     }
   } catch (e) {}
 }
@@ -568,12 +566,7 @@ async function saveAll() {
       }
       showAdminBanner('✓ সেভ সম্পন্ন হয়েছে! সব অ্যাড্রেস ও সেটিংস আপডেট হয়েছে।', false);
     } else {
-      const nowStr = new Date().toLocaleTimeString();
-      if (savedEl) {
-        savedEl.style.color = '#34d399';
-        savedEl.textContent = '✓ Saved locally (' + nowStr + '). Sign in to sync cloud.';
-      }
-      showAdminBanner('✓ সেভ হয়েছে! (ক্লাউড সিঙ্কের জন্য অ্যাডমিন লগইন থাকলে লাইভ আপডেট হবে)', false);
+      throw new Error('Admin cloud session is not active. Please sign in again; settings were not synced to the bot.');
     }
   } catch (e) {
     if (savedEl) {
@@ -642,7 +635,7 @@ async function loadCloud() {
     dList.innerHTML = ds.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => (b.created || 0) - (a.created || 0)).map(x => `
       <div class="req-item">
         <span><b>${esc(x.name || x.userId)}</b> · <b style="color:#f5b027">$${Number(x.amount || 0).toFixed(2)} USD</b> (${Number(x.coins || 0)} Coins) · <span class="muted">${esc(x.network || '')}</span><br>
-        <small class="muted">TxID: ${esc(x.txid || 'N/A')} · Status: ${esc(x.status || 'Pending')}</small></span>
+        <small class="muted">User ID: ${esc(x.userId || x.userDocId || x.uid || 'N/A')} · Wallet: ${esc(x.wallet || 'N/A')}<br>TxID: ${esc(x.txid || 'Not required — verify transfer on-chain')} · Status: ${esc(x.status || 'Pending')}</small></span>
         ${x.status === 'Pending' ? `<span style="display:flex;gap:6px"><button class="btn green" onclick="setD('${esc(x.id)}','Approved')">APPROVE</button><button class="btn red" onclick="setD('${esc(x.id)}','Rejected')">REJECT</button></span>` : ''}
       </div>`).join('') || '<div class="muted">No deposit requests yet.</div>';
 

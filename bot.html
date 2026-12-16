@@ -608,6 +608,16 @@ nav button.on .big { display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0
   letter-spacing: 0.2px;
 }
 
+
+:root{--bg-dark:#080b14;--bg-card:#111827;--bg-elevated:#182238;--border:#293650;--accent:#c7a7ff;--accent-glow:rgba(167,139,250,.24);--primary:#6478f5;--success:#34d399;--purple:#a78bfa}
+html,body{background:radial-gradient(ellipse at 50% -15%,#28345a 0%,#0b1020 48%,#070a12 100%)}
+.card,.panel{box-shadow:0 14px 36px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.035)}
+.card{border-color:rgba(148,163,184,.17)}
+.btn{letter-spacing:.45px}
+#wheel{border:9px solid #d8c5ff;background:conic-gradient(#5865d9 0deg 45deg,#1d9b91 45deg 90deg,#bb8b42 90deg 135deg,#805ac7 135deg 180deg,#326f9e 180deg 225deg,#9b547e 225deg 270deg,#3c8d78 270deg 315deg,#7a6aab 315deg 360deg);box-shadow:0 0 0 5px rgba(199,167,255,.08),0 18px 42px rgba(0,0,0,.42)}
+.hub{border-color:#d8c5ff;background:radial-gradient(circle,#283653,#101827);box-shadow:0 0 28px rgba(199,167,255,.14)}
+.tg-user-pill,.balance-pill,.gear-btn,nav{border-color:rgba(167,139,250,.25)}
+
 </style>
 </head>
 <body>
@@ -803,15 +813,17 @@ nav button.on .big { display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0
         <div id="netWarn" class="gold" style="font-size:12px; font-weight:700"></div>
       </div>
 
-      <label class="muted" style="font-size:13px; font-weight:700; display:block; margin-top:12px">Transaction Hash / TxID</label>
-      <input class="txtin" id="txid" placeholder="Paste payment TxID after sending USD">
+      <div class="info-box" style="margin-top:12px">
+        <b>Payment verification:</b> Send the exact amount to the wallet above using the selected network. No TxID or screenshot is required. Your pending payment notice is sent to the admin automatically; coins are added after the admin verifies the transfer.
+      </div>
     </div>
 
     <div class="info-box">
-      <b>USD Deposit Rules:</b> Only USD value deposits are credited. Minimum transfer is <b id="minRule">$1 USD (100 Coins)</b>. Submit your TxID for fast approval and coin credit.
+      <b>Deposit Rules:</b> Minimum transfer is <b id="minRule">$1 USD (100 Coins)</b>. Copy the wallet address and send the exact amount on the selected network. Admin will verify and credit your coins manually.
     </div>
 
-    <button class="btn btn-gold" id="depositSubmit" onclick="submitDeposit()">SUBMIT USD DEPOSIT</button>
+    <div class="panel" id="depositPendingNotice" style="display:none;border-color:#10b981;color:#a7f3d0;font-weight:700">Your deposit request is waiting for admin verification.</div>
+    <button class="btn btn-gold" id="depositSubmit" onclick="copyAddr()">COPY WALLET ADDRESS</button>
     <button class="btn btn-dark" style="font-size:15px" onclick="dstep(2)">‹ CHANGE NETWORK</button>
   </div>
 </section>
@@ -985,7 +997,7 @@ const D={
     sol:'So11111111111111111111111111111111111111112'
   },
   minBet:1,maxBet:50000,roundSeconds:20,welcomeCoins:5,freeSpinsDaily:3,freeSpinCooldownMs:86400000,
-  starsPerUsd:77,refJoinCoins:2,refBonus:50,houseFee:5,
+  starsPerUsd:77,refJoinCoins:2,refBonus:2,houseFee:5,
   contestPrize:2000,contestStart:'2026-12-15',contestEnd:'2026-12-30'
 };
 
@@ -1016,15 +1028,9 @@ function mergeBestWallets(wA, wB){
 }
 function applyLiveAdminConfig(incomingData){
   if(!incomingData||typeof incomingData!=='object')return;
-  const prevCfg=cfg();
   const nextCfg=Object.assign({},D,incomingData);
-  if(Number(prevCfg.updatedAt||0) > Number(nextCfg.updatedAt||0)){
-    nextCfg.wallets=mergeBestWallets(prevCfg.wallets, nextCfg.wallets);
-    c=Object.assign({},nextCfg,prevCfg,{wallets:nextCfg.wallets});
-  }else{
-    nextCfg.wallets=mergeBestWallets(nextCfg.wallets, prevCfg.wallets);
-    c=nextCfg;
-  }
+  nextCfg.wallets=Object.assign({},D.wallets,(incomingData.wallets||{}));
+  c=nextCfg;
   try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}
   if(typeof renderE==='function')renderE();
   if(typeof renderD==='function')renderD();
@@ -1041,7 +1047,7 @@ function applyLiveAdminConfig(incomingData){
 const rate=()=>Math.max(1,Number(c&&c.coinsPerUsd)||100);
 const fmtUsd=coins=>'$'+(Number(coins||0)/rate()).toFixed(2);
 const fmtCoins=coins=>Number(coins||0).toLocaleString('en-US',{maximumFractionDigits:2})+' Coins';
-const bonus=()=>c&&c.refBonus!=null?+c.refBonus:50;
+const bonus=()=>c&&c.refBonus!=null?+c.refBonus:2;
 
 let ownerPot=0;
 try{ownerPot=Number(localStorage.getItem(OWNER_KEY)||0)||0}catch(e){}
@@ -1213,9 +1219,11 @@ function renderE(){
       $('refFriendsList').innerHTML=REF_MEMBERS.map(m=>{
         const nm=m.referredName||m.name||('User '+(m.referredId||m.id||''));
         const av=(nm.trim()[0]||'U').toUpperCase();
+        const photo=String(m.referredPhotoUrl||'').replace(/["<>]/g,'');
+        const avatar=photo?`<img src="${photo}" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover">`:`<div class="ref-friend-av">${av}</div>`;
         const dt=m.created?new Date(m.created).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Joined';
-        const earnAmt=Number(m.commissionCoins||bonus()||50);
-        return `<div class="ref-friend-item"><div class="row" style="gap:10px;min-width:0"><div class="ref-friend-av">${av}</div><div style="min-width:0"><div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${nm}</div><div class="muted" style="font-size:11px">since ${dt}</div></div></div><b class="gold" style="font-size:14px">+${earnAmt}</b></div>`;
+        const earnAmt=Number(m.commissionCoins!=null?m.commissionCoins:bonus());
+        return `<div class="ref-friend-item"><div class="row" style="gap:10px;min-width:0">${avatar}<div style="min-width:0"><div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${String(nm).replace(/[&<>"']/g,'')}</div><div class="muted" style="font-size:11px">since ${dt}</div><div class="muted" style="font-size:11px">${Number(m.referredBalance||0).toLocaleString('en-US')} Coins</div></div></div><b class="gold" style="font-size:14px">+${earnAmt}</b></div>`;
       }).join('');
     }else if(totalRefs>0){
       $('refFriendsList').innerHTML=`<div class="ref-friend-item"><div class="row" style="gap:10px"><div class="ref-friend-av">R</div><div><div style="font-weight:800;font-size:14px">${totalRefs} Referred Friends</div><div class="muted" style="font-size:11px">Referral bonus credited</div></div></div><b class="gold" style="font-size:14px">+${Number(u.refEarn||0)}</b></div>`;
@@ -1310,7 +1318,8 @@ function drawNets(){
 function pn(i){net=i;drawNets()}
 function copyAddr(){const t=$('addr').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);alert('Deposit wallet address copied!')}
 
-function dstep(s){
+let activeDepositRequestId=null;
+async function dstep(s){
   const a=+$('usd').value||0,minD=Number(c.minDeposit||1);
   if(s>=2&&a<minD){alert('Minimum deposit is $'+minD.toFixed(2)+' USD.');return}
   [1,2,3].forEach(i=>{
@@ -1324,35 +1333,41 @@ function dstep(s){
   if(s===3){
     const coinsCredit=Number((a*rate()).toFixed(2));
     const netLabel=selTok.sym+' · '+selSubNet;
+    const wallet=resolveWalletForSelection();
     $('tamt').textContent='$'+a.toFixed(2)+' USD';
     $('tcoins').textContent=fmtCoins(coinsCredit);
     $('tnet').textContent=netLabel;
-    $('addr').textContent=resolveWalletForSelection();
+    $('addr').textContent=wallet;
     $('netWarn').textContent='Send only '+selTok.sym+' on '+selSubNet+' network (USD value $'+a.toFixed(2)+').';
-    dcloud();
+    if(!ready||!AU.currentUser){alert('Connecting to server, please wait...');return}
+    const btn=$('depositSubmit');
+    btn.disabled=true;btn.textContent='CREATING PAYMENT NOTICE...';
+    try{
+      const payload={uid:AU.currentUser.uid,userDocId:u.id,userId:u.id,name:fullTgName(),amount:a,coins:coinsCredit,currency:'USD',token:selTok.sym,network:netLabel,wallet:wallet,txid:'',status:'Pending',created:Date.now(),method:'manual-wallet-verification'};
+      if(activeDepositRequestId){
+        const ref=S.doc(DB,'depositRequests',activeDepositRequestId);
+        const snap=await S.getDoc(ref);
+        if(snap.exists()&&snap.data().status==='Pending') await S.updateDoc(ref,payload);
+        else activeDepositRequestId=null;
+      }
+      if(!activeDepositRequestId){
+        const ref=await S.addDoc(S.collection(DB,'depositRequests'),payload);
+        activeDepositRequestId=ref.id;
+      }
+      $('depositPendingNotice').style.display='block';
+      btn.textContent='COPY WALLET ADDRESS';
+      dcloud();
+    }catch(e){
+      alert('Could not create deposit notice: '+(e.code||e.message));
+      btn.textContent='TRY AGAIN';btn.disabled=false;
+      return;
+    }
+    btn.disabled=false;
   }
 }
-
 async function submitDeposit(){
- const a=+$('usd').value||0,tx=$('txid').value.trim(),btn=$('depositSubmit'),minD=Number(c.minDeposit||1);
- if(!ready||!AU.currentUser){alert('Connecting to server, please wait...');return}
- if(a<minD){alert('Minimum deposit is $'+minD.toFixed(2)+' USD.');return}
- if(tx.length<5){alert('Please enter a valid Transaction ID (TxID).');return}
- const creditCoins=Number((a*rate()).toFixed(2));
- const netLabel=selTok.sym+' ('+selSubNet+')';
- btn.disabled=true;btn.textContent='SUBMITTING...';
- try{
-  await S.addDoc(S.collection(DB,'depositRequests'),{
-    uid:AU.currentUser.uid,userDocId:u.id,userId:u.id,name:fullTgName(),
-    amount:a,coins:creditCoins,currency:'USD',token:selTok.sym,txid:tx,network:netLabel,status:'Pending',created:Date.now()
-  });
-  log('tlog','USD Deposit $'+a.toFixed(2)+' ['+netLabel+']','Pending');sv();
-  alert('USD Deposit request of $'+a.toFixed(2)+' ('+creditCoins+' Coins) via '+netLabel+' submitted!');
-  $('txid').value='';dstep(1);
- }catch(e){alert('Error: '+(e.code||e.message))}
- finally{btn.disabled=false;btn.textContent='SUBMIT USD DEPOSIT'}
+  alert('No TxID submission is needed. Open the transfer step; a pending deposit notice is created automatically.');
 }
-
 function renderW(){drawNets();weq()}
 function wp(p){$('wamt').value=Math.floor(u.balance*p);weq()}
 function weq(){const v=+$('wamt').value||0;$('weq').textContent=fmtUsd(v)+' USD'}
@@ -1640,24 +1655,24 @@ async function fbInit(){try{
   }
 }catch(e){}
  const ur=F.doc(DB,'users',u.id);let us=null;try{us=await F.getDoc(ur)}catch(e){}
- if(us&&us.exists()){const d=us.data();u.balance=Number(d.balance||0);u.deposited=Number(d.deposited||0);u.net=Number(d.net||0);u.games=Number(d.games||0);u.refEarn=Number(d.refEarn||0);u.refBy=d.refBy||u.refBy;if(typeof d.freeSpinsLeft==='number')u.freeSpinsLeft=d.freeSpinsLeft;if(typeof d.freeSpinLastReset==='number')u.freeSpinLastReset=d.freeSpinLastReset;u.welcome=1}
+ if(us&&us.exists()){const d=us.data();u.balance=Number(d.balance||0);u.deposited=Number(d.deposited||0);u.net=Number(d.net||0);u.games=Number(d.games||0);u.refEarn=Number(d.refEarn||0);u.refBy=d.refBy||'';if(typeof d.freeSpinsLeft==='number')u.freeSpinsLeft=d.freeSpinsLeft;if(typeof d.freeSpinLastReset==='number')u.freeSpinLastReset=d.freeSpinLastReset;u.welcome=1}
  else{
   if(!u.welcome)grantWelcome();
   if(u.refBy&&u.refBy!==u.id){
-    const joinBonus=Number(c&&c.refJoinCoins!=null?c.refJoinCoins:25)||25;
+    const joinBonus=Math.max(0,Number(c&&c.refJoinCoins!=null?c.refJoinCoins:2));
     u.balance=Number((Number(u.balance||0)+joinBonus).toFixed(2));
     log('tlog','Referral Start Bonus','+'+fmtCoins(joinBonus));
   }
   try{
     await F.setDoc(ur,{uid:AU.currentUser.uid,name:fullTgName(),username:tu.username||'',photoUrl:tu.photo_url||'',balance:u.balance,deposited:u.deposited,net:u.net,games:u.games,freeSpinsLeft:u.freeSpinsLeft||3,freeSpinLastReset:u.freeSpinLastReset||Date.now(),refBy:u.refBy||'',refEarn:0,created:Date.now()});
     if(u.refBy&&u.refBy!==u.id){
-      await F.setDoc(F.doc(DB,'referrals',u.id),{referrer:u.refBy,referredId:u.id,referredName:fullTgName(),commissionCoins:bonus(),paid:false,created:Date.now()},{merge:true});
+      await F.setDoc(F.doc(DB,'referrals',u.id),{referrer:u.refBy,referredId:u.id,referredName:fullTgName(),referredPhotoUrl:tu.photo_url||'',referredBalance:u.balance,commissionCoins:bonus(),paid:false,created:Date.now()},{merge:true});
     }
   }catch(e){}
  }
  if(ready===false && u.refBy&&u.refBy!==u.id){
   try{
-    await F.setDoc(F.doc(DB,'referrals',u.id),{referrer:u.refBy,referredId:u.id,referredName:fullTgName(),commissionCoins:bonus(),paid:false,created:Date.now()},{merge:true});
+    await F.setDoc(F.doc(DB,'referrals',u.id),{referrer:u.refBy,referredId:u.id,referredName:fullTgName(),referredPhotoUrl:tu.photo_url||'',referredBalance:u.balance,commissionCoins:bonus(),paid:false,created:Date.now()},{merge:true});
   }catch(e){}
  }
  ready=true;sv();
@@ -1668,20 +1683,47 @@ async function fbInit(){try{
   if(!snap)return;
   REF_MEMBERS=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.created||0)-(a.created||0));
   RC=REF_MEMBERS.length;
+  await Promise.all(REF_MEMBERS.slice(0,50).map(async m=>{
+    const referredId=String(m.referredId||m.id||'');
+    if(!referredId)return;
+    try{
+      const friendSnap=await F.getDoc(F.doc(DB,'users',referredId));
+      if(friendSnap.exists()){
+        const friend=friendSnap.data();
+        m.referredBalance=Number(friend.balance||0);
+        m.referredPhotoUrl=friend.photoUrl||m.referredPhotoUrl||'';
+        m.referredName=friend.name||m.referredName||'';
+      }
+    }catch(e){}
+  }));
   let add=0, newlyJoinedNames=[];
   for(const d of snap.docs){
     const row=d.data();
     if(row.paid===false){
-      const amt=Number(row.commissionCoins!=null?row.commissionCoins:bonus())||50;
-      try{await F.updateDoc(d.ref,{paid:true,commissionCoins:amt});}catch(e){}
-      add+=amt;
-      newlyJoinedNames.push(row.referredName||('User '+(row.referredId||d.id)));
+      try{
+        const credited=await F.runTransaction(DB,async tx=>{
+          const fresh=await tx.get(d.ref);
+          if(!fresh.exists() || fresh.data().paid!==false) return 0;
+          const amt=Math.max(0,Number(fresh.data().commissionCoins!=null?fresh.data().commissionCoins:bonus()));
+          const ownerRef=F.doc(DB,'users',u.id);
+          const ownerSnap=await tx.get(ownerRef);
+          if(!ownerSnap.exists()) return 0;
+          const ownerData=ownerSnap.data();
+          tx.update(d.ref,{paid:true,commissionCoins:amt,paidAt:Date.now()});
+          tx.update(ownerRef,{
+            balance:Number((Number(ownerData.balance||0)+amt).toFixed(2)),
+            refEarn:Number((Number(ownerData.refEarn||0)+amt).toFixed(2))
+          });
+          return amt;
+        });
+        if(credited>0){add+=credited;newlyJoinedNames.push(row.referredName||('User '+(row.referredId||d.id)));}
+      }catch(e){}
     }
   }
   if(add>0){
     u.balance=Number((Number(u.balance||0)+add).toFixed(2));
     u.refEarn=Number(((u.refEarn||0)+add).toFixed(2));
-    log('tlog','Referral Commission ('+(newlyJoinedNames.join(', ')||'Friend')+')','+'+fmtCoins(add));
+    log('tlog','Referral Reward ('+(newlyJoinedNames.join(', ')||'Friend')+')','+'+fmtCoins(add));
     sv();
     if(typeof showRefJoinBanner==='function'){
       showRefJoinBanner((newlyJoinedNames[0]||'A friend')+' joined via your link! +'+fmtCoins(add)+' credited.');
@@ -1707,14 +1749,14 @@ async function wcloud(){if(!ready)return;try{const q=await S.getDocs(S.query(S.c
 function extractRefCode(){
   const RP=new URLSearchParams(location.search);
   const hp=new URLSearchParams((location.hash||'').replace(/^#/, ''));
-  const raw=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||RP.get('ref')||RP.get('start')||hp.get('ref')||hp.get('start')||'';
+  const raw=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||RP.get('tgWebAppStartParam')||RP.get('ref')||RP.get('start')||hp.get('tgWebAppStartParam')||hp.get('ref')||hp.get('start')||'';
   return String(raw||'').trim();
 }
 async function claimStartReferralBonus(refCode){
   const code=String(refCode||'').trim();
   if(!code || code===u.id)return;
   u.refBy=code;
-  const joinBonus=Number((c&&c.refJoinCoins)!=null?c.refJoinCoins:25)||25;
+  const joinBonus=Math.max(0,Number((c&&c.refJoinCoins)!=null?c.refJoinCoins:2));
   if(!u.refStartBonusClaimed){
     u.balance=Number((Number(u.balance||0)+joinBonus).toFixed(2));
     u.refStartBonusClaimed=true;
@@ -1730,6 +1772,8 @@ async function claimStartReferralBonus(refCode){
         referrer:code,
         referredId:u.id,
         referredName:fullTgName(),
+        referredPhotoUrl:tu.photo_url||'',
+        referredBalance:u.balance,
         commissionCoins:bonus(),
         paid:false,
         created:Date.now()
@@ -1740,7 +1784,7 @@ async function claimStartReferralBonus(refCode){
 const rf=extractRefCode();
 if(rf && rf!==u.id){
   u.refBy=rf;
-  const joinBonus=Number((D&&D.refJoinCoins)!=null?D.refJoinCoins:25)||25;
+  const joinBonus=Math.max(0,Number((D&&D.refJoinCoins)!=null?D.refJoinCoins:2));
   if(!u.refStartBonusClaimed){
     u.balance=Number((Number(u.balance||0)+joinBonus).toFixed(2));
     u.refStartBonusClaimed=true;
@@ -1897,8 +1941,8 @@ function showRefJoinBanner(msg){
     }
     getCtx();
     if (bgLoopTimer) return;
-    const notes = [261.63, 329.63, 392.0, 523.25, 440.0, 392.0, 329.63, 392.0];
-    playBgNote(notes[0], 0.28);
+    const notes = [392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 587.33];
+    playBgNote(notes[0], 0.42);
     bgStep = 1;
     bgLoopTimer = setInterval(function () {
       const curOpts = ensureOpts();
@@ -1907,10 +1951,10 @@ function showRefJoinBanner(msg){
         return;
       }
       if (ctxIsRunningOrResume()) {
-        playBgNote(notes[bgStep % notes.length], 0.28);
+        playBgNote(notes[bgStep % notes.length], 0.42);
         bgStep++;
       }
-    }, 650);
+    }, 920);
   }
 
   function ctxIsRunningOrResume() {
@@ -1933,18 +1977,18 @@ function showRefJoinBanner(msg){
     stopSpinWheelSound();
     const opts = ensureOpts();
     if (!opts.sound) return;
-    const ticks = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33];
+    const ticks = [659.25, 783.99, 880.00, 987.77, 880.00, 783.99];
     spinStep = 0;
-    playTone(ticks[0], 0.065, 'triangle', 0.045);
+    playTone(ticks[0], 0.085, 'sine', 0.032);
     spinStep = 1;
     spinTickTimer = setInterval(function () {
       if (!ensureOpts().sound || !window.isSpinning) {
         stopSpinWheelSound();
         return;
       }
-      playTone(ticks[spinStep % ticks.length], 0.065, 'triangle', 0.045);
+      playTone(ticks[spinStep % ticks.length], 0.085, 'sine', 0.032);
       spinStep++;
-    }, 125);
+    }, 170);
   }
 
   function stopSpinWheelSound() {
@@ -1972,15 +2016,15 @@ function showRefJoinBanner(msg){
     const opts = ensureOpts();
     if (!opts.sound) return;
     const urgent = Number(remSec) <= 5;
-    const f1 = urgent ? 880 : 659.25;
-    const f2 = urgent ? 1046.5 : 783.99;
-    const g = urgent ? 0.05 : 0.032;
-    playTone(f1, 0.05, 'sine', g);
-    setTimeout(function () {
-      if (ensureOpts().sound) {
-        playTone(f2, 0.055, 'triangle', g * 0.85);
-      }
-    }, 80);
+    const f1 = urgent ? 987.77 : 659.25;
+    const f2 = urgent ? 1318.51 : 880.00;
+    const g = urgent ? 0.036 : 0.022;
+    playTone(f1, 0.075, 'sine', g);
+    if(urgent){
+      setTimeout(function () {
+        if (ensureOpts().sound) playTone(f2, 0.09, 'sine', g * 0.8);
+      }, 105);
+    }
   }
 
   window.playCountdownTick = playCountdownTick;
