@@ -965,10 +965,35 @@ const D={
 let c;
 function cfg(){
   let s={};
-  try{s=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  try{
+    s=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('vexo_admin_draft_v2')||'{}');
+  }catch(e){}
   const merged=Object.assign({},D,s);
   merged.wallets=Object.assign({},D.wallets,(s&&s.wallets)||{});
   return merged;
+}
+function applyLiveAdminConfig(incomingData){
+  if(!incomingData||typeof incomingData!=='object')return;
+  const prevCfg=cfg();
+  const nextCfg=Object.assign({},D,incomingData);
+  nextCfg.wallets=Object.assign({},D.wallets,incomingData.wallets||{});
+  if(Number(prevCfg.updatedAt||0) > Number(nextCfg.updatedAt||0) && prevCfg.wallets){
+    c=prevCfg;
+  }else{
+    c=nextCfg;
+    try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}
+  }
+  if(typeof renderE==='function')renderE();
+  if(typeof renderD==='function')renderD();
+  if(typeof renderW==='function')renderW();
+  if(typeof renderC==='function')renderC();
+  const s3=$('s3');
+  if(s3 && s3.style.display!=='none'){
+    $('addr').textContent=resolveWalletForSelection();
+    $('netWarn').textContent='Send only '+selTok.sym+' on '+selSubNet+' network (USD value $'+(Number($('usd').value||0)).toFixed(2)+').';
+  }
+  if(typeof syncDailyFreeSpins==='function')syncDailyFreeSpins();
+  if(typeof sv==='function')sv();
 }
 const rate=()=>Math.max(1,Number(c&&c.coinsPerUsd)||100);
 const fmtUsd=coins=>'$'+(Number(coins||0)/rate()).toFixed(2);
@@ -1561,7 +1586,16 @@ async function fbInit(){try{
  const app=A.initializeApp(FBC);AU=Au.getAuth(app);await Au.signInAnonymously(AU);DB=F.getFirestore(app);
  if(u.id==='user'){u.id='tg'+AU.currentUser.uid.slice(0,8)}
  renderTgBadge();
- try{const cs=await F.getDoc(F.doc(DB,'config','main'));if(cs.exists()){localStorage.setItem(KEY,JSON.stringify(cs.data()));c=cfg();renderE();renderD();renderW();renderC();sv()}}catch(e){}
+ try{
+  const cfgRef=F.doc(DB,'config','main');
+  const cs=await F.getDoc(cfgRef);
+  if(cs.exists()){applyLiveAdminConfig(cs.data());}
+  if(typeof F.onSnapshot==='function'){
+    F.onSnapshot(cfgRef,function(snap){
+      if(snap && snap.exists()){applyLiveAdminConfig(snap.data());}
+    });
+  }
+}catch(e){}
  const ur=F.doc(DB,'users',u.id);let us=null;try{us=await F.getDoc(ur)}catch(e){}
  if(us&&us.exists()){const d=us.data();u.balance=Number(d.balance||0);u.deposited=Number(d.deposited||0);u.net=Number(d.net||0);u.games=Number(d.games||0);u.refEarn=Number(d.refEarn||0);u.refBy=d.refBy||u.refBy;if(typeof d.freeSpinsLeft==='number')u.freeSpinsLeft=d.freeSpinsLeft;if(typeof d.freeSpinLastReset==='number')u.freeSpinLastReset=d.freeSpinLastReset;u.welcome=1}
  else{

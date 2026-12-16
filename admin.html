@@ -327,223 +327,375 @@ html, body {
 </div>
 
 <script>
-const KEY='vexo_live_config';
-const defaults={
-  coinsPerUsd:100,minDeposit:1,minWithdraw:100,quick:[1,3,10,25,50,100],
-  ref:[4,2,1],roundSeconds:60,
-  wallets:{bnb:'',usdt:'',ton:'',trx:'',btc:'',eth:'',sol:''},
-  welcomeCoins:5,starsPerUsd:77,
-  refJoinCoins:2,
-  refBonus:50,houseFee:5,minBet:1,maxBet:50000,
-  contestPrize:2000,contestStart:'2026-12-15',contestEnd:'2026-12-30'
+const KEY = 'vexo_live_config';
+const BACKUP_KEY = 'vexo_admin_draft_v2';
+const defaults = {
+  coinsPerUsd: 100,
+  minDeposit: 1,
+  minWithdraw: 100,
+  quick: [1, 3, 10, 25, 50, 100],
+  ref: [4, 2, 1],
+  roundSeconds: 60,
+  wallets: { bnb: '', usdt: '', ton: '', trx: '', btc: '', eth: '', sol: '' },
+  welcomeCoins: 5,
+  starsPerUsd: 77,
+  refJoinCoins: 2,
+  refBonus: 50,
+  houseFee: 5,
+  minBet: 1,
+  maxBet: 50000,
+  contestPrize: 2000,
+  contestStart: '2026-12-15',
+  contestEnd: '2026-12-30'
 };
-const FBC={apiKey:"AIzaSyBExI5U2ZRi4AsZkxpjz0GZnRvYVCLMjao",authDomain:"lucky-vexo.firebaseapp.com",projectId:"lucky-vexo",storageBucket:"lucky-vexo.firebasestorage.app",messagingSenderId:"822098664969",appId:"1:822098664969:web:915fc47c9b2155ef3c62d8"},FU='https://www.gstatic.com/firebasejs/13.5.1/';
-let DB,S,FA,AUTH;
-const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 
-function switchTab(id,btn){
-  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-pills button').forEach(b=>b.classList.remove('active'));
-  document.getElementById('tab-'+id).classList.add('active');
-  if(btn)btn.classList.add('active');
+const FBC = {
+  apiKey: "AIzaSyBExI5U2ZRi4AsZkxpjz0GZnRvYVCLMjao",
+  authDomain: "lucky-vexo.firebaseapp.com",
+  projectId: "lucky-vexo",
+  storageBucket: "lucky-vexo.firebasestorage.app",
+  messagingSenderId: "822098664969",
+  appId: "1:822098664969:web:915fc47c9b2155ef3c62d8"
+};
+const FU = 'https://www.gstatic.com/firebasejs/13.5.1/';
+let DB = null, S = null, FA = null, AUTH = null;
+let _savingLock = false;
+
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, m => '&#' + m.charCodeAt(0) + ';');
+
+function showAdminBanner(msg, isError) {
+  let bar = document.getElementById('adminSaveToast');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'adminSaveToast';
+    bar.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:200;max-width:92vw;padding:11px 16px;border-radius:14px;font-weight:800;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,0.65);border:1.5px solid #34d399;background:#064e3b;color:#ecfdf5;display:none';
+    document.body.appendChild(bar);
+  }
+  bar.style.borderColor = isError ? '#f87171' : '#34d399';
+  bar.style.background = isError ? '#450a0a' : '#064e3b';
+  bar.style.color = isError ? '#fee2e2' : '#ecfdf5';
+  bar.textContent = msg;
+  bar.style.display = 'block';
+  clearTimeout(window._admToastTimer);
+  window._admToastTimer = setTimeout(() => { bar.style.display = 'none'; }, 3400);
 }
 
-function applyForm(c){
-  const w=c.wallets||{};
-  coinsPerUsd.value=c.coinsPerUsd||100;
-  minDeposit.value=c.minDeposit!=null?c.minDeposit:1;
-  const spEl=document.getElementById('starsPerUsd'); if(spEl)spEl.value=c.starsPerUsd!=null?c.starsPerUsd:77;
-  minWithdraw.value=c.minWithdraw!=null?c.minWithdraw:100;
-  quick.value=(c.quick||[1,3,10,25,50,100]).join(',');
-  bnbWallet.value=w.bnb||'';
-  usdtWallet.value=w.usdt||'';
-  tonWallet.value=w.ton||'';
-  trxWallet.value=w.trx||'';
-  btcWallet.value=w.btc||'';
-  ethWallet.value=w.eth||'';
-  solWallet.value=w.sol||'';
-  roundSeconds.value=c.roundSeconds||60;
-  x_welcome.value=c.welcomeCoins!=null?c.welcomeCoins:5;
-  x_minBet.value=c.minBet||1;
-  x_maxBet.value=c.maxBet||50000;
-  x_house.value=c.houseFee||5;
-  x_prize.value=c.contestPrize||2000;
-  x_cs.value=c.contestStart||'2026-12-15';
-  x_ce.value=c.contestEnd||'2026-12-30';
-  refBonus.value=c.refBonus!=null?c.refBonus:50;
-  const rjEl=document.getElementById('refJoinCoins'); if(rjEl)rjEl.value=c.refJoinCoins!=null?c.refJoinCoins:2;
-  ref0.value=(c.ref&&c.ref[0])||4;
-  ref1.value=(c.ref&&c.ref[1])||2;
-  ref2.value=(c.ref&&c.ref[2])||1;
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-pills button').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('tab-' + id);
+  if (panel) panel.classList.add('active');
+  if (btn) btn.classList.add('active');
 }
-function loadLocalConfig(){
-  try{
-    const raw=localStorage.getItem(KEY);
-    if(!raw)return Object.assign({},defaults);
-    const parsed=JSON.parse(raw);
-    const merged=Object.assign({},defaults,parsed);
-    merged.wallets=Object.assign({},defaults.wallets,parsed.wallets||{});
-    return merged;
-  }catch(e){return Object.assign({},defaults)}
-}
-applyForm(loadLocalConfig());
 
-async function startCloud(){
-  if(DB&&AUTH)return;
-  const [A,Au,F]=await Promise.all([import(FU+'firebase-app.js'),import(FU+'firebase-auth.js'),import(FU+'firebase-firestore.js')]);
-  S=F;FA=Au;const app=A.initializeApp(FBC);AUTH=Au.getAuth(app);DB=F.getFirestore(app);
-  FA.onAuthStateChanged(AUTH,async function(user){
-    if(user){
-      gate.style.display='none';
+function normalizeCfg(rawObj) {
+  const s = (rawObj && typeof rawObj === 'object') ? rawObj : {};
+  const merged = Object.assign({}, defaults, s);
+  merged.wallets = Object.assign({}, defaults.wallets, s.wallets || {});
+  if (!Array.isArray(merged.quick) || !merged.quick.length) merged.quick = defaults.quick.slice();
+  if (!Array.isArray(merged.ref) || merged.ref.length < 3) merged.ref = defaults.ref.slice();
+  return merged;
+}
+
+function applyForm(rawCfg) {
+  const c = normalizeCfg(rawCfg);
+  const w = c.wallets || {};
+  document.getElementById('coinsPerUsd').value = c.coinsPerUsd;
+  document.getElementById('minDeposit').value = c.minDeposit;
+  document.getElementById('starsPerUsd').value = c.starsPerUsd;
+  document.getElementById('minWithdraw').value = c.minWithdraw;
+  document.getElementById('quick').value = c.quick.join(',');
+  document.getElementById('bnbWallet').value = w.bnb || '';
+  document.getElementById('usdtWallet').value = w.usdt || '';
+  document.getElementById('tonWallet').value = w.ton || '';
+  document.getElementById('trxWallet').value = w.trx || '';
+  document.getElementById('btcWallet').value = w.btc || '';
+  document.getElementById('ethWallet').value = w.eth || '';
+  document.getElementById('solWallet').value = w.sol || '';
+  document.getElementById('roundSeconds').value = c.roundSeconds;
+  document.getElementById('x_welcome').value = c.welcomeCoins;
+  document.getElementById('refBonus').value = c.refBonus;
+  document.getElementById('refJoinCoins').value = c.refJoinCoins;
+  document.getElementById('x_house').value = c.houseFee;
+  document.getElementById('x_minBet').value = c.minBet;
+  document.getElementById('x_maxBet').value = c.maxBet;
+  document.getElementById('ref0').value = c.ref[0];
+  document.getElementById('ref1').value = c.ref[1];
+  document.getElementById('ref2').value = c.ref[2];
+  document.getElementById('x_prize').value = c.contestPrize;
+  document.getElementById('x_cs').value = c.contestStart || '2026-12-15';
+  document.getElementById('x_ce').value = c.contestEnd || '2026-12-30';
+}
+
+function readStoredConfig() {
+  try {
+    const k1 = localStorage.getItem(KEY);
+    if (k1) return normalizeCfg(JSON.parse(k1));
+    const k2 = localStorage.getItem(BACKUP_KEY);
+    if (k2) return normalizeCfg(JSON.parse(k2));
+  } catch (e) {}
+  return normalizeCfg(defaults);
+}
+
+applyForm(readStoredConfig());
+
+function collectFormConfig() {
+  const qList = String(document.getElementById('quick').value || '')
+    .split(',')
+    .map(x => Number(x.trim()))
+    .filter(x => Number.isFinite(x) && x > 0);
+
+  return normalizeCfg({
+    coinsPerUsd: Math.max(1, Number(document.getElementById('coinsPerUsd').value) || 100),
+    minDeposit: Math.max(0.1, Number(document.getElementById('minDeposit').value) || 1),
+    starsPerUsd: Math.max(1, Number(document.getElementById('starsPerUsd').value) || 77),
+    minWithdraw: Math.max(1, Number(document.getElementById('minWithdraw').value) || 100),
+    quick: qList.length ? qList : [1, 3, 10, 25, 50, 100],
+    networks: ['BNB Chain', 'USDT BEP-20', 'TON', 'TRON', 'BTC', 'ETH', 'SOL'],
+    wallets: {
+      bnb: String(document.getElementById('bnbWallet').value || '').trim(),
+      usdt: String(document.getElementById('usdtWallet').value || '').trim(),
+      ton: String(document.getElementById('tonWallet').value || '').trim(),
+      trx: String(document.getElementById('trxWallet').value || '').trim(),
+      btc: String(document.getElementById('btcWallet').value || '').trim(),
+      eth: String(document.getElementById('ethWallet').value || '').trim(),
+      sol: String(document.getElementById('solWallet').value || '').trim()
+    },
+    roundSeconds: Math.max(15, Math.floor(Number(document.getElementById('roundSeconds').value) || 60)),
+    welcomeCoins: Math.max(0, Number(document.getElementById('x_welcome').value) || 0),
+    refBonus: Math.max(0, Number(document.getElementById('refBonus').value) || 0),
+    refJoinCoins: Math.max(0, Number(document.getElementById('refJoinCoins').value) || 0),
+    houseFee: Math.max(0, Math.min(50, Number(document.getElementById('x_house').value) || 5)),
+    minBet: Math.max(1, Number(document.getElementById('x_minBet').value) || 1),
+    maxBet: Math.max(1, Number(document.getElementById('x_maxBet').value) || 50000),
+    ref: [
+      Math.max(0, Number(document.getElementById('ref0').value) || 0),
+      Math.max(0, Number(document.getElementById('ref1').value) || 0),
+      Math.max(0, Number(document.getElementById('ref2').value) || 0)
+    ],
+    contestPrize: Math.max(0, Number(document.getElementById('x_prize').value) || 2000),
+    contestStart: document.getElementById('x_cs').value || '2026-12-15',
+    contestEnd: document.getElementById('x_ce').value || '2026-12-30',
+    updatedAt: Date.now()
+  });
+}
+
+async function startCloud() {
+  if (DB && AUTH) return;
+  const [A, Au, F] = await Promise.all([
+    import(FU + 'firebase-app.js'),
+    import(FU + 'firebase-auth.js'),
+    import(FU + 'firebase-firestore.js')
+  ]);
+  S = F;
+  FA = Au;
+  const app = A.initializeApp(FBC);
+  AUTH = Au.getAuth(app);
+  DB = F.getFirestore(app);
+  FA.onAuthStateChanged(AUTH, async function (user) {
+    if (user) {
+      document.getElementById('gate').style.display = 'none';
       await pull();
       await loadCloud();
     }
   });
 }
-startCloud().catch(()=>{});
+startCloud().catch(() => {});
 
-async function adminLogin(){
-  gerr.textContent='';
-  try{
-    if(!DB)await startCloud();
-    const cred=await FA.signInWithEmailAndPassword(AUTH,em.value.trim(),pw.value);
-    if(cred&&cred.user){
-      gate.style.display='none';
+async function adminLogin() {
+  const gerr = document.getElementById('gerr');
+  const em = document.getElementById('em');
+  const pw = document.getElementById('pw');
+  gerr.textContent = '';
+  try {
+    if (!DB) await startCloud();
+    const cred = await FA.signInWithEmailAndPassword(AUTH, em.value.trim(), pw.value);
+    if (cred && cred.user) {
+      document.getElementById('gate').style.display = 'none';
       await pull();
       await loadCloud();
     }
-  }catch(e){
-    gerr.textContent='Login failed: '+(e.code||e.message);
+  } catch (e) {
+    gerr.textContent = 'Login failed: ' + (e.code || e.message);
   }
 }
-async function pull(){try{const d=await S.getDoc(S.doc(DB,'config','main'));if(d.exists()){const c=Object.assign({},defaults,d.data());c.wallets=Object.assign({},defaults.wallets,d.data().wallets||{});localStorage.setItem(KEY,JSON.stringify(c));applyForm(c)}}catch(e){}}
 
-let _isSaving=false;
-async function saveAll(){
-  if(_isSaving)return;
-  _isSaving=true;
-  const saveBtn=document.querySelector('.save-bar .btn');
-  if(saveBtn){saveBtn.disabled=true;saveBtn.textContent='SAVING...';}
-  try{
-    const c={
-      coinsPerUsd:Math.max(1,+coinsPerUsd.value||100),
-      minDeposit:+minDeposit.value||1,
-      starsPerUsd:Math.max(1,+(document.getElementById('starsPerUsd')?.value)||77),
-      minWithdraw:+minWithdraw.value||100,
-      quick:quick.value.split(',').map(Number).filter(x=>x>0),
-      networks:['BNB Chain','USDT BEP-20','TON','TRON','BTC','ETH','SOL'],
-      wallets:{
-        bnb:bnbWallet.value.trim(),
-        usdt:usdtWallet.value.trim(),
-        ton:tonWallet.value.trim(),
-        trx:trxWallet.value.trim(),
-        btc:btcWallet.value.trim(),
-        eth:ethWallet.value.trim(),
-        sol:solWallet.value.trim()
-      },
-      roundSeconds:Math.max(15,Math.floor(+roundSeconds.value||60)),
-      welcomeCoins:+x_welcome.value||0,
-      minBet:+x_minBet.value||1,
-      maxBet:+x_maxBet.value||50000,
-      houseFee:+x_house.value||5,
-      contestPrize:+x_prize.value||2000,
-      contestStart:x_cs.value,
-      contestEnd:x_ce.value,
-      refBonus:+refBonus.value||0,
-      refJoinCoins:Math.max(0,+(document.getElementById('refJoinCoins')?.value)||2),
-      ref:[+ref0.value,+ref1.value,+ref2.value],
-      updatedAt:Date.now()
-    };
-    localStorage.setItem(KEY,JSON.stringify(c));
-    applyForm(c);
-    saved.style.color='#fbbf24';
-    saved.textContent='Saved locally! Syncing to cloud...';
-
-    if(!DB)await startCloud();
-    if(DB&&AUTH&&AUTH.currentUser){
-      await S.setDoc(S.doc(DB,'config','main'),c,{merge:true});
-      const stamp=new Date().toLocaleTimeString();
-      saved.style.color='#34d399';
-      saved.textContent='✓ All settings saved & synced live ('+stamp+')!';
-    }else{
-      saved.style.color='#34d399';
-      saved.textContent='✓ Saved locally (sign in with Admin Email/Password to sync cloud).';
+async function pull() {
+  if (!DB || !S) return;
+  try {
+    const snap = await S.getDoc(S.doc(DB, 'config', 'main'));
+    if (snap.exists()) {
+      const merged = normalizeCfg(snap.data());
+      const localCfg = readStoredConfig();
+      const finalCfg = (Number(localCfg.updatedAt || 0) > Number(merged.updatedAt || 0)) ? localCfg : merged;
+      localStorage.setItem(KEY, JSON.stringify(finalCfg));
+      localStorage.setItem(BACKUP_KEY, JSON.stringify(finalCfg));
+      applyForm(finalCfg);
     }
-  }catch(e){
-    saved.style.color='#f87171';
-    saved.textContent='Save error: '+(e.code||e.message);
-  }finally{
-    _isSaving=false;
-    if(saveBtn){saveBtn.disabled=false;saveBtn.textContent='💾 SAVE ALL SETTINGS TO SYSTEM';}
+  } catch (e) {}
+}
+
+async function saveAll() {
+  if (_savingLock) return;
+  _savingLock = true;
+  const saveBtn = document.querySelector('.save-bar .btn');
+  const savedEl = document.getElementById('saved');
+  if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'SAVING...';
+  }
+  try {
+    const c = collectFormConfig();
+    localStorage.setItem(KEY, JSON.stringify(c));
+    localStorage.setItem(BACKUP_KEY, JSON.stringify(c));
+    applyForm(c);
+
+    if (savedEl) {
+      savedEl.style.color = '#fbbf24';
+      savedEl.textContent = 'Saved locally! Syncing to cloud...';
+    }
+
+    if (!DB) {
+      try { await startCloud(); } catch (e) {}
+    }
+
+    if (DB && AUTH && AUTH.currentUser) {
+      await S.setDoc(S.doc(DB, 'config', 'main'), c, { merge: true });
+      const nowStr = new Date().toLocaleTimeString();
+      if (savedEl) {
+        savedEl.style.color = '#34d399';
+        savedEl.textContent = '✓ Saved & synced live (' + nowStr + ')!';
+      }
+      showAdminBanner('✓ সেভ সম্পন্ন হয়েছে! সব অ্যাড্রেস ও সেটিংস আপডেট হয়েছে।', false);
+    } else {
+      const nowStr = new Date().toLocaleTimeString();
+      if (savedEl) {
+        savedEl.style.color = '#34d399';
+        savedEl.textContent = '✓ Saved locally (' + nowStr + '). Sign in to sync cloud.';
+      }
+      showAdminBanner('✓ সেভ হয়েছে! (ক্লাউড সিঙ্কের জন্য অ্যাডমিন লগইন থাকলে লাইভ আপডেট হবে)', false);
+    }
+  } catch (e) {
+    if (savedEl) {
+      savedEl.style.color = '#f87171';
+      savedEl.textContent = 'Save error: ' + (e.code || e.message);
+    }
+    showAdminBanner('সেভ করতে সমস্যা হয়েছে: ' + (e.code || e.message), true);
+  } finally {
+    _savingLock = false;
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = '💾 SAVE ALL SETTINGS TO SYSTEM';
+    }
   }
 }
 
-async function lookupUser(){
-  const id=userSearch.value.trim();if(!id)return;
-  try{
-    const snap=await S.getDoc(S.doc(DB,'users',id));
-    if(!snap.exists()){userAdminResult.textContent='User not found.';return}
-    const d=snap.data();
-    userBalance.value=Number(d.balance||0);
-    userAdminResult.innerHTML=`Found: <b>${esc(d.name||id)}</b> | Current Balance: <b style="color:#f5b027">${Number(d.balance||0)} Coins</b>`;
-  }catch(e){userAdminResult.textContent='Error: '+e.message}
+async function lookupUser() {
+  const id = document.getElementById('userSearch').value.trim();
+  const resEl = document.getElementById('userAdminResult');
+  if (!id) return;
+  try {
+    if (!DB) await startCloud();
+    const snap = await S.getDoc(S.doc(DB, 'users', id));
+    if (!snap.exists()) {
+      resEl.textContent = 'User not found.';
+      return;
+    }
+    const d = snap.data();
+    document.getElementById('userBalance').value = Number(d.balance || 0);
+    resEl.innerHTML = 'Found: <b>' + esc(d.name || id) + '</b> | Current Balance: <b style="color:#f5b027">' + Number(d.balance || 0) + ' Coins</b>';
+  } catch (e) {
+    resEl.textContent = 'Error: ' + e.message;
+  }
 }
 
-async function updateUserBalance(){
-  const id=userSearch.value.trim(),bal=Number(userBalance.value);
-  if(!id||!Number.isFinite(bal)||bal<0)return alert('Enter valid User ID and Coin balance.');
-  try{
-    await S.updateDoc(S.doc(DB,'users',id),{balance:bal,updated:Date.now()});
-    userAdminResult.innerHTML=`Updated <b>${esc(id)}</b> balance to <b style="color:#f5b027">${bal} Coins</b>.`;
-  }catch(e){alert('Update failed: '+e.message)}
+async function updateUserBalance() {
+  const id = document.getElementById('userSearch').value.trim();
+  const bal = Number(document.getElementById('userBalance').value);
+  const resEl = document.getElementById('userAdminResult');
+  if (!id || !Number.isFinite(bal) || bal < 0) return alert('Enter valid User ID and Coin balance.');
+  try {
+    if (!DB) await startCloud();
+    await S.setDoc(S.doc(DB, 'users', id), { balance: bal, updated: Date.now() }, { merge: true });
+    resEl.innerHTML = 'Updated <b>' + esc(id) + '</b> balance to <b style="color:#f5b027">' + bal + ' Coins</b>.';
+    showAdminBanner('✓ ইউজার ব্যালেন্স আপডেট হয়েছে!', false);
+  } catch (e) {
+    alert('Update failed: ' + e.message);
+  }
 }
 
-async function loadCloud(){
-  try{
-    const us=await S.getDocs(S.collection(DB,'users')),rf=await S.getDocs(S.collection(DB,'referrals')),ws=await S.getDocs(S.collection(DB,'withdrawals')),ds=await S.getDocs(S.collection(DB,'depositRequests'));
-    kUsers.textContent=us.size;kRefs.textContent=rf.size;kDeps.textContent=ds.size;kWds.textContent=ws.size;
+async function loadCloud() {
+  if (!DB || !S) return;
+  try {
+    const [us, rf, ws, ds] = await Promise.all([
+      S.getDocs(S.collection(DB, 'users')),
+      S.getDocs(S.collection(DB, 'referrals')),
+      S.getDocs(S.collection(DB, 'withdrawals')),
+      S.getDocs(S.collection(DB, 'depositRequests'))
+    ]);
+    document.getElementById('kUsers').textContent = us.size;
+    document.getElementById('kRefs').textContent = rf.size;
+    document.getElementById('kDeps').textContent = ds.size;
+    document.getElementById('kWds').textContent = ws.size;
 
-    dList.innerHTML=ds.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>b.created-a.created).map(x=>`
+    const dList = document.getElementById('dList');
+    dList.innerHTML = ds.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => (b.created || 0) - (a.created || 0)).map(x => `
       <div class="req-item">
-        <span><b>${esc(x.name||x.userId)}</b> · <b style="color:#f5b027">$${Number(x.amount).toFixed(2)} USD</b> (${Number(x.coins||0)} Coins) · <span class="muted">${esc(x.network||'')}</span><br>
-        <small class="muted">TxID: ${esc(x.txid||'N/A')} · Status: ${esc(x.status)}</small></span>
-        ${x.status==='Pending'?`<span style="display:flex;gap:6px"><button class="btn green" onclick="setD('${esc(x.id)}','Approved')">APPROVE</button><button class="btn red" onclick="setD('${esc(x.id)}','Rejected')">REJECT</button></span>`:''}
-      </div>`).join('')||'<div class="muted">No deposit requests yet.</div>';
+        <span><b>${esc(x.name || x.userId)}</b> · <b style="color:#f5b027">$${Number(x.amount || 0).toFixed(2)} USD</b> (${Number(x.coins || 0)} Coins) · <span class="muted">${esc(x.network || '')}</span><br>
+        <small class="muted">TxID: ${esc(x.txid || 'N/A')} · Status: ${esc(x.status || 'Pending')}</small></span>
+        ${x.status === 'Pending' ? `<span style="display:flex;gap:6px"><button class="btn green" onclick="setD('${esc(x.id)}','Approved')">APPROVE</button><button class="btn red" onclick="setD('${esc(x.id)}','Rejected')">REJECT</button></span>` : ''}
+      </div>`).join('') || '<div class="muted">No deposit requests yet.</div>';
 
-    wList.innerHTML=ws.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>b.created-a.created).map(x=>`
+    const wList = document.getElementById('wList');
+    wList.innerHTML = ws.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => (b.created || 0) - (a.created || 0)).map(x => `
       <div class="req-item">
-        <span><b>${esc(x.name||x.userId)}</b> · <b style="color:#f5b027">${Number(x.amount)} Coins</b> ($${Number(x.usdValue||0).toFixed(2)} USD) · <span class="muted">${esc(x.network||'')}</span><br>
-        <small class="muted">Wallet: ${esc(x.wallet||'N/A')} · Status: ${esc(x.status)}</small></span>
-        ${x.status==='Pending'?`<span style="display:flex;gap:6px"><button class="btn green" onclick="setW('${esc(x.id)}','Paid')">PAID</button><button class="btn red" onclick="setW('${esc(x.id)}','Rejected')">REJECT</button></span>`:''}
-      </div>`).join('')||'<div class="muted">No withdrawal requests yet.</div>';
-  }catch(e){saved.textContent='Load error: '+(e.code||e.message)}
+        <span><b>${esc(x.name || x.userId)}</b> · <b style="color:#f5b027">${Number(x.amount || 0)} Coins</b> ($${Number(x.usdValue || 0).toFixed(2)} USD) · <span class="muted">${esc(x.network || '')}</span><br>
+        <small class="muted">Wallet: ${esc(x.wallet || 'N/A')} · Status: ${esc(x.status || 'Pending')}</small></span>
+        ${x.status === 'Pending' ? `<span style="display:flex;gap:6px"><button class="btn green" onclick="setW('${esc(x.id)}','Paid')">PAID</button><button class="btn red" onclick="setW('${esc(x.id)}','Rejected')">REJECT</button></span>` : ''}
+      </div>`).join('') || '<div class="muted">No withdrawal requests yet.</div>';
+  } catch (e) {
+    document.getElementById('saved').textContent = 'Load error: ' + (e.code || e.message);
+  }
 }
 
-async function setD(id,st){
-  if(st==='Approved'&&!confirm('Approve deposit and credit coins to user balance?'))return;
-  try{
-    const r=S.doc(DB,'depositRequests',id),snap=await S.getDoc(r);
-    if(!snap.exists())throw new Error('Request not found');
-    const x=snap.data();if(x.status!=='Pending')throw new Error('Already processed');
-    if(st==='Approved'){
-      const ur=S.doc(DB,'users',x.userDocId);
-      await S.runTransaction(DB,async tx=>{
-        const us=await tx.get(ur);if(!us.exists())throw new Error('User not found');
-        const rateVal=Number((await tx.get(S.doc(DB,'config','main'))).data()?.coinsPerUsd||100);
-        const addCoins=Number(x.coins||(Number(x.amount)*rateVal));
-        tx.update(ur,{balance:Number(us.data().balance||0)+addCoins,deposited:Number(us.data().deposited||0)+Number(x.amount)});
-        tx.update(r,{status:'Approved',reviewed:Date.now(),reviewedBy:AUTH.currentUser.uid});
+async function setD(id, st) {
+  if (st === 'Approved' && !confirm('Approve deposit and credit coins to user balance?')) return;
+  try {
+    const r = S.doc(DB, 'depositRequests', id);
+    const snap = await S.getDoc(r);
+    if (!snap.exists()) throw new Error('Request not found');
+    const x = snap.data();
+    if (x.status !== 'Pending') throw new Error('Already processed');
+    if (st === 'Approved') {
+      const ur = S.doc(DB, 'users', x.userDocId);
+      await S.runTransaction(DB, async tx => {
+        const us = await tx.get(ur);
+        if (!us.exists()) throw new Error('User not found');
+        const cfgSnap = await tx.get(S.doc(DB, 'config', 'main'));
+        const rateVal = Number((cfgSnap.exists() && cfgSnap.data().coinsPerUsd) || 100);
+        const addCoins = Number(x.coins || (Number(x.amount) * rateVal));
+        tx.update(ur, {
+          balance: Number(us.data().balance || 0) + addCoins,
+          deposited: Number(us.data().deposited || 0) + Number(x.amount)
+        });
+        tx.update(r, { status: 'Approved', reviewed: Date.now(), reviewedBy: AUTH.currentUser.uid });
       });
-    }else{
-      await S.updateDoc(r,{status:'Rejected',reviewed:Date.now(),reviewedBy:AUTH.currentUser.uid});
+    } else {
+      await S.updateDoc(r, { status: 'Rejected', reviewed: Date.now(), reviewedBy: AUTH.currentUser.uid });
     }
     await loadCloud();
-  }catch(e){alert('Error: '+(e.code||e.message))}
+  } catch (e) {
+    alert('Error: ' + (e.code || e.message));
+  }
 }
 
-async function setW(id,st){
-  try{await S.updateDoc(S.doc(DB,'withdrawals',id),{status:st,reviewed:Date.now(),reviewedBy:AUTH.currentUser.uid});loadCloud()}
-  catch(e){alert(e.code||e.message)}
+async function setW(id, st) {
+  try {
+    await S.updateDoc(S.doc(DB, 'withdrawals', id), { status: st, reviewed: Date.now(), reviewedBy: AUTH.currentUser.uid });
+    await loadCloud();
+  } catch (e) {
+    alert(e.code || e.message);
+  }
 }
 </script>
 </body>
