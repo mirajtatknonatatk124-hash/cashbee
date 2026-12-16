@@ -352,7 +352,7 @@ function applyForm(c){
   const w=c.wallets||{};
   coinsPerUsd.value=c.coinsPerUsd||100;
   minDeposit.value=c.minDeposit!=null?c.minDeposit:1;
-  if(window.starsPerUsd)starsPerUsd.value=c.starsPerUsd!=null?c.starsPerUsd:77;
+  const spEl=document.getElementById('starsPerUsd'); if(spEl)spEl.value=c.starsPerUsd!=null?c.starsPerUsd:77;
   minWithdraw.value=c.minWithdraw!=null?c.minWithdraw:100;
   quick.value=(c.quick||[1,3,10,25,50,100]).join(',');
   bnbWallet.value=w.bnb||'';
@@ -371,51 +371,110 @@ function applyForm(c){
   x_cs.value=c.contestStart||'2026-12-15';
   x_ce.value=c.contestEnd||'2026-12-30';
   refBonus.value=c.refBonus!=null?c.refBonus:50;
-  if(window.refJoinCoins)refJoinCoins.value=c.refJoinCoins!=null?c.refJoinCoins:2;
+  const rjEl=document.getElementById('refJoinCoins'); if(rjEl)rjEl.value=c.refJoinCoins!=null?c.refJoinCoins:2;
   ref0.value=(c.ref&&c.ref[0])||4;
   ref1.value=(c.ref&&c.ref[1])||2;
   ref2.value=(c.ref&&c.ref[2])||1;
 }
-applyForm(defaults);
+function loadLocalConfig(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(!raw)return Object.assign({},defaults);
+    const parsed=JSON.parse(raw);
+    const merged=Object.assign({},defaults,parsed);
+    merged.wallets=Object.assign({},defaults.wallets,parsed.wallets||{});
+    return merged;
+  }catch(e){return Object.assign({},defaults)}
+}
+applyForm(loadLocalConfig());
 
-async function startCloud(){const [A,Au,F]=await Promise.all([import(FU+'firebase-app.js'),import(FU+'firebase-auth.js'),import(FU+'firebase-firestore.js')]);S=F;FA=Au;const app=A.initializeApp(FBC);AUTH=Au.getAuth(app);DB=F.getFirestore(app)}
-async function adminLogin(){gerr.textContent='';try{if(!DB)await startCloud();await FA.signInWithEmailAndPassword(AUTH,em.value,pw.value);gate.style.display='none';await pull();loadCloud()}catch(e){gerr.textContent='Login failed: '+(e.code||e.message)}}
+async function startCloud(){
+  if(DB&&AUTH)return;
+  const [A,Au,F]=await Promise.all([import(FU+'firebase-app.js'),import(FU+'firebase-auth.js'),import(FU+'firebase-firestore.js')]);
+  S=F;FA=Au;const app=A.initializeApp(FBC);AUTH=Au.getAuth(app);DB=F.getFirestore(app);
+  FA.onAuthStateChanged(AUTH,async function(user){
+    if(user){
+      gate.style.display='none';
+      await pull();
+      await loadCloud();
+    }
+  });
+}
+startCloud().catch(()=>{});
+
+async function adminLogin(){
+  gerr.textContent='';
+  try{
+    if(!DB)await startCloud();
+    const cred=await FA.signInWithEmailAndPassword(AUTH,em.value.trim(),pw.value);
+    if(cred&&cred.user){
+      gate.style.display='none';
+      await pull();
+      await loadCloud();
+    }
+  }catch(e){
+    gerr.textContent='Login failed: '+(e.code||e.message);
+  }
+}
 async function pull(){try{const d=await S.getDoc(S.doc(DB,'config','main'));if(d.exists()){const c=Object.assign({},defaults,d.data());c.wallets=Object.assign({},defaults.wallets,d.data().wallets||{});localStorage.setItem(KEY,JSON.stringify(c));applyForm(c)}}catch(e){}}
 
+let _isSaving=false;
 async function saveAll(){
-  const c={
-    coinsPerUsd:Math.max(1,+coinsPerUsd.value||100),
-    minDeposit:+minDeposit.value||1,
-    starsPerUsd:Math.max(1,+(window.starsPerUsd&&starsPerUsd.value)||77),
-    minWithdraw:+minWithdraw.value||100,
-    quick:quick.value.split(',').map(Number).filter(x=>x>0),
-    networks:['BNB Chain','USDT BEP-20','TON','TRON','BTC','ETH','SOL'],
-    wallets:{
-      bnb:bnbWallet.value.trim(),
-      usdt:usdtWallet.value.trim(),
-      ton:tonWallet.value.trim(),
-      trx:trxWallet.value.trim(),
-      btc:btcWallet.value.trim(),
-      eth:ethWallet.value.trim(),
-      sol:solWallet.value.trim()
-    },
-    roundSeconds:Math.max(15,Math.floor(+roundSeconds.value||60)),
-    welcomeCoins:+x_welcome.value||0,
-    minBet:+x_minBet.value||1,
-    maxBet:+x_maxBet.value||50000,
-    houseFee:+x_house.value||5,
-    contestPrize:+x_prize.value||2000,
-    contestStart:x_cs.value,
-    contestEnd:x_ce.value,
-    refBonus:+refBonus.value||0,
-    refJoinCoins:Math.max(0,+(window.refJoinCoins&&refJoinCoins.value)||2),
-    ref:[+ref0.value,+ref1.value,+ref2.value]
-  };
-  localStorage.setItem(KEY,JSON.stringify(c));
-  saved.textContent='Saved locally! Syncing to cloud...';
-  if(DB&&AUTH.currentUser){
-    try{await S.setDoc(S.doc(DB,'config','main'),c);saved.textContent='✓ All settings saved & synced live!'}
-    catch(e){saved.textContent='Cloud sync error: '+(e.code||e.message)}
+  if(_isSaving)return;
+  _isSaving=true;
+  const saveBtn=document.querySelector('.save-bar .btn');
+  if(saveBtn){saveBtn.disabled=true;saveBtn.textContent='SAVING...';}
+  try{
+    const c={
+      coinsPerUsd:Math.max(1,+coinsPerUsd.value||100),
+      minDeposit:+minDeposit.value||1,
+      starsPerUsd:Math.max(1,+(document.getElementById('starsPerUsd')?.value)||77),
+      minWithdraw:+minWithdraw.value||100,
+      quick:quick.value.split(',').map(Number).filter(x=>x>0),
+      networks:['BNB Chain','USDT BEP-20','TON','TRON','BTC','ETH','SOL'],
+      wallets:{
+        bnb:bnbWallet.value.trim(),
+        usdt:usdtWallet.value.trim(),
+        ton:tonWallet.value.trim(),
+        trx:trxWallet.value.trim(),
+        btc:btcWallet.value.trim(),
+        eth:ethWallet.value.trim(),
+        sol:solWallet.value.trim()
+      },
+      roundSeconds:Math.max(15,Math.floor(+roundSeconds.value||60)),
+      welcomeCoins:+x_welcome.value||0,
+      minBet:+x_minBet.value||1,
+      maxBet:+x_maxBet.value||50000,
+      houseFee:+x_house.value||5,
+      contestPrize:+x_prize.value||2000,
+      contestStart:x_cs.value,
+      contestEnd:x_ce.value,
+      refBonus:+refBonus.value||0,
+      refJoinCoins:Math.max(0,+(document.getElementById('refJoinCoins')?.value)||2),
+      ref:[+ref0.value,+ref1.value,+ref2.value],
+      updatedAt:Date.now()
+    };
+    localStorage.setItem(KEY,JSON.stringify(c));
+    applyForm(c);
+    saved.style.color='#fbbf24';
+    saved.textContent='Saved locally! Syncing to cloud...';
+
+    if(!DB)await startCloud();
+    if(DB&&AUTH&&AUTH.currentUser){
+      await S.setDoc(S.doc(DB,'config','main'),c,{merge:true});
+      const stamp=new Date().toLocaleTimeString();
+      saved.style.color='#34d399';
+      saved.textContent='✓ All settings saved & synced live ('+stamp+')!';
+    }else{
+      saved.style.color='#34d399';
+      saved.textContent='✓ Saved locally (sign in with Admin Email/Password to sync cloud).';
+    }
+  }catch(e){
+    saved.style.color='#f87171';
+    saved.textContent='Save error: '+(e.code||e.message);
+  }finally{
+    _isSaving=false;
+    if(saveBtn){saveBtn.disabled=false;saveBtn.textContent='💾 SAVE ALL SETTINGS TO SYSTEM';}
   }
 }
 
