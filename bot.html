@@ -391,10 +391,37 @@ nav button.on .big { display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0
 .li { display: flex; justify-content: space-between; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 14px; gap: 10px; }
 .li:last-child { border: 0; }
 
-.sw { width: 48px; height: 28px; border-radius: 999px; background: #283356; position: relative; flex: none; }
-.sw.on { background: var(--success); }
-.sw:after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: 0.2s; }
-.sw.on:after { left: 23px; }
+.sw {
+  width: 50px;
+  height: 28px;
+  border-radius: 999px;
+  background: #283356;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  position: relative;
+  flex: none;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.sw.on {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-color: rgba(16, 185, 129, 0.6);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+}
+.sw:after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sw.on:after {
+  transform: translateX(22px);
+}
 
 .empty { border: 1.5px dashed var(--border); border-radius: 20px; padding: 24px 16px; text-align: center; margin-top: 12px; }
 .lb { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 15px; }
@@ -972,17 +999,33 @@ function cfg(){
   merged.wallets=Object.assign({},D.wallets,(s&&s.wallets)||{});
   return merged;
 }
+function isPlaceholderWallet(addr){
+  const a=String(addr||'').trim();
+  return !a || /^0x0{10,}$/i.test(a) || a==='UQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJKZ' || a==='T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb' || a==='bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh' || a==='So11111111111111111111111111111111111111112';
+}
+function mergeBestWallets(wA, wB){
+  const out=Object.assign({},D.wallets||{});
+  for(const k of Object.keys(out)){
+    const vA=(wA&&wA[k])?String(wA[k]).trim():'';
+    const vB=(wB&&wB[k])?String(wB[k]).trim():'';
+    if(vA && !isPlaceholderWallet(vA)) out[k]=vA;
+    else if(vB && !isPlaceholderWallet(vB)) out[k]=vB;
+    else out[k]=vA||vB||out[k]||'';
+  }
+  return out;
+}
 function applyLiveAdminConfig(incomingData){
   if(!incomingData||typeof incomingData!=='object')return;
   const prevCfg=cfg();
   const nextCfg=Object.assign({},D,incomingData);
-  nextCfg.wallets=Object.assign({},D.wallets,incomingData.wallets||{});
-  if(Number(prevCfg.updatedAt||0) > Number(nextCfg.updatedAt||0) && prevCfg.wallets){
-    c=prevCfg;
+  if(Number(prevCfg.updatedAt||0) > Number(nextCfg.updatedAt||0)){
+    nextCfg.wallets=mergeBestWallets(prevCfg.wallets, nextCfg.wallets);
+    c=Object.assign({},nextCfg,prevCfg,{wallets:nextCfg.wallets});
   }else{
+    nextCfg.wallets=mergeBestWallets(nextCfg.wallets, prevCfg.wallets);
     c=nextCfg;
-    try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}
   }
+  try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}
   if(typeof renderE==='function')renderE();
   if(typeof renderD==='function')renderD();
   if(typeof renderW==='function')renderW();
@@ -1890,18 +1933,18 @@ function showRefJoinBanner(msg){
     stopSpinWheelSound();
     const opts = ensureOpts();
     if (!opts.sound) return;
-    const ticks = [740, 880, 987.77, 1174.66, 987.77, 880];
+    const ticks = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33];
     spinStep = 0;
-    playTone(ticks[0], 0.07, 'sawtooth', 0.055);
+    playTone(ticks[0], 0.065, 'triangle', 0.045);
     spinStep = 1;
     spinTickTimer = setInterval(function () {
       if (!ensureOpts().sound || !window.isSpinning) {
         stopSpinWheelSound();
         return;
       }
-      playTone(ticks[spinStep % ticks.length], 0.07, 'sawtooth', 0.055);
+      playTone(ticks[spinStep % ticks.length], 0.065, 'triangle', 0.045);
       spinStep++;
-    }, 120);
+    }, 125);
   }
 
   function stopSpinWheelSound() {
@@ -1929,15 +1972,15 @@ function showRefJoinBanner(msg){
     const opts = ensureOpts();
     if (!opts.sound) return;
     const urgent = Number(remSec) <= 5;
-    const f1 = urgent ? 1120 : 880;
-    const f2 = urgent ? 1320 : 1046.5;
-    const g = urgent ? 0.075 : 0.045;
-    playTone(f1, 0.055, 'square', g);
+    const f1 = urgent ? 880 : 659.25;
+    const f2 = urgent ? 1046.5 : 783.99;
+    const g = urgent ? 0.05 : 0.032;
+    playTone(f1, 0.05, 'sine', g);
     setTimeout(function () {
       if (ensureOpts().sound) {
-        playTone(f2, 0.06, 'square', g * 0.9);
+        playTone(f2, 0.055, 'triangle', g * 0.85);
       }
-    }, 75);
+    }, 80);
   }
 
   window.playCountdownTick = playCountdownTick;
@@ -1954,8 +1997,15 @@ function showRefJoinBanner(msg){
         stopBackgroundMusic();
       }
     }
-    if (key === 'sound' && opts.sound) {
-      playTone(659.25, 0.09, 'triangle', 0.06);
+    if (key === 'sound') {
+      if (opts.sound) {
+        playTone(587.33, 0.07, 'sine', 0.045);
+        setTimeout(function () {
+          if (ensureOpts().sound) playTone(783.99, 0.09, 'triangle', 0.05);
+        }, 70);
+      } else {
+        stopSpinWheelSound();
+      }
     }
     if (key === 'vib' && opts.vib && navigator.vibrate) {
       try { navigator.vibrate(25); } catch (e) {}
