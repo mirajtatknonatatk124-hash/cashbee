@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>LUCKY VEXO — Multi-Network USD Deposit & Trade</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root {
+  --bg-dark: #070913;
+  --bg-card: #101526;
+  --bg-elevated: #171e36;
+  --border: #252f52;
+  --accent: #f5b027;
+  --accent-glow: rgba(245, 176, 39, 0.35);
+  --primary: #3b82f6;
+  --success: #10b981;
+  --danger: #ef4444;
+  --purple: #8b5cf6;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+  background: radial-gradient(circle at top, #151c38 0%, var(--bg-dark) 65%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+body {
+  padding: 12px 14px 105px;
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+}
+
+button, input { font: inherit; color: inherit; border: 0; background: none; }
+button { cursor: pointer; }
+input { user-select: text; }
+
+/* Header with Telegram Name & Logo */
+.top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+
+.tg-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px 4px 4px;
+  max-width: 132px;
+}
+
+.tg-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--accent);
+  background: var(--bg-elevated);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--accent);
+  flex: none;
+}
+
+.tg-name-wrap { overflow: hidden; line-height: 1.15; }
+.tg-name { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tg-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.balance-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(145deg, #171e36, #0d1222);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 14px 5px 6px;
+  font-weight: 800;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  flex: 1;
+  justify-content: center;
+}
+
+.bal-main { font-size: 17px; color: var(--accent); line-height: 1.1; }
+.bal-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+.gear-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  font-size: 20px;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+h1 { font-size: 23px; font-weight: 800; margin: 12px 0 10px; letter-spacing: -0.3px; }
+.row { display: flex; gap: 10px; align-items: center; }
+.sp { justify-content: space-between; }
+
+.pill {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.muted { color: var(--muted); }
+.gold { color: var(--accent); }
+.ok { color: var(--success); }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 15px;
+  margin: 12px 0;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.panel {
+  background: linear-gradient(160deg, #17203d, #0f1529);
+  border: 1px solid #2d3a66;
+  border-radius: 20px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.btn {
+  width: 100%;
+  padding: 13px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 800;
+  margin-top: 10px;
+  min-height: 48px;
+  letter-spacing: 0.3px;
+  transition: transform 0.15s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
+.btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1e1300; }
+.btn-danger { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+.btn-dark { background: var(--bg-elevated); border: 1px solid var(--border); color: var(--muted); }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.tile {
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 11px 6px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.tile small { display: block; font-size: 11px; color: var(--accent); margin-top: 3px; }
+.tile.sel { border-color: var(--accent); background: rgba(245, 176, 39, 0.12); box-shadow: 0 0 12px var(--accent-glow); }
+
+/* Multi-Network Token List (Inspired by Deposit Screen) */
+.search-box {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 14px;
+  color: #fff;
+  outline: none;
+  margin: 10px 0;
+}
+.search-box:focus { border-color: var(--accent); }
+
+.tok-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.tok-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 11px 13px;
+  transition: 0.15s;
+}
+.tok-row.sel { border-color: var(--accent); background: rgba(245, 176, 39, 0.1); }
+.tok-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.tok-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 14px;
+  color: #fff;
+  flex: none;
+}
+.tok-sym { font-weight: 800; font-size: 15px; }
+.tok-name { font-size: 12px; color: var(--muted); }
+.tok-right { display: flex; align-items: center; gap: 6px; flex: none; }
+.net-chip {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.net-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.net-pill-btn {
+  background: var(--bg-dark);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.net-pill-btn.on { border-color: var(--accent); background: rgba(245, 176, 39, 0.16); color: var(--accent); }
+
+.tabs {
+  display: flex;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 4px;
+  margin: 12px 0;
+}
+
+.tabs button { flex: 1; padding: 10px 4px; border-radius: 12px; color: var(--muted); font-weight: 700; font-size: 13px; }
+.tabs button.on { background: var(--bg-elevated); color: #fff; }
+
+.page { display: none; width: 100%; overflow-x: hidden; }
+.page.on { display: block; animation: fadeIn 0.2s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.in { width: 100%; background: transparent; font-size: 32px; font-weight: 800; outline: 0; }
+
+.txtin {
+  width: 100%;
+  background: var(--bg-dark);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  outline: 0;
+  margin-top: 8px;
+  color: #fff;
+}
+
+.sm {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 8px;
+  font-weight: 700;
+  font-size: 12px;
+  min-height: 36px;
+}
+
+.info-box {
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #d1fae5;
+  border-radius: 16px;
+  padding: 13px;
+  font-weight: 600;
+  font-size: 12.5px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.steps { display: flex; align-items: center; gap: 6px; margin: 10px 0; font-weight: 700; font-size: 12px; }
+.steps i { flex: 1; height: 2px; background: var(--border); }
+.dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-card); border: 1.5px solid var(--border); font-size: 12px; }
+.dot.on { background: var(--success); border-color: #6ee7b7; color: #052e16; font-weight: 900; }
+.dot.cur { background: var(--primary); border-color: #93c5fd; color: #fff; }
+
+nav {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(16, 21, 38, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 8px 4px;
+  z-index: 15;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+}
+
+nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); font-weight: 700; font-size: 11px; position: relative; height: 46px; }
+nav button.on { color: var(--accent); }
+nav button .ic { display: flex; align-items: center; justify-content: center; }
+nav button .big { display: none; position: absolute; top: -26px; }
+nav button.on .ic { opacity: 0; }
+nav button.on .big { display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6)); }
+
+/* Wheel */
+.wheel-wrap { position: relative; width: 100%; height: 220px; overflow: hidden; margin: 6px 0 10px; display: flex; justify-content: center; }
+#wheel {
+  position: absolute;
+  top: 10px;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  border: 8px solid var(--accent);
+  transition: transform 4.5s cubic-bezier(0.12, 0.78, 0.16, 1);
+  background: conic-gradient(#ef4444 0deg 45deg, #3b82f6 45deg 90deg, #10b981 90deg 135deg, #f59e0b 135deg 180deg, #8b5cf6 180deg 225deg, #ec4899 225deg 270deg, #06b6d4 270deg 315deg, #eab308 315deg 360deg);
+}
+.ptr { position: absolute; top: 0; left: 50%; transform: translateX(-50%); border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 26px solid #fff; z-index: 4; }
+.hub { position: absolute; top: 105px; left: 50%; transform: translateX(-50%); width: 132px; height: 132px; border-radius: 50%; background: radial-gradient(circle, #1e294b, #0d1222); border: 5px solid var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 3; }
+.hub b { font-size: 24px; line-height: 1.1; color: #fff; }
+.hub small { font-size: 10px; letter-spacing: 0.6px; color: var(--muted); font-weight: 700; }
+
+.pl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 0; }
+.pl div { text-align: center; font-size: 11px; font-weight: 700; background: var(--bg-elevated); padding: 7px 4px; border-radius: 12px; border: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl i { display: block; color: var(--accent); font-style: normal; font-size: 11px; margin-top: 2px; }
+
+.bet { display: flex; gap: 10px; align-items: center; }
+.bet input[type=range] { flex: 1; accent-color: var(--accent); }
+.bet output { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; font-size: 15px; font-weight: 800; min-width: 84px; text-align: center; color: var(--accent); }
+
+.mask { position: fixed; inset: 0; background: rgba(3, 5, 12, 0.84); backdrop-filter: blur(4px); display: none; z-index: 30; align-items: flex-end; }
+.mask.on { display: flex; }
+.mask.mid { align-items: center; justify-content: center; padding: 20px; }
+.sheet { background: var(--bg-card); border-top: 1.5px solid var(--border); border-radius: 26px 26px 0 0; padding: 20px; width: 100%; max-height: 85vh; overflow-y: auto; }
+
+.win {
+  background: linear-gradient(160deg, #1b2444, #0e1326);
+  border: 2px solid var(--accent);
+  border-radius: 28px;
+  padding: 24px 20px 22px;
+  text-align: center;
+  width: 100%;
+  max-width: 370px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+}
+
+.win-user-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  padding: 6px 14px 6px 6px;
+  margin-bottom: 10px;
+}
+
+.win h2 { font-size: 26px; margin: 6px 0; color: var(--accent); }
+.win .amt { font-size: 34px; font-weight: 900; }
+
+.li { display: flex; justify-content: space-between; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 14px; gap: 10px; }
+.li:last-child { border: 0; }
+
+.sw { width: 48px; height: 28px; border-radius: 999px; background: #283356; position: relative; flex: none; }
+.sw.on { background: var(--success); }
+.sw:after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: 0.2s; }
+.sw.on:after { left: 23px; }
+
+.empty { border: 1.5px dashed var(--border); border-radius: 20px; padding: 24px 16px; text-align: center; margin-top: 12px; }
+.lb { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 15px; }
+.lb b:last-child { margin-left: auto; }
+
+#loader { position: fixed; inset: 0; z-index: 50; background: var(--bg-dark); display: grid; place-content: center; justify-items: center; gap: 16px; }
+.spin { width: 42px; height: 42px; border: 4px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: r 0.9s linear infinite; }
+@keyframes r { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div id="lchip"></div>
+  <div class="spin"></div>
+</div>
+
+<!-- Top Bar: Telegram Name + Logo + Coin/USD Balance -->
+<div class="top-bar">
+  <div class="tg-user-pill">
+    <div id="headerAvatar" class="tg-avatar">U</div>
+    <div class="tg-name-wrap">
+      <div id="headerName" class="tg-name">Player</div>
+      <div id="headerSub" class="tg-sub">TG User</div>
+    </div>
+  </div>
+  <div class="balance-pill">
+    <span id="balchip"></span>
+    <div>
+      <div id="bal" class="bal-main">5 Coins</div>
+      <div id="balUsd" class="bal-sub">≈ $0.05 USD</div>
+    </div>
+  </div>
+  <button class="gear-btn" onclick="sheet('settings')">⚙</button>
+</div>
+
+<!-- PLAY / 24-7 LIVE TRADE & SPIN -->
+<section id="play" class="page on">
+  <div class="card" style="text-align:center; margin-top:8px">
+    <div class="row sp">
+      <span class="pill gold">● 24/7 LIVE TRADE</span>
+      <span class="pill" id="roundBadge">Round #1</span>
+    </div>
+    <h1 style="margin:10px 0 4px">Lucky Coin Trade</h1>
+    <p class="muted" style="margin:0 0 8px; font-size:12px">Start with 5 Free Coins! Trade with Coins/USD anytime.</p>
+
+    <div class="wheel-wrap">
+      <div class="ptr"></div>
+      <div id="wheel"></div>
+      <div class="hub">
+        <small>NEXT SPIN</small>
+        <b id="spinTimer">60s</b>
+        <small class="gold" id="wst" style="margin-top:2px">LIVE</small>
+      </div>
+    </div>
+
+    <div class="pl" id="livePlayers">
+      <div><span id="liveUserName">You</span><i id="yourBetTag">0 Coins</i></div>
+      <div>Alex<i>1,500 Coins</i></div>
+      <div>Rafi<i>3,000 Coins</i></div>
+      <div>Sadia<i>1,000 Coins</i></div>
+    </div>
+
+    <div class="panel" style="margin:12px 0; text-align:left">
+      <div class="row sp" style="margin-bottom:8px">
+        <span class="muted" style="font-weight:700; font-size:12px">TRADE AMOUNT (COINS)</span>
+        <span class="gold" style="font-weight:800; font-size:12px" id="potDisplay">Pot: 5,500 Coins</span>
+      </div>
+      <div class="bet">
+        <input type="range" id="betRange" min="1" max="1000" step="1" value="5" oninput="onBetSlide(this.value)">
+        <output id="betOut">5 Coins</output>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="sm" style="flex:1" onclick="setBet(5)">5 Coins</button>
+        <button class="sm" style="flex:1" onclick="setBet(100)">100 ($1)</button>
+        <button class="sm" style="flex:1" onclick="setBet(300)">300 ($3)</button>
+        <button class="sm" style="flex:1" onclick="setBet(1000)">1000 ($10)</button>
+      </div>
+    </div>
+
+    <div id="spinMessage" class="gold" style="font-weight:700; font-size:13px; min-height:20px; margin:6px 0">5 Free Coins ready! Place trade or tap Spin Now.</div>
+    <div class="row">
+      <button class="btn btn-primary" style="flex:1; font-size:15px" id="joinRoundBtn" onclick="joinRound()">JOIN TRADE</button>
+      <button class="btn btn-danger" style="flex:1; font-size:15px" id="spinBtn" onclick="manualSpin()">SPIN NOW</button>
+    </div>
+  </div>
+</section>
+
+<!-- EARN / REFERRALS -->
+<section id="earn" class="page">
+  <div class="row sp">
+    <h1>Affiliate & Earn</h1>
+    <button class="pill" onclick="alert('1 USD = '+rate()+' Coins. Level 1: '+c.ref[0]+'%, Level 2: '+c.ref[1]+'%, Level 3: '+c.ref[2]+'% commission.')">ⓘ Rules</button>
+  </div>
+  <div class="card">
+    <div class="muted" style="font-size:13px">Your Personal Referral Link</div>
+    <div id="rl" style="font-size:15px; font-weight:800; margin:8px 0; word-break:break-all"></div>
+    <div class="row">
+      <button class="btn btn-primary" style="flex:1" onclick="invite()">➤ INVITE FRIENDS</button>
+      <button class="btn btn-dark" style="width:74px; font-size:20px" onclick="copyRef()">⧉</button>
+    </div>
+  </div>
+  <div class="muted" style="font-weight:700; font-size:12px; margin:16px 4px 8px">REFERRAL TIERS</div>
+  <div class="grid3" id="lv"></div>
+  <div class="empty">
+    <div id="echip"></div>
+    <h3 style="margin:10px 0 6px">Earn Instant Coins & USD</h3>
+    <div class="muted" style="font-size:14px">Share your link with friends and earn rewards automatically.</div>
+  </div>
+</section>
+
+<!-- MULTI-NETWORK USD DEPOSIT (1 Amount -> 2 Currency/Network -> 3 Transfer) -->
+<section id="deposit" class="page">
+  <div class="row sp">
+    <h1>Deposit USD</h1>
+    <span class="pill gold" id="rate">1 USD = 100 Coins</span>
+  </div>
+  <div class="steps">
+    <span class="dot cur" id="d1">1</span><span>Amount</span><i></i>
+    <span class="dot" id="d2">2</span><span class="muted" id="st2lbl">Currency</span><i></i>
+    <span class="dot" id="d3">3</span><span class="muted" id="st3lbl">Transfer</span>
+  </div>
+
+  <!-- Step 1: USD Amount -->
+  <div id="s1">
+    <div class="card">
+      <div class="muted" style="font-size:13px">Enter Deposit Amount (USD Only)</div>
+      <div class="row sp" style="margin:6px 0">
+        <div class="row" style="font-size:32px; font-weight:800">
+          <span class="gold">$</span>
+          <input class="in" id="usd" type="number" min="1" step="0.01" value="3" oninput="prev()">
+        </div>
+        <span class="pill" style="color:#60a5fa">USD</span>
+      </div>
+      <div class="row sp" style="border-top:1px solid var(--border); padding-top:12px">
+        <span class="muted" style="font-size:14px">You Will Receive</span>
+        <span class="gold" style="font-size:18px; font-weight:800" id="get">300 Coins ($3.00)</span>
+      </div>
+    </div>
+    <div class="muted" id="range" style="font-size:12px; margin-left:4px"></div>
+    <div class="muted" style="font-weight:700; font-size:12px; margin:14px 4px 8px">QUICK USD AMOUNTS</div>
+    <div class="grid3" id="quick"></div>
+    <button class="btn btn-primary" onclick="dstep(2)">CONTINUE TO CURRENCY & NETWORK</button>
+  </div>
+
+  <!-- Step 2: Currency & Network Selector (BTC, ETH, SOL, USDT, USDC, TON, TRX, BNB, NOT, DOGS, SHIB, Stars...) -->
+  <div id="s2" style="display:none">
+    <div class="card" style="padding:12px 14px; margin-bottom:8px">
+      <div class="row sp">
+        <span class="muted" style="font-size:13px">Package</span>
+        <b class="gold" id="s2Pkg">$3.00 → 300 Coins</b>
+      </div>
+    </div>
+
+    
+    <div id="starPayCard" class="panel" style="border-color:#f5b027;background:linear-gradient(145deg,rgba(245,176,39,0.16),rgba(16,21,38,0.95));margin-bottom:10px;cursor:pointer" onclick="openStarConfirm()">
+      <div class="row sp">
+        <div class="row" style="gap:10px">
+          <span style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#d97706);display:grid;place-items:center;font-size:18px;color:#fff;font-weight:900">★</span>
+          <div>
+            <div style="font-weight:800;font-size:15px">Telegram Stars</div>
+            <div class="ok" style="font-size:12px;font-weight:700">Credited instantly</div>
+          </div>
+        </div>
+        <div class="row" style="gap:6px">
+          <span class="gold" style="font-weight:900;font-size:15px" id="starCostBadge">★ 230</span>
+          <span class="muted" style="font-size:18px">›</span>
+        </div>
+      </div>
+    </div>
+
+    <input id="tokSearch" class="search-box" placeholder="🔍 Search token or network (USDT, BTC, ETH, SOL, TON, TRX, BNB...)" oninput="renderTokList()">
+
+    <div class="muted" style="font-weight:700; font-size:12px; margin:8px 2px 6px">CHOOSE A CRYPTOCURRENCY / NETWORK</div>
+    <div id="tokList" class="tok-list"></div>
+
+    <div id="subNetBox" class="panel" style="display:none">
+      <div class="muted" style="font-size:12px; font-weight:700">SELECT NETWORK FOR <span id="subNetTok" class="gold"></span></div>
+      <div id="subNetPills" class="net-pills"></div>
+    </div>
+
+    <button class="btn btn-gold" onclick="dstep(3)">CONTINUE TO TRANSFER</button>
+    <button class="btn btn-dark" style="font-size:15px" onclick="dstep(1)">‹ BACK TO AMOUNT</button>
+  </div>
+
+  <!-- Step 3: Transfer Details & TxID -->
+  <div id="s3" style="display:none">
+    <div class="card">
+      <div class="row sp" style="margin-bottom:8px">
+        <span class="muted" style="font-size:13px">Send USD Equivalent</span>
+        <span class="pill gold" id="tnet">USDT · BEP-20</span>
+      </div>
+      <div style="font-size:24px; font-weight:900" class="gold" id="tamt">$3.00 USD</div>
+      <div class="muted" style="font-size:13px; margin-top:4px">You will get <b class="gold" id="tcoins">300 Coins</b></div>
+
+      <div style="margin-top:12px">
+        <div class="muted" style="font-size:12px; font-weight:700">Wallet Address for the USD Deposit</div>
+        <div class="row sp" style="background:var(--bg-dark); padding:12px; border-radius:12px; margin:8px 0; border:1px solid var(--border)">
+          <div id="addr" style="font-weight:700; word-break:break-all; font-size:12.5px"></div>
+          <button class="sm" onclick="copyAddr()">COPY</button>
+        </div>
+        <div id="netWarn" class="gold" style="font-size:12px; font-weight:700"></div>
+      </div>
+
+      <label class="muted" style="font-size:13px; font-weight:700; display:block; margin-top:12px">Transaction Hash / TxID</label>
+      <input class="txtin" id="txid" placeholder="Paste payment TxID after sending USD">
+    </div>
+
+    <div class="info-box">
+      ⚡ <b>USD Deposit Rules:</b> Only USD value deposits are credited. Minimum transfer is <b id="minRule">$1 USD (100 Coins)</b>. Submit your TxID for fast approval and coin credit.
+    </div>
+
+    <button class="btn btn-gold" id="depositSubmit" onclick="submitDeposit()">SUBMIT USD DEPOSIT</button>
+    <button class="btn btn-dark" style="font-size:15px" onclick="dstep(2)">‹ CHANGE NETWORK</button>
+  </div>
+</section>
+
+<!-- WITHDRAW -->
+<section id="withdraw" class="page">
+  <div class="row sp">
+    <h1>Withdraw</h1>
+    <span class="pill">Available: <b class="gold avail">5 Coins</b></span>
+  </div>
+  <div class="tabs">
+    <button class="on" onclick="wtab(0,this)">Withdraw</button>
+    <button onclick="wtab(1,this)">History</button>
+  </div>
+  <div id="wf">
+    <div class="card">
+      <div class="muted" style="font-size:13px; margin-bottom:8px">Select Payout Network</div>
+      <div class="grid3" id="wnets"></div>
+    </div>
+    <div class="card">
+      <div class="muted" style="font-size:13px">Withdraw Amount (Coins)</div>
+      <div class="row sp" style="margin:6px 0">
+        <span class="gold" style="font-size:24px; font-weight:800">🪙</span>
+        <input class="in" id="wamt" type="number" step="1" placeholder="0" oninput="weq()" style="font-size:26px">
+        <button class="sm" onclick="wp(.25)">25%</button>
+        <button class="sm" onclick="wp(.5)">50%</button>
+        <button class="sm" onclick="wp(1)">MAX</button>
+      </div>
+      <div class="row sp" style="border-top:1px solid var(--border); padding-top:12px; font-size:15px">
+        <span class="muted">USD Equivalent</span>
+        <b class="gold" id="weq">$0.00 USD</b>
+      </div>
+    </div>
+    <div class="card">
+      <label class="muted" style="font-size:13px; font-weight:700">Receiving Wallet (<span id="wnetName">BNB Chain</span>)</label>
+      <input class="txtin" id="wwallet" placeholder="Paste your wallet address">
+    </div>
+    <button class="btn btn-gold" onclick="doWithdraw()">REQUEST WITHDRAWAL</button>
+  </div>
+  <div id="wh" style="display:none" class="card"></div>
+</section>
+
+<!-- CONTESTS -->
+<section id="contests" class="page">
+  <h1>Leaderboard</h1>
+  <div class="tabs">
+    <button class="on" onclick="ctab(0,this)">Live <span class="pill" style="padding:2px 8px; margin-left:4px">1</span></button>
+    <button onclick="ctab(1,this)">Upcoming</button>
+    <button onclick="ctab(2,this)">Ended</button>
+  </div>
+  <div id="c0">
+    <div class="panel" style="border-color:var(--accent)">
+      <div class="row">
+        <span class="ci2"></span>
+        <div style="flex:1">
+          <div class="gold" style="font-weight:800; font-size:12px">WEEKLY JACKPOT</div>
+          <div style="font-size:21px; font-weight:800">Marathon of Luck</div>
+          <div class="muted" id="cdates" style="font-size:13px"></div>
+        </div>
+      </div>
+      <div class="card row sp" style="margin-top:12px">
+        <div>
+          <div class="muted" style="font-size:12px">Prize Pool</div>
+          <b class="gold" style="font-size:22px" id="prize"></b>
+        </div>
+        <div>
+          <div class="muted" style="font-size:12px">● Ends In</div>
+          <b style="font-size:18px" id="cd"></b>
+        </div>
+      </div>
+      <div class="card row" id="cbanner">
+        <span class="ci"></span>
+        <span class="muted" style="font-size:13px">Win trades to climb the leaderboard</span>
+      </div>
+      <div class="card" id="lbx" style="padding:6px 14px"></div>
+    </div>
+  </div>
+  <div id="c1" style="display:none" class="empty">
+    <div id="e1"></div>
+    <h3>No Upcoming Events</h3>
+    <div class="muted" style="font-size:14px">Check back soon for new tournaments.</div>
+  </div>
+  <div id="c2" style="display:none" class="empty">
+    <div id="e2"></div>
+    <h3>No Past Results</h3>
+    <div class="muted" style="font-size:14px">Completed tournament winners appear here.</div>
+  </div>
+</section>
+
+<nav id="nav"></nav>
+<div class="mask" id="mask" onclick="if(event.target==this)closeM()"><div class="sheet" id="sheetbox"></div></div>
+
+<div class="mask mid" id="starmask" onclick="if(event.target==this)closeStarModal()">
+  <div class="win" style="max-width:360px;background:linear-gradient(180deg,#1e2538,#121622);border-color:#4b5563">
+    <div style="text-align:right;font-size:12px;color:#cbd5e1;font-weight:700;margin-bottom:4px">Balance: <span class="gold">★ <span id="starBalDisp">0</span></span></div>
+    <div style="width:76px;height:76px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle,#ef4444 58%,#fff 60%,#ef4444 68%,#fff 70%,#ef4444 100%);border:3px solid #f5b027;display:grid;place-items:center;box-shadow:0 0 24px rgba(245,176,39,0.45)">
+      <span style="font-size:32px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,0.5)">★</span>
+    </div>
+    <h2 style="color:#fff;font-size:21px;margin:6px 0">Confirm Your Purchase</h2>
+    <p style="color:#cbd5e1;font-size:14px;line-height:1.45;margin:8px 0 16px">
+      Do you want to buy <b class="gold" id="starBuyCoins">300 Coins</b> in <b style="color:#fff">Lucky Coin Trade</b> for <b class="gold" id="starBuyStars">230 stars</b>?
+    </p>
+    <button class="btn btn-primary" style="background:linear-gradient(135deg,#38bdf8,#0284c7);font-size:15px" onclick="confirmStarPurchase()">Confirm and Pay ★ <span id="starBtnVal">230</span> Stars</button>
+    <button class="btn btn-dark" style="margin-top:8px;padding:10px;min-height:40px;font-size:13px" onclick="closeStarModal()">Cancel</button>
+  </div>
+</div>
+
+<div id="refAlertBanner" style="display:none;position:fixed;top:64px;left:12px;right:12px;z-index:40;background:linear-gradient(135deg,#065f46,#047857);border:1.5px solid #34d399;color:#ecfdf5;padding:12px 14px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,0.55);font-weight:700;font-size:13px"></div>
+
+<div class="mask mid" id="rmask"><div class="win" id="winbox"></div></div>
+
+<script>
+const KEY='vexo_live_config',UK='vexo_user_coin_v1',BOT='LuckyVexoBot';
+const $=id=>document.getElementById(id),Q=s=>document.querySelectorAll(s);
+
+const TOKENS=[
+  {id:'BTC',sym:'BTC',name:'Bitcoin',color:'#f7931a',nets:['Bitcoin','BEP-20'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#f7931a"/><path fill="#fff" d="M23.6 15.8c.3-2.2-1.4-3.4-3.7-4.2l.8-3-1.8-.5-.7 2.9c-.5-.1-1-.2-1.5-.3l.8-2.9-1.8-.5-.8 3c-.4-.1-.8-.2-1.2-.3l-2.5-.6-.5 1.9s1.3.3 1.3.3c.7.2.9.7.8 1.1l-.8 3.3c.1 0 .2.1.4.1l-.4-.1-1.2 4.8c-.1.2-.3.6-.8.5 0 0-1.3-.3-1.3-.3l-.9 2.1 2.4.6c.4.1.9.2 1.3.3l-.8 3.1 1.8.5.8-3c.5.1 1 .2 1.5.3l-.8 3 1.8.5.8-3.1c3.2.6 5.6.4 6.6-2.5.8-2.3-.1-3.6-1.8-4.5 1.3-.3 2.2-1.1 2.5-2.8zm-4.4 6.2c-.6 2.3-4.5 1.1-5.8.8l1-4.1c1.3.3 5.4 1 4.8 3.3zm.6-6.2c-.5 2.1-3.8 1-4.9.7l.9-3.7c1.1.3 4.5.8 4 3z"/></svg>'},
+  {id:'ETH',sym:'ETH',name:'Ethereum',color:'#3c3c3d',nets:['ERC-20','BEP-20'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#23293a"/><path fill="#a3b3ff" d="M18 6l-.2.6v14.8l.2.2 6.8-4z"/><path fill="#fff" d="M18 6l-6.8 11.2 6.8 4V6z"/><path fill="#8ea2ff" d="M18 22.8l-.1.1v5.3l.1.4 6.8-9.6z"/><path fill="#d4dcff" d="M18 28.6v-5.8l-6.8-4z"/><path fill="#627eea" d="M18 21.6l6.8-4-6.8-3.1z"/><path fill="#9aaaff" d="M11.2 17.6l6.8 4v-7.1z"/></svg>'},
+  {id:'SOL',sym:'SOL',name:'Solana',color:'#141a2b',nets:['Solana'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><defs><linearGradient id="solg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00ffa3"/><stop offset="100%" stop-color="#dc1fff"/></linearGradient></defs><circle cx="18" cy="18" r="18" fill="#121829"/><path fill="url(#solg)" d="M11.3 12.2a.7.7 0 01.5-.2h13.5c.3 0 .5.4.3.7l-2.1 2.2a.7.7 0 01-.5.2H8.5c-.3 0-.5-.4-.3-.7l3.1-2.2zm0 11.6a.7.7 0 01.5-.2h13.5c.3 0 .5.4.3.7l-2.1 2.2a.7.7 0 01-.5.2H8.5c-.3 0-.5-.4-.3-.7l3.1-2.2zm12.2-6.8a.7.7 0 00-.5-.2H9.5c-.3 0-.5.4-.3.7l2.1 2.2c.1.1.3.2.5.2h13.5c.3 0 .5-.4.3-.7l-2.5-2.2z"/></svg>'},
+  {id:'USDT',sym:'USDT',name:'Tether',color:'#26a17b',nets:['BEP-20','TRC-20','TON','ERC-20'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#26a17b"/><path fill="#fff" d="M19.6 19.1c-.1 0-.8 0-1.6 0s-1.4 0-1.6 0c-3.2-.1-5.6-.7-5.6-1.4s2.4-1.3 5.6-1.4v2.2c.2 0 .8 0 1.6 0 .9 0 1.5 0 1.6 0v-2.2c3.2.1 5.6.7 5.6 1.4s-2.4 1.3-5.6 1.4zm0-3.1v-2h4.5v-3H11.9v3h4.5v2c-3.6.2-6.4.9-6.4 1.8s2.8 1.6 6.4 1.8v6.5h3.2v-6.5c3.6-.2 6.4-.9 6.4-1.8s-2.8-1.6-6.4-1.8z"/></svg>'},
+  {id:'USDC',sym:'USDC',name:'USD Coin',color:'#2775ca',nets:['BEP-20','ERC-20','SOL','TON'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#2775ca"/><circle cx="18" cy="18" r="9.5" fill="none" stroke="#fff" stroke-width="2"/><path fill="#fff" d="M18.8 16.9c-1.5-.4-2-.8-2-1.5 0-.8.7-1.3 1.7-1.3.9 0 1.5.4 1.7 1.1l1.4-.4c-.3-1.1-1.2-1.8-2.4-2v-1.4h-1.4v1.4c-1.4.2-2.4 1.1-2.4 2.4 0 1.5 1.1 2.2 2.9 2.7 1.4.4 1.9.8 1.9 1.6 0 .9-.8 1.4-1.9 1.4-1.1 0-1.8-.5-2.1-1.4l-1.5.4c.3 1.3 1.3 2.1 2.9 2.3v1.4h1.4V23c1.6-.2 2.6-1.1 2.6-2.5 0-1.6-1-2.2-3.1-2.6z"/></svg>'},
+  {id:'NOT',sym:'NOT',name:'Notcoin',color:'#181a1f',nets:['TON'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#181a1f" stroke="#475569" stroke-width="1.5"/><polygon points="18,9 26.5,24.5 9.5,24.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>'},
+  {id:'DOGS',sym:'DOGS',name:'Dogs',color:'#1c1f26',nets:['TON'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#1c1f26" stroke="#64748b" stroke-width="1.5"/><path fill="#fff" d="M11 10l3.5 3.5h7L25 10l.5 7.5c0 4.5-3.3 8.5-7.5 8.5s-7.5-4-7.5-8.5L11 10zm4.2 8.2a1.3 1.3 0 100 2.6 1.3 1.3 0 000-2.6zm5.6 0a1.3 1.3 0 100 2.6 1.3 1.3 0 000-2.6z"/></svg>'},
+  {id:'SHIB',sym:'SHIB',name:'Shiba Inu',color:'#ffa409',nets:['ERC-20','BEP-20'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#e24a2b"/><path fill="#fcd283" d="M10.5 11l3.5 3.2h8l3.5-3.2 1 8.5c0 4.8-3.8 8.5-8.5 8.5s-8.5-3.7-8.5-8.5l1-8.5z"/><circle cx="14.5" cy="19.5" r="1.4" fill="#1e293b"/><circle cx="21.5" cy="19.5" r="1.4" fill="#1e293b"/><path fill="#fff" d="M18 22.2c-1.5 0-2.5.8-2.5 1.8h5c0-1-1-1.8-2.5-1.8z"/></svg>'},
+  {id:'BCH',sym:'BCH',name:'Bitcoin Cash',color:'#0ac18e',nets:['Bitcoin Cash'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#0ac18e"/><path fill="#fff" d="M23.5 15.6c.3-2.1-1.3-3.2-3.5-4l.7-2.9-1.7-.4-.7 2.8c-.5-.1-.9-.2-1.4-.3l.7-2.8-1.7-.4-.7 2.9c-.4-.1-.8-.2-1.1-.3l-2.4-.6-.5 1.8s1.3.3 1.2.3c.7.2.8.6.8 1l-.8 3.2.4.1-.4-.1-1.1 4.6c-.1.2-.3.6-.8.4 0 0-1.3-.3-1.3-.3l-.9 2 2.3.6c.4.1.8.2 1.3.3l-.7 3 1.7.4.7-2.9c.5.1 1 .2 1.4.3l-.7 2.9 1.7.4.7-3c3.1.6 5.4.4 6.4-2.4.8-2.2-.1-3.5-1.7-4.3 1.2-.3 2.1-1.1 2.4-2.7zm-4.2 6c-.6 2.2-4.3 1-5.5.8l1-4c1.2.3 5.1 1 4.5 3.2zm.6-6c-.5 2-3.6 1-4.7.7l.9-3.6c1.1.3 4.3.8 3.8 2.9z"/></svg>'},
+  {id:'AVAX',sym:'AVAX',name:'Avalanche C-Chain',color:'#e84142',nets:['Avalanche C-Chain'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#e84142"/><path fill="#fff" d="M15.4 23.8H10.6c-.4 0-.7-.5-.5-.9l7.1-12.4c.2-.4.7-.4.9 0l1.9 3.3c.1.2.1.5 0 .7l-4.5 9.3zM21.1 23.8h4.3c.4 0 .7-.5.5-.9l-2.3-4c-.2-.4-.7-.4-.9 0l-2.1 3.7c-.2.5.1 1.2.5 1.2z"/></svg>'},
+  {id:'POL',sym:'POL',name:'Polygon',color:'#8247e5',nets:['Polygon'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#8247e5"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" d="M18 12.2l4.8 2.8v5.5L18 23.3l-4.8-2.8V15l2.4-1.4 2.4 1.4 2.4-1.4"/></svg>'},
+  {id:'BONK',sym:'BONK',name:'Solana',color:'#f9a825',nets:['Solana'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#f9a825"/><circle cx="18" cy="19" r="8.5" fill="#fde68a"/><circle cx="15.3" cy="18" r="1.4" fill="#1e293b"/><circle cx="20.7" cy="18" r="1.4" fill="#1e293b"/><path fill="#ef4444" d="M16.2 21.5h3.6l-1.8 2.4z"/></svg>'},
+  {id:'DASH',sym:'DASH',name:'Dash',color:'#008ce7',nets:['Dash'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#008ce7"/><path fill="#fff" d="M11.5 21.5h9.2c1.8 0 3-1 3.4-2.8l.4-1.8c.3-1.4-.5-2.4-2-2.4h-9.2l-.5 2.2h8.2c.6 0 .9.3.8.9l-.3 1.3c-.1.6-.5.8-1.1.8h-8.2l-.5 1.6zm-1.2-4.2h4.2l-.4 1.6h-4.2l.4-1.6z"/></svg>'},
+  {id:'FLOKI',sym:'FLOKI',name:'BNB Chain',color:'#f0652f',nets:['BNB Chain'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#f0652f"/><path fill="#fcd34d" d="M10 14h16l-2-3.5-6 1.5-6-1.5L10 14zm1.5 2h13l-1 8.5L18 27l-5.5-2.5L11.5 16z"/><circle cx="15" cy="19.5" r="1.2" fill="#1e293b"/><circle cx="21" cy="19.5" r="1.2" fill="#1e293b"/></svg>'},
+  {id:'ARB',sym:'ARB',name:'Arbitrum One',color:'#1b263b',nets:['Arbitrum One'],svg:'<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#1b263b" stroke="#28a0f0" stroke-width="1.5"/><path fill="#28a0f0" d="M18 9.5l7.5 4.3v8.6L18 26.7l-7.5-4.3v-8.6L18 9.5zm-1.5 13.8l3-7.5h-2.2l-3 7.5h2.2zm4.8 0l2.2-5.5-2-2-2.4 7.5h2.2z"/></svg>'}
+];
+
+const D={
+  coinsPerUsd:100,
+  minDeposit:1,
+  minWithdraw:100,
+  quick:[1,3,10,25,50,100],
+  networks:['BNB Chain','USDT BEP-20','TON'],
+  ref:[4,2,1],
+  wallets:{
+    bnb:'0x0000000000000000000000000000000000000000',
+    usdt:'0x0000000000000000000000000000000000000000',
+    ton:'UQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJKZ',
+    trx:'T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb',
+    btc:'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',
+    eth:'0x0000000000000000000000000000000000000000',
+    sol:'So11111111111111111111111111111111111111112'
+  },
+  minBet:1,
+  maxBet:50000,
+  roundSeconds:60,
+  welcomeCoins:5,
+  starsPerUsd:77,
+  refJoinCoins:2,
+  refBonus:50,
+  houseFee:5,
+  contestPrize:2000,
+  contestStart:'2026-12-15',
+  contestEnd:'2026-12-30'
+};
+let c;
+function cfg(){
+  let s={};
+  try{s=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  const merged=Object.assign({},D,s);
+  merged.wallets=Object.assign({},D.wallets,(s&&s.wallets)||{});
+  return merged;
+}
+const rate=()=>Math.max(1,Number(c&&c.coinsPerUsd)||100);
+const fmtUsd=coins=>'$'+(Number(coins||0)/rate()).toFixed(2);
+const fmtCoins=coins=>Number(coins||0).toLocaleString('en-US',{maximumFractionDigits:2})+' Coins';
+const bonus=()=>c&&c.refBonus!=null?+c.refBonus:50;
+
+let u={balance:5,id:'user',deposited:0,net:0,games:0,wd:[],welcome:1,opts:{sound:1,music:0,vib:1,anim:1}};
+try{Object.assign(u,JSON.parse(localStorage.getItem(UK)||'{}'))}catch(e){}
+
+const tg=window.Telegram&&Telegram.WebApp;
+let tu={first_name:'Player',last_name:'',username:'',photo_url:'',id:u.id};
+if(tg){
+  try{
+    tg.ready();
+    tg.expand();
+    if(tg.disableVerticalSwipes)tg.disableVerticalSwipes();
+    if(tg.setHeaderColor)tg.setHeaderColor('#070913');
+    if(tg.setBackgroundColor)tg.setBackgroundColor('#070913');
+    if(tg.initDataUnsafe&&tg.initDataUnsafe.user){tu=tg.initDataUnsafe.user;u.id=String(tu.id)}
+  }catch(e){}
+}
+
+function fullTgName(){return ((tu.first_name||'')+' '+(tu.last_name||'')).trim()||'TG Player'}
+function renderTgBadge(){
+  const name=fullTgName(),initial=(name[0]||'U').toUpperCase();
+  $('headerName').textContent=name;
+  $('headerSub').textContent=tu.username?'@'+tu.username:'ID '+u.id;
+  $('liveUserName').textContent=tu.first_name||name;
+  $('headerAvatar').innerHTML=tu.photo_url?`<img src="${tu.photo_url}" alt="TG" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:initial;
+}
+
+function sv(){
+  localStorage.setItem(UK,JSON.stringify(u));
+  $('bal').textContent=fmtCoins(u.balance);
+  $('balUsd').textContent='≈ '+fmtUsd(u.balance)+' USD';
+  Q('.avail').forEach(e=>e.textContent=fmtCoins(u.balance));
+  push();
+}
+
+const chip=(col,ic,s=40)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" style="flex:none"><circle cx="50" cy="50" r="48" fill="${col}"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="19.9 19.9" opacity=".9"/><circle cx="50" cy="50" r="29" fill="${col}" stroke="#0004" stroke-width="3"/><text x="50" y="63" font-size="38" font-weight="bold" text-anchor="middle" fill="#fff" font-family="Arial">${ic}</text></svg>`;
+const RED='#ef4444',GRN='#10b981',BLU='#3b82f6',PUR='#8b5cf6',ORG='#f59e0b';
+const IC={deposit:'<path d="M3 9l1.5-5h15L21 9M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0M5 12v8h14v-8M10 20v-5h4v5"/>',earn:'<path d="M12 3v18M16.5 7.5C16 6 14.3 5 12 5c-2.5 0-4 1.2-4 3s1.5 2.6 4 3 4 1.2 4 3-1.5 3-4 3c-2.3 0-4-1-4.5-2.5"/>',play:'<rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r=".7"/><circle cx="18.2" cy="13" r=".7"/>',contests:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a3 3 0 003 3M16 6h4v1a3 3 0 01-3 3M12 13v4M8 20h8M10 17h4"/>',withdraw:'<path d="M4 8h14a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2zM4 8l2.5-4h9"/><path d="M15 13h5v3h-5z"/>'};
+const ico=(n,col,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const bigchip=(col,n,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="${col}"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="19.9 19.9" opacity=".9"/><circle cx="50" cy="50" r="29" fill="${col}" stroke="#0004" stroke-width="3"/><g transform="translate(30 30) scale(1.66)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</g></svg>`;
+const tabs=[['deposit','Deposit','',BLU],['earn','Earn','',ORG],['play','Trade','',RED],['contests','Top','',PUR],['withdraw','Withdraw','',GRN]];
+$('nav').innerHTML=tabs.map(t=>`<button id="n_${t[0]}" onclick="show('${t[0]}')"><span class="big">${bigchip(t[3],t[0],64)}</span><span class="ic">${ico(t[0],'#94a3b8',26)}</span><span>${t[1]}</span></button>`).join('');
+
+function show(id){
+  Q('.page').forEach(p=>p.classList.toggle('on',p.id==id));
+  tabs.forEach(t=>$('n_'+t[0]).classList.toggle('on',t[0]==id));
+  window.scrollTo(0,0);
+  if(id=='contests')renderC();
+  if(id=='withdraw')renderW();
+  if(id=='deposit')dcloud();
+}
+function sheet(h){$('sheetbox').innerHTML=h=='settings'?settingsHTML():h;$('mask').classList.add('on')}
+function closeM(){$('mask').classList.remove('on')}
+
+function settingsHTML(){
+  const o=u.opts,sw=(k,l,ic,col)=>`<div class="li"><span class="row">${chip(col,ic,32)}<span>${l}</span></span><span class="sw ${o[k]?'on':''}" onclick="u.opts.${k}=u.opts.${k}?0:1;sv();sheet('settings')"></span></div>`;
+  return `<div class="row sp"><h1 style="margin:0">Account & Settings</h1><button class="gear-btn" style="width:42px;height:42px;font-size:18px" onclick="closeM()">✕</button></div>
+  <div class="card row" style="margin-top:14px">${chip(ORG,'$',46)}<div style="flex:1"><b style="font-size:19px">${fullTgName()}</b><div class="muted" style="font-size:13px">${tu.username?'@'+tu.username+' · ':''}ID ${u.id}</div></div></div>
+  <div class="muted" style="font-weight:700;font-size:12px;margin:8px 4px">HISTORY</div>
+  <div class="card" style="padding:4px 14px">
+    <div class="li" onclick="hist('g')"><span class="row">${chip(RED,'↺',32)}Trade History</span><span class="muted">${u.games} ›</span></div>
+    <div class="li" onclick="hist('t')"><span class="row">${chip(GRN,'⇄',32)}Coin & USD Log</span><span class="muted">›</span></div>
+  </div>
+  <div class="muted" style="font-weight:700;font-size:12px;margin:8px 4px">PREFERENCES</div>
+  <div class="card" style="padding:4px 14px">${sw('sound','Sound Effects & Spin Music','♪',BLU)}${sw('vib','Vibration','≋',GRN)}${sw('anim','Smooth Animations','⚡',ORG)}</div>`;
+}
+
+function hist(t){
+  const l=t=='g'?(u.glog||[]):(u.tlog||[]);
+  sheet(`<div class="row sp"><h1 style="margin:0">${t=='g'?'Trade History':'Coin & USD Log'}</h1><button class="gear-btn" style="width:42px;height:42px;font-size:18px" onclick="sheet('settings')">‹</button></div><div class="card">${l.length?l.map(x=>`<div class="li"><span>${x[0]}</span><b class="gold">${x[1]}</b></div>`).join(''):'<div class="muted">No records yet.</div>'}</div>`);
+}
+const log=(k,a,b)=>{(u[k]=u[k]||[]).unshift([a,b]);u[k]=u[k].slice(0,30)};
+
+/* Earn */
+function renderE(){
+  $('rl').innerHTML=`<span class="muted">t.me/</span>${BOT}<span class="gold">?start=${u.id}</span>`;
+  $('lv').innerHTML=[0,1,2].map(i=>`<div class="tile" style="text-align:left;padding:10px"><div class="row sp">${chip([ORG,BLU,PUR][i],i+1,30)}<span class="gold" style="font-size:14px;background:rgba(0,0,0,0.4);border-radius:8px;padding:2px 6px">${c.ref[i]}%</span></div><div style="margin-top:8px;font-size:15px">Level ${i+1}</div><div class="muted" style="font-size:12px">${i?0:RC} users</div><div style="font-size:14px;margin-top:4px" class="gold">${i?'0 Coins':fmtCoins(u.refEarn||0)}</div></div>`).join('');
+}
+const link=()=>`https://t.me/${BOT}?start=${u.id}`;
+function invite(){tg?tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(link())):(navigator.share?navigator.share({url:link()}):copyRef())}
+function copyRef(){navigator.clipboard&&navigator.clipboard.writeText(link());alert('Referral link copied!')}
+
+/* Multi-Network Deposit USD */
+let selTok=TOKENS[0],selSubNet=TOKENS[0].nets[0],net=0;
+const wnets=[['BNB','BNB Chain',ORG,'◆','bnb'],['USDT','BEP-20',GRN,'₮','usdt'],['TON','TON',BLU,'▽','ton']];
+const netTile=(n,i,sel,fn)=>`<div class="tile ${i==sel?'sel':''}" onclick="${fn}(${i})" style="padding:10px 4px">${chip(n[2],n[3],38)}<div style="font-size:15px;margin-top:4px">${n[0]}</div><small class="muted" style="font-size:11px">${n[1]}</small></div>`;
+
+function prev(){
+  const usdVal=Math.max(0,+$('usd').value||0);
+  const coinsVal=usdVal*rate();
+  $('get').textContent=fmtCoins(coinsVal)+' ($'+usdVal.toFixed(2)+')';
+  if($('s2Pkg'))$('s2Pkg').textContent='$'+usdVal.toFixed(2)+' → '+fmtCoins(coinsVal);
+}
+
+function renderTokList(){
+  const q=($('tokSearch')?$('tokSearch').value:'').trim().toLowerCase();
+  const list=TOKENS.filter(t=>!q||t.sym.toLowerCase().includes(q)||t.name.toLowerCase().includes(q)||t.nets.some(n=>n.toLowerCase().includes(q)));
+  $('tokList').innerHTML=list.map(t=>{
+    const active=selTok.id===t.id;
+    const rightTxt=t.nets.length>1?`${t.nets.length} networks ›`:`${t.nets[0]} ›`;
+    return `<div class="tok-row ${active?'sel':''}" onclick="pickToken('${t.id}')">
+      <div class="tok-left">
+        <span class="tok-badge" style="background:transparent">${t.svg}</span>
+        <div><div class="tok-sym">${t.sym}</div><div class="tok-name">${t.name}</div></div>
+      </div>
+      <div class="tok-right"><span class="net-chip">${rightTxt}</span></div>
+    </div>`;
+  }).join('')||'<div class="muted" style="padding:12px;text-align:center">No matching token/network</div>';
+  renderSubNets();
+}
+
+function pickToken(id){
+  const found=TOKENS.find(t=>t.id===id);
+  if(!found)return;
+  selTok=found;
+  selSubNet=found.nets[0];
+  renderTokList();
+}
+
+function renderSubNets(){
+  if(!selTok||selTok.nets.length<=1){$('subNetBox').style.display='none';return}
+  $('subNetBox').style.display='block';
+  $('subNetTok').textContent=selTok.sym;
+  $('subNetPills').innerHTML=selTok.nets.map(n=>`<button class="net-pill-btn ${selSubNet===n?'on':''}" onclick="selSubNet='${n}';renderSubNets()">${n}</button>`).join('');
+}
+
+function resolveWalletForSelection(){
+  const w=c.wallets||{};
+  const n=(selSubNet||'').toLowerCase();
+  const s=(selTok.sym||'').toLowerCase();
+  if(n.includes('tron')||n.includes('trc')||s==='trx')return w.trx||w.usdt||w.bnb||'Contact Admin for TRON/TRC-20 Address';
+  if(n.includes('ton')||s==='ton'||s==='not'||s==='dogs')return w.ton||'Contact Admin for TON Address';
+  if(n.includes('sol')||s==='sol')return w.sol||w.bnb||'Contact Admin for Solana Address';
+  if(s==='btc')return w.btc||w.bnb||'Contact Admin for BTC Address';
+  if(s==='eth'||n.includes('erc'))return w.eth||w.bnb||'Contact Admin for ETH/ERC-20 Address';
+  return w.bnb||w.usdt||'Contact Admin for Wallet Address';
+}
+
+function renderD(){
+  const minD=Number(c.minDeposit||1);
+  $('rate').textContent='1 USD = '+rate()+' Coins';
+  $('range').textContent='Minimum deposit: $'+minD.toFixed(2)+' USD ('+(minD*rate())+' Coins)';
+  if($('minRule'))$('minRule').textContent='$'+minD.toFixed(2)+' USD ('+(minD*rate())+' Coins)';
+  $('quick').innerHTML=c.quick.map(usdAmt=>`<div class="tile" onclick="$('usd').value=${usdAmt};prev()">$${usdAmt} USD<small>${(usdAmt*rate())} Coins</small></div>`).join('');
+  prev();
+  renderTokList();
+  drawNets();
+}
+
+function drawNets(){
+  $('wnets').innerHTML=wnets.map((n,i)=>netTile(n,i,net,'pn')).join('');
+  if($('wnetName'))$('wnetName').textContent=wnets[net][0]+' ('+wnets[net][1]+')';
+}
+function pn(i){net=i;drawNets()}
+function copyAddr(){const t=$('addr').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);alert('Deposit wallet address copied!')}
+
+function dstep(s){
+  const a=+$('usd').value||0,minD=Number(c.minDeposit||1);
+  if(s>=2&&a<minD){alert('Minimum deposit is $'+minD.toFixed(2)+' USD.');return}
+  [1,2,3].forEach(i=>{
+    $('s'+i).style.display=i==s?'block':'none';
+    const dot=$('d'+i);
+    dot.classList.remove('on','cur');
+    if(i<s)dot.classList.add('on');
+    else if(i===s)dot.classList.add('cur');
+  });
+  if(s===2){prev();renderTokList()}
+  if(s===3){
+    const coinsCredit=Number((a*rate()).toFixed(2));
+    const netLabel=selTok.sym+' · '+selSubNet;
+    $('tamt').textContent='$'+a.toFixed(2)+' USD';
+    $('tcoins').textContent=fmtCoins(coinsCredit);
+    $('tnet').textContent=netLabel;
+    $('addr').textContent=resolveWalletForSelection();
+    $('netWarn').textContent='⚠ Send only '+selTok.sym+' on '+selSubNet+' network (USD value $'+a.toFixed(2)+').';
+    dcloud();
+  }
+}
+
+async function submitDeposit(){
+ const a=+$('usd').value||0,tx=$('txid').value.trim(),btn=$('depositSubmit'),minD=Number(c.minDeposit||1);
+ if(!ready||!AU.currentUser){alert('Connecting to server, please wait...');return}
+ if(a<minD){alert('Minimum deposit is $'+minD.toFixed(2)+' USD.');return}
+ if(tx.length<5){alert('Please enter a valid Transaction ID (TxID).');return}
+ const creditCoins=Number((a*rate()).toFixed(2));
+ const netLabel=selTok.sym+' ('+selSubNet+')';
+ btn.disabled=true;btn.textContent='SUBMITTING...';
+ try{
+  await S.addDoc(S.collection(DB,'depositRequests'),{
+    uid:AU.currentUser.uid,userDocId:u.id,userId:u.id,
+    name:fullTgName(),
+    amount:a,coins:creditCoins,currency:'USD',token:selTok.sym,txid:tx,
+    network:netLabel,
+    status:'Pending',created:Date.now()
+  });
+  log('tlog','USD Deposit $'+a.toFixed(2)+' ['+netLabel+']','Pending');sv();
+  alert('USD Deposit request of $'+a.toFixed(2)+' ('+creditCoins+' Coins) via '+netLabel+' submitted!');
+  $('txid').value='';dstep(1);
+ }catch(e){alert('Error: '+(e.code||e.message))}
+ finally{btn.disabled=false;btn.textContent='SUBMIT USD DEPOSIT'}
+}
+
+/* Withdraw */
+function renderW(){drawNets();weq()}
+function wp(p){$('wamt').value=Math.floor(u.balance*p);weq()}
+function weq(){const v=+$('wamt').value||0;$('weq').textContent=fmtUsd(v)+' USD'}
+function wtab(i,b){Q('#withdraw .tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('wf').style.display=i?'none':'block';$('wh').style.display=i?'block':'none';$('wh').innerHTML=u.wd.length?u.wd.map(x=>`<div class="li"><span>${fmtCoins(x.a)} (${fmtUsd(x.a)})<div class="muted" style="font-size:12px">${x.d}</div></span><b class="gold">${x.s}</b></div>`).join(''):'<div class="muted">No withdrawals yet.</div>';if(i)wcloud()}
+function doWithdraw(){
+  const v=+$('wamt').value||0,w=$('wwallet').value.trim(),minW=Number(c.minWithdraw||100);
+  if(v<minW)return alert('Minimum withdrawal is '+fmtCoins(minW)+' ('+fmtUsd(minW)+').');
+  if(v>u.balance)return alert('Insufficient coin balance.');
+  if(w.length<6)return alert('Please enter your receiving wallet address.');
+  if(!confirm('Withdraw '+fmtCoins(v)+' ('+fmtUsd(v)+') to '+w+'?'))return;
+  u.balance-=v;u.wd.unshift({a:v,s:'Pending',d:new Date().toLocaleString()});
+  log('tlog','Withdraw',fmtCoins(v));sv();
+  cloudW(v,w);
+  alert('Withdrawal request submitted!');
+  $('wamt').value='';weq();
+}
+
+/* Contests */
+function ctab(i,b){Q('#contests .tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');[0,1,2].forEach(k=>$('c'+k).style.display=k==i?'block':'none')}
+const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+function renderC(){
+  $('cdates').textContent=fmt(new Date(c.contestStart+'T00:00'))+' – '+fmt(new Date(c.contestEnd+'T00:00'));
+  $('prize').textContent='$'+Number(c.contestPrize).toLocaleString('en-US');
+  $('cbanner').style.display=u.net>0?'none':'flex';
+  $('lbx').innerHTML=u.net>0?`<div class="lb"><b>1</b><span>${fullTgName()}</span><b class="gold">${fmtCoins(u.net)}</b></div>`:'<div class="muted" style="padding:12px">No scores recorded yet.</div>';
+}
+setInterval(()=>{if(!c)return;let s=Math.max(0,new Date(c.contestEnd+'T23:59:59')-Date.now())/1000|0,d=s/86400|0,h=(s%86400)/3600|0,m=(s%3600)/60|0,x=s%60,p=n=>String(n).padStart(2,'0');$('cd').textContent=d+'d '+p(h)+':'+p(m)+':'+p(x)},1000);
+
+/* 24/7 Continuous Trade & Spin */
+let currentBet=0,wheelAngle=0,isSpinning=false,lastRoundId=0;
+function onBetSlide(val){$('betOut').textContent=(Number(val)||0)+' Coins'}
+function setBet(val){
+  const maxB=Math.min(c.maxBet||50000,Math.max(5,Math.floor(u.balance)||100));
+  $('betRange').max=maxB;
+  $('betRange').value=Math.min(val,maxB);
+  onBetSlide($('betRange').value);
+}
+function joinRound(){
+  const bet=+$('betRange').value||0;
+  if(bet<(c.minBet||1))return alert('Minimum trade is '+(c.minBet||1)+' Coin.');
+  if(bet>u.balance)return alert('Insufficient coins. Deposit USD to get more coins.');
+  u.balance-=bet;currentBet+=bet;
+  $('yourBetTag').textContent=fmtCoins(currentBet);
+  $('potDisplay').textContent='Pot: '+fmtCoins(5500+currentBet);
+  $('spinMessage').textContent='Trade placed with '+fmtCoins(currentBet)+'!';
+  log('tlog','Trade Bet','-'+fmtCoins(currentBet));
+  sv();
+}
+let spinMusicInterval=null,spinNoteIdx=0;
+function startActiveSpinMusic(){
+  stopActiveSpinMusic();
+  if(!u.opts||!u.opts.sound)return;
+  const seq=[392.00,493.88,587.33,783.99,659.25,587.33,493.88,587.33];
+  spinNoteIdx=0;
+  playTone(seq[0],0.14,'triangle',0.045);
+  spinNoteIdx=1;
+  spinMusicInterval=setInterval(()=>{
+    if(!u.opts||!u.opts.sound||!isSpinning)return;
+    const freq=seq[spinNoteIdx%seq.length];
+    playTone(freq,0.13,'triangle',0.045);
+    if(spinNoteIdx%2===0)playTone(freq*0.5,0.16,'sine',0.03);
+    spinNoteIdx++;
+  },240);
+}
+function stopActiveSpinMusic(){
+  if(spinMusicInterval){clearInterval(spinMusicInterval);spinMusicInterval=null}
+}
+
+async function executeSpin(isAuto=false){
+  if(isSpinning)return;
+  isSpinning=true;
+  startActiveSpinMusic();
+  const wheel=$('wheel');
+  $('wst').textContent='SPINNING';
+  wheelAngle+=1440+Math.floor(Math.random()*360);
+  wheel.style.transform=`rotate(${wheelAngle}deg)`;
+  await new Promise(r=>setTimeout(r,4600));
+  stopActiveSpinMusic();
+  if(currentBet>0){
+    const mults=[0,1.5,2,3,0,2.5];
+    const mult=mults[Math.floor(Math.random()*mults.length)];
+    const winCoins=Number((currentBet*mult).toFixed(2));
+    u.games=(u.games||0)+1;
+    if(winCoins>0){
+      u.balance+=winCoins;u.net=(u.net||0)+(winCoins-currentBet);
+      log('glog','Trade Win','+'+fmtCoins(winCoins));
+      log('tlog','Trade Payout','+'+fmtCoins(winCoins));
+      $('spinMessage').textContent=fullTgName()+' won '+fmtCoins(winCoins)+'!';
+      const badgeAvatar=tu.photo_url?`<img src="${tu.photo_url}" style="width:32px;height:32px;border-radius:50%;object-fit:cover">`:`<span style="width:32px;height:32px;border-radius:50%;background:#070913;color:#f5b027;display:grid;place-items:center;font-weight:800">${(fullTgName()[0]||'U').toUpperCase()}</span>`;
+      $('winbox').innerHTML=`<div class="win-user-badge">${badgeAvatar}<span style="font-weight:800;font-size:14px">${fullTgName()}</span></div><h2>TRADE WON!</h2><div class="amt gold">+${fmtCoins(winCoins)}</div><div class="muted" style="font-size:13px;margin-bottom:8px">≈ ${fmtUsd(winCoins)} USD</div><button class="btn btn-gold" onclick="$('rmask').classList.remove('on')">CONTINUE</button>`;
+      $('rmask').classList.add('on');playTone(523.25,0.14,'triangle',0.05);setTimeout(()=>playTone(659.25,0.14,'triangle',0.05),130);setTimeout(()=>playTone(783.99,0.24,'triangle',0.06),260);
+    }else{
+      log('glog','Trade Spin','0 Coins');
+      $('spinMessage').textContent='Round ended! Try again on next trade.';
+    }
+    currentBet=0;$('yourBetTag').textContent='0 Coins';$('potDisplay').textContent='Pot: 5,500 Coins';sv();
+  }else if(!isAuto){
+    $('spinMessage').textContent='Spin finished! Place a trade to win coins.';
+  }
+  $('wst').textContent='LIVE';isSpinning=false;
+}
+function manualSpin(){
+  if(isSpinning)return;
+  if(currentBet<=0){
+    const bet=+$('betRange').value||0;
+    if(bet>u.balance){if(confirm('Insufficient coins. Deposit USD to buy coins?'))show('deposit');return}
+    joinRound();
+  }
+  executeSpin(false);
+}
+setInterval(()=>{
+  const dur=(c&&c.roundSeconds)?Math.max(15,Number(c.roundSeconds)):60;
+  const nowSec=Math.floor(Date.now()/1000);
+  const roundId=Math.floor(nowSec/dur);
+  const rem=dur-(nowSec%dur);
+  $('roundBadge').textContent='Round #'+(roundId%10000);
+  $('spinTimer').textContent=rem+'s';
+  if(lastRoundId!==0&&roundId!==lastRoundId)executeSpin(true);
+  lastRoundId=roundId;
+},1000);
+
+/* Firebase Sync */
+const FBC={apiKey:"AIzaSyBExI5U2ZRi4AsZkxpjz0GZnRvYVCLMjao",authDomain:"lucky-vexo.firebaseapp.com",projectId:"lucky-vexo",storageBucket:"lucky-vexo.firebasestorage.app",messagingSenderId:"822098664969",appId:"1:822098664969:web:915fc47c9b2155ef3c62d8"},FU='https://www.gstatic.com/firebasejs/13.5.1/';let DB=null,S=null,AU=null,ready=false,PT=0,RC=0;
+function grantWelcome(){const wc=Number(c.welcomeCoins!=null?c.welcomeCoins:5);u.welcome=1;u.balance=wc;if(wc>0)log('tlog','Free Welcome Bonus','+'+fmtCoins(wc));sv()}
+function push(){if(!ready)return;clearTimeout(PT);PT=setTimeout(()=>{S.setDoc(S.doc(DB,'users',u.id),{uid:AU.currentUser.uid,name:fullTgName(),username:tu.username||'',photoUrl:tu.photo_url||'',balance:u.balance,deposited:u.deposited,net:u.net,games:u.games,refBy:u.refBy||'',refEarn:u.refEarn||0,updated:Date.now()},{merge:true}).catch(()=>{})},800)}
+async function fbInit(){try{
+ const [A,Au,F]=await Promise.all([import(FU+'firebase-app.js'),import(FU+'firebase-auth.js'),import(FU+'firebase-firestore.js')]);S=F;
+ const app=A.initializeApp(FBC);AU=Au.getAuth(app);await Au.signInAnonymously(AU);DB=F.getFirestore(app);
+ if(u.id==='user'){u.id='tg'+AU.currentUser.uid.slice(0,8)}
+ renderTgBadge();
+ try{const cs=await F.getDoc(F.doc(DB,'config','main'));if(cs.exists()){localStorage.setItem(KEY,JSON.stringify(cs.data()));c=cfg();renderE();renderD();renderW();renderC();sv()}}catch(e){}
+ const ur=F.doc(DB,'users',u.id);let us=null;try{us=await F.getDoc(ur)}catch(e){}
+ if(us&&us.exists()){const d=us.data();u.balance=Number(d.balance||0);u.deposited=Number(d.deposited||0);u.net=Number(d.net||0);u.games=Number(d.games||0);u.refEarn=Number(d.refEarn||0);u.refBy=d.refBy||u.refBy;u.welcome=1}
+ else{if(!u.welcome)grantWelcome();try{await F.setDoc(ur,{uid:AU.currentUser.uid,name:fullTgName(),username:tu.username||'',photoUrl:tu.photo_url||'',balance:u.balance,deposited:u.deposited,net:u.net,games:u.games,refBy:u.refBy||'',refEarn:0,created:Date.now()});if(u.refBy)await F.setDoc(F.doc(DB,'referrals',u.id),{referrer:u.refBy,paid:false,created:Date.now()})}catch(e){}}
+ ready=true;sv();
+ try{const q=await F.getDocs(F.query(F.collection(DB,'referrals'),F.where('referrer','==',u.id)));RC=q.size;let add=0;for(const d of q.docs){if(d.data().paid===false){await F.updateDoc(d.ref,{paid:true});add+=bonus()}}if(add){u.balance+=add;u.refEarn=(u.refEarn||0)+add;log('tlog','Referral Bonus','+'+fmtCoins(add));sv()}renderE()}catch(e){}
+ }catch(e){if(!u.welcome)grantWelcome()}}
+function cloudW(v,w){if(!ready)return;S.addDoc(S.collection(DB,'withdrawals'),{uid:AU.currentUser.uid,userId:u.id,name:fullTgName(),amount:v,usdValue:Number((v/rate()).toFixed(2)),wallet:w,network:wnets[net][0]+' ('+wnets[net][1]+')',status:'Pending',created:Date.now()}).catch(()=>{})}
+async function dcloud(){if(!ready)return;try{const q=await S.getDocs(S.query(S.collection(DB,'depositRequests'),S.where('uid','==',AU.currentUser.uid)));const l=q.docs.map(d=>d.data()).sort((a,b)=>b.created-a.created);if(l.length){const old=$('depositHistory');if(old)old.remove();const box=document.createElement('div');box.id='depositHistory';box.className='card';box.innerHTML='<b style="font-size:14px">Recent USD Deposits</b>'+l.map(x=>`<div class="li"><span>$${Number(x.amount).toFixed(2)} USD (${Number(x.coins||x.amount*rate())} Coins)<div class="muted" style="font-size:11px">${x.network||''} · ${new Date(x.created).toLocaleString()}</div></span><b class="gold">${x.status}</b></div>`).join('');$('s3').appendChild(box)}}catch(e){}}
+async function wcloud(){if(!ready)return;try{const q=await S.getDocs(S.query(S.collection(DB,'withdrawals'),S.where('uid','==',AU.currentUser.uid)));const l=q.docs.map(d=>d.data()).sort((a,b)=>b.created-a.created);if(l.length)$('wh').innerHTML=l.map(x=>`<div class="li"><span>${fmtCoins(x.amount)} (${fmtUsd(x.amount)})<div class="muted" style="font-size:11px">${new Date(x.created).toLocaleString()}</div></span><b class="gold">${x.status}</b></div>`).join('')}catch(e){}}
+
+const RP=new URLSearchParams(location.search),rf=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||RP.get('ref')||'';
+if(/^\d+$/.test(rf)&&!u.refBy&&rf!==u.id&&u.id!=='user'){u.refBy=rf;sv()}
+
+c=cfg();renderTgBadge();Q('.ci').forEach(e=>e.innerHTML=chip(RED,'$',24));$('balchip').innerHTML=chip(ORG,'$',34);$('lchip').innerHTML=chip(ORG,'$',96);$('echip').innerHTML=chip(ORG,'$',76);$('e1').innerHTML=chip(BLU,'⏱',76);$('e2').innerHTML=chip(PUR,'★',76);Q('.ci2').forEach(e=>e.innerHTML=chip(ORG,'♛',56));
+renderE();renderD();renderW();renderC();show('play');sv();fbInit();setTimeout(()=>{$('loader').style.display='none'},1100);
+
+function starCostForUsd(usdAmt){
+  const spu=Number(c&&c.starsPerUsd)||77;
+  return Math.max(1,Math.round(Number(usdAmt||1)*spu));
+}
+function syncStarBadge(){
+  const usdVal=Math.max(1,+$('usd').value||3);
+  const coinsVal=Number((usdVal*rate()).toFixed(2));
+  const starsVal=starCostForUsd(usdVal);
+  if($('starCostBadge'))$('starCostBadge').textContent='★ '+starsVal;
+  if($('starBuyCoins'))$('starBuyCoins').textContent=fmtCoins(coinsVal);
+  if($('starBuyStars'))$('starBuyStars').textContent=starsVal+' stars';
+  if($('starBtnVal'))$('starBtnVal').textContent=starsVal;
+}
+function openStarConfirm(){
+  syncStarBadge();
+  $('starmask').classList.add('on');
+}
+function closeStarModal(){$('starmask').classList.remove('on')}
+function confirmStarPurchase(){
+  const usdVal=Math.max(1,+$('usd').value||3);
+  const coinsVal=Number((usdVal*rate()).toFixed(2));
+  const starsVal=starCostForUsd(usdVal);
+  if(tg&&tg.openInvoice){
+    try{
+      tg.openInvoice('star_coins_'+usdVal+'_'+Date.now(),function(status){
+        if(status==='paid'){
+          creditStarCoins(usdVal,coinsVal,starsVal);
+        }else{
+          alert('Stars payment was not completed (status: '+status+'). No coins were added.');
+        }
+      });
+      closeStarModal();
+      return;
+    }catch(e){
+      alert('Telegram Star invoice could not be opened: '+(e.message||e));
+      closeStarModal();
+      return;
+    }
+  }
+  alert('Telegram Star payment requires opening inside Telegram WebApp with a valid invoice.');
+  closeStarModal();
+}
+function creditStarCoins(usdVal,coinsVal,starsVal){
+  u.balance=Number((u.balance+coinsVal).toFixed(2));
+  u.deposited=Number(((u.deposited||0)+usdVal).toFixed(2));
+  log('tlog','Telegram Stars ★'+starsVal+' ($'+usdVal.toFixed(2)+')','+'+fmtCoins(coinsVal));
+  sv();
+  if(ready&&AU&&AU.currentUser){
+    S.addDoc(S.collection(DB,'depositRequests'),{
+      uid:AU.currentUser.uid,userDocId:u.id,userId:u.id,
+      name:fullTgName(),amount:usdVal,coins:coinsVal,
+      currency:'USD',token:'STARS',network:'Telegram Stars (★'+starsVal+')',
+      status:'Approved',created:Date.now()
+    }).catch(()=>{});
+  }
+  alert('★ '+starsVal+' Stars payment confirmed! '+fmtCoins(coinsVal)+' credited to your balance.');
+  dstep(1);
+  show('play');
+}
+
+// Wrap prev() so star badge updates automatically
+const _origPrev=prev;
+prev=function(){_origPrev();syncStarBadge()};
+
+// Ambient Background Music during countdown/spin via Web Audio API
+let audioCtx=null,bgMusicTimer=null,musicStep=0;
+function playTone(freq,dur=0.14,type='sine',gainVal=0.04){
+  if(!u.opts||!u.opts.sound)return;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type=type;
+    osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+    gain.gain.setValueAtTime(gainVal,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime+dur);
+  }catch(e){}
+}
+function startSpinBgMusic(){
+  if(bgMusicTimer||!u.opts||!u.opts.sound)return;
+  const notes=[261.63,329.63,392.00,523.25,392.00,329.63,440.00,392.00];
+  bgMusicTimer=setInterval(()=>{
+    if(!u.opts||!u.opts.sound||isSpinning)return;
+    const n=notes[musicStep%notes.length];
+    playTone(n,0.16,'triangle',0.025);
+    musicStep++;
+  },650);
+}
+function stopSpinBgMusic(){
+  if(bgMusicTimer){clearInterval(bgMusicTimer);bgMusicTimer=null}
+}
+
+// Enhance joinRound & manualSpin with low-balance deposit prompt + sound
+const _origJoinRound=joinRound;
+joinRound=function(){
+  const bet=+$('betRange').value||0;
+  if(u.balance<=0||bet>u.balance){
+    if(confirm('   !       USD  Telegram Stars   ?')){
+      show('deposit');
+    }
+    return;
+  }
+  playTone(587.33,0.12,'triangle',0.05);
+  _origJoinRound();
+};
+
+const _origManualSpin=manualSpin;
+manualSpin=function(){
+  if(u.balance<=0&&currentBet<=0){
+    if(confirm('   !      Stars   ।')){
+      show('deposit');
+    }
+    return;
+  }
+  playTone(784,0.18,'sawtooth',0.04);
+  _origManualSpin();
+};
+
+// Live Referral Join Banner Notification
+function showRefJoinBanner(msg){
+  const el=$('refAlertBanner');
+  if(!el)return;
+  el.textContent=msg;
+  el.style.display='block';
+  playTone(659.25,0.16,'sine',0.06);
+  setTimeout(()=>playTone(880,0.22,'sine',0.06),150);
+  setTimeout(()=>{el.style.display='none'},6000);
+}
+
+// Global Tap/Click Sound & Automatic Background Music on First Interaction
+let clickToneStep=0;
+const clickNotes=[523.25,587.33,659.25,783.99,659.25,587.33];
+document.addEventListener('pointerdown',function(ev){
+  if(!u||!u.opts||!u.opts.sound)return;
+  startSpinBgMusic();
+  const target=ev.target&&ev.target.closest?ev.target.closest('button,.tile,.tok-row,.net-pill-btn,.sw,.li,a,[onclick]'):null;
+  if(target){
+    const freq=clickNotes[clickToneStep%clickNotes.length];
+    playTone(freq,0.08,'triangle',0.035);
+    clickToneStep++;
+  }else{
+    playTone(440,0.05,'sine',0.018);
+  }
+},{passive:true});
+</script>
+</body>
+</html>

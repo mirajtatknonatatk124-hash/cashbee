@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BD VEXO — Modern Admin Studio</title>
+<style>
+:root {
+  --bg: #070913;
+  --surface: #0f1528;
+  --card: #131c35;
+  --line: #233058;
+  --gold: #f5b027;
+  --blue: #3b82f6;
+  --green: #10b981;
+  --red: #ef4444;
+  --purple: #8b5cf6;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 15% 0%, #1a264a 0%, var(--bg) 62%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.layout { max-width: 980px; margin: 0 auto; padding: 16px 14px 48px; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: rgba(15, 21, 40, 0.9);
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.brand-title { font-size: 21px; font-weight: 900; letter-spacing: 0.2px; }
+.brand-title span { color: var(--gold); }
+.brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.live-badge {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #34d399;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.kpi {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 13px;
+}
+.kpi small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
+.kpi b { display: block; font-size: 20px; font-weight: 900; color: var(--gold); margin-top: 4px; }
+
+.nav-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+.nav-pills button {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  color: var(--muted);
+  padding: 10px 15px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 42px;
+}
+.nav-pills button.active {
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+  color: #1a1100;
+  border-color: var(--gold);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.card-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+.tag { background: var(--card); border: 1px solid var(--line); color: var(--gold); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.full { grid-column: 1 / -1; }
+
+.field label { display: block; color: var(--muted); font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+.field input {
+  width: 100%;
+  padding: 12px 13px;
+  border-radius: 13px;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  min-height: 44px;
+}
+.field input:focus { border-color: var(--gold); }
+
+.btn {
+  border: 0;
+  border-radius: 13px;
+  padding: 11px 15px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 44px;
+  color: #fff;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+.btn.gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1b1100; }
+.btn.green { background: linear-gradient(135deg, #10b981, #059669); }
+.btn.red { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row > * { flex: 1; }
+
+.req-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.req-item:last-child { border: 0; }
+
+.save-bar {
+  position: sticky;
+  bottom: 12px;
+  background: rgba(15, 21, 40, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--gold);
+  border-radius: 20px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+  margin-top: 14px;
+}
+
+.muted { color: var(--muted); }
+
+@media (max-width: 720px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="gate" style="position:fixed; inset:0; z-index:99; background:var(--bg); display:grid; place-content:center; gap:12px; padding:20px; width:100%">
+  <div class="card" style="width:320px; max-width:92vw; margin:0; text-align:center">
+    <h2 style="margin:0 0 6px">BD VEXO <span style="color:var(--gold)">ADMIN</span></h2>
+    <div class="muted" style="font-size:12px; margin-bottom:14px">Sign in to manage USD deposits, networks & payouts</div>
+    <input id="em" type="email" placeholder="Admin Email" style="width:100%; padding:12px; border-radius:12px; background:var(--bg); border:1.5px solid var(--line); color:#fff; margin-bottom:10px; min-height:44px">
+    <input id="pw" type="password" placeholder="Password" style="width:100%; padding:12px; border-radius:12px; background:var(--bg); border:1.5px solid var(--line); color:#fff; margin-bottom:12px; min-height:44px">
+    <button class="btn gold" style="width:100%" onclick="adminLogin()">UNLOCK ADMIN PANEL</button>
+    <div id="gerr" class="muted" style="margin-top:10px; font-size:12px"></div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="topbar">
+    <div>
+      <div class="brand-title">BD VEXO <span>CONTROL STUDIO</span></div>
+      <div class="brand-sub">Editable USD Wallets, Rates, Withdrawals & Live Lottery Rules</div>
+    </div>
+    <span class="live-badge">● LIVE SYNC</span>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><small>TOTAL USERS</small><b id="kUsers">0</b></div>
+    <div class="kpi"><small>REFERRALS</small><b id="kRefs">0</b></div>
+    <div class="kpi"><small>USD DEPOSITS</small><b id="kDeps">0</b></div>
+    <div class="kpi"><small>WITHDRAWALS</small><b id="kWds">0</b></div>
+  </div>
+
+  <div class="nav-pills">
+    <button class="active" onclick="switchTab('payments',this)">💳 USD Wallets & Rates</button>
+    <button onclick="switchTab('requests',this)">📥 Deposit & Withdraw Queue</button>
+    <button onclick="switchTab('game',this)">🎡 Trade, Bonus & Contest</button>
+    <button onclick="switchTab('users',this)">👤 User Balance</button>
+  </div>
+
+  <!-- TAB 1: WALLETS & RATES -->
+  <div id="tab-payments" class="tab-panel active">
+    <section class="card">
+      <div class="card-head">
+        <h2>USD Conversion & Deposit / Withdraw Limits</h2>
+        <span class="tag">$1 = 100 COINS</span>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Coins per 1 USD</label><input id="coinsPerUsd" type="number" min="1" value="100"></div>
+        <div class="field"><label>Minimum Deposit (USD)</label><input id="minDeposit" type="number" min="0.1" step="0.1" value="1"></div>
+      <div class="field"><label>Telegram Stars per 1 USD</label><input id="starsPerUsd" type="number" min="1" step="1" value="77"></div>
+        <div class="field"><label>Minimum Withdraw (Coins)</label><input id="minWithdraw" type="number" min="1" step="1" value="100"></div>
+        <div class="field"><label>Quick Deposit USD Options (comma separated)</label><input id="quick" value="1,3,10,25,50,100"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Multi-Network Receiving Wallet Addresses</h2>
+        <span class="tag">EDITABLE LIVE</span>
+      </div>
+      <div class="grid2">
+        <div class="field full"><label>USDT / BNB (BEP-20 / BNB Chain) Wallet</label><input id="bnbWallet" placeholder="0x..."></div>
+        <div class="field full"><label>USDT Wallet Address</label><input id="usdtWallet" placeholder="0x..."></div>
+        <div class="field full"><label>TON / NOT / DOGS Wallet Address</label><input id="tonWallet" placeholder="UQ..."></div>
+        <div class="field full"><label>TRX (TRON / TRC-20) Wallet Address</label><input id="trxWallet" placeholder="T..."></div>
+        <div class="field"><label>BTC (Bitcoin) Address</label><input id="btcWallet" placeholder="bc1q..."></div>
+        <div class="field"><label>ETH (ERC-20) Address</label><input id="ethWallet" placeholder="0x..."></div>
+        <div class="field full"><label>SOL (Solana) Address</label><input id="solWallet" placeholder="Solana address..."></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 2: DEPOSIT & WITHDRAW REQUESTS -->
+  <div id="tab-requests" class="tab-panel">
+    <section class="card">
+      <div class="card-head">
+        <h2>USD Deposit Requests (Approve to Credit Coins)</h2>
+        <button class="btn" style="min-height:36px; padding:6px 12px" onclick="loadCloud()">↻ REFRESH</button>
+      </div>
+      <div id="dList"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Withdrawal Requests (Mark Paid / Reject)</h2>
+        <span class="tag">PAYOUTS</span>
+      </div>
+      <div id="wList"></div>
+    </section>
+  </div>
+
+  <!-- TAB 3: GAME, BONUS & CONTEST -->
+  <div id="tab-game" class="tab-panel">
+    <section class="card">
+      <div class="card-head">
+        <h2>Free Welcome Coins, Trade & Leaderboard</h2>
+        <span class="tag">24/7 ENGINE</span>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Free Welcome Coins (New User)</label><input id="x_welcome" type="number" min="0" step="1" value="5"></div>
+        <div class="field"><label>Referral Bonus (Coins)</label><input id="refBonus" type="number" min="0" step="1" value="50"></div>
+      <div class="field"><label>Instant Referral Join Coins</label><input id="refJoinCoins" type="number" min="0" step="1" value="2"></div>
+        <div class="field"><label>Auto-Spin Interval (Seconds)</label><input id="roundSeconds" type="number" min="15" value="60"></div>
+        <div class="field"><label>House Fee %</label><input id="x_house" type="number" min="0" max="50" value="5"></div>
+        <div class="field"><label>Min Trade (Coins)</label><input id="x_minBet" type="number" min="1" value="1"></div>
+        <div class="field"><label>Max Trade (Coins)</label><input id="x_maxBet" type="number" min="1" value="50000"></div>
+        <div class="field"><label>Level 1 Ref %</label><input id="ref0" type="number" min="0" value="4"></div>
+        <div class="field"><label>Level 2 Ref %</label><input id="ref1" type="number" min="0" value="2"></div>
+        <div class="field"><label>Level 3 Ref %</label><input id="ref2" type="number" min="0" value="1"></div>
+        <div class="field"><label>Contest Prize Pool (USD)</label><input id="x_prize" type="number" min="0" value="2000"></div>
+        <div class="field"><label>Contest Start Date</label><input id="x_cs" type="date" value="2026-12-15"></div>
+        <div class="field"><label>Contest End Date</label><input id="x_ce" type="date" value="2026-12-30"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 4: USER BALANCE -->
+  <div id="tab-users" class="tab-panel">
+    <section class="card">
+      <div class="card-head">
+        <h2>Direct User Coin Balance Control</h2>
+        <span class="tag">INSTANT</span>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Telegram User ID</label><input id="userSearch" placeholder="Enter User ID"></div>
+        <div class="field"><label>Coin Balance</label><input id="userBalance" type="number" min="0" step="0.01" placeholder="0"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" onclick="lookupUser()">FIND USER</button>
+        <button class="btn gold" onclick="updateUserBalance()">SAVE COIN BALANCE</button>
+      </div>
+      <div id="userAdminResult" class="muted" style="margin-top:12px; font-size:13px">Search by User ID to view or edit coin balance.</div>
+    </section>
+  </div>
+
+  <div class="save-bar">
+    <button class="btn gold" style="width:100%; font-size:15px" onclick="saveAll()">💾 SAVE ALL SETTINGS TO SYSTEM</button>
+    <div id="saved" class="muted" style="text-align:center; font-size:12px; margin-top:6px">Ready to update configuration.</div>
+  </div>
+</div>
+
+<script>
+const KEY='vexo_live_config';
+const defaults={
+  coinsPerUsd:100,minDeposit:1,minWithdraw:100,quick:[1,3,10,25,50,100],
+  ref:[4,2,1],roundSeconds:60,
+  wallets:{bnb:'',usdt:'',ton:'',trx:'',btc:'',eth:'',sol:''},
+  welcomeCoins:5,starsPerUsd:77,
+  refJoinCoins:2,
+  refBonus:50,houseFee:5,minBet:1,maxBet:50000,
+  contestPrize:2000,contestStart:'2026-12-15',contestEnd:'2026-12-30'
+};
+const FBC={apiKey:"AIzaSyBExI5U2ZRi4AsZkxpjz0GZnRvYVCLMjao",authDomain:"lucky-vexo.firebaseapp.com",projectId:"lucky-vexo",storageBucket:"lucky-vexo.firebasestorage.app",messagingSenderId:"822098664969",appId:"1:822098664969:web:915fc47c9b2155ef3c62d8"},FU='https://www.gstatic.com/firebasejs/13.5.1/';
+let DB,S,FA,AUTH;
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-pills button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+
+function applyForm(c){
+  const w=c.wallets||{};
+  coinsPerUsd.value=c.coinsPerUsd||100;
+  minDeposit.value=c.minDeposit!=null?c.minDeposit:1;
+  if(window.starsPerUsd)starsPerUsd.value=c.starsPerUsd!=null?c.starsPerUsd:77;
+  minWithdraw.value=c.minWithdraw!=null?c.minWithdraw:100;
+  quick.value=(c.quick||[1,3,10,25,50,100]).join(',');
+  bnbWallet.value=w.bnb||'';
+  usdtWallet.value=w.usdt||'';
+  tonWallet.value=w.ton||'';
+  trxWallet.value=w.trx||'';
+  btcWallet.value=w.btc||'';
+  ethWallet.value=w.eth||'';
+  solWallet.value=w.sol||'';
+  roundSeconds.value=c.roundSeconds||60;
+  x_welcome.value=c.welcomeCoins!=null?c.welcomeCoins:5;
+  x_minBet.value=c.minBet||1;
+  x_maxBet.value=c.maxBet||50000;
+  x_house.value=c.houseFee||5;
+  x_prize.value=c.contestPrize||2000;
+  x_cs.value=c.contestStart||'2026-12-15';
+  x_ce.value=c.contestEnd||'2026-12-30';
+  refBonus.value=c.refBonus!=null?c.refBonus:50;
+  if(window.refJoinCoins)refJoinCoins.value=c.refJoinCoins!=null?c.refJoinCoins:2;
+  ref0.value=(c.ref&&c.ref[0])||4;
+  ref1.value=(c.ref&&c.ref[1])||2;
+  ref2.value=(c.ref&&c.ref[2])||1;
+}
+applyForm(defaults);
+
+async function startCloud(){const [A,Au,F]=await Promise.all([import(FU+'firebase-app.js'),import(FU+'firebase-auth.js'),import(FU+'firebase-firestore.js')]);S=F;FA=Au;const app=A.initializeApp(FBC);AUTH=Au.getAuth(app);DB=F.getFirestore(app)}
+async function adminLogin(){gerr.textContent='';try{if(!DB)await startCloud();await FA.signInWithEmailAndPassword(AUTH,em.value,pw.value);gate.style.display='none';await pull();loadCloud()}catch(e){gerr.textContent='Login failed: '+(e.code||e.message)}}
+async function pull(){try{const d=await S.getDoc(S.doc(DB,'config','main'));if(d.exists()){const c=Object.assign({},defaults,d.data());c.wallets=Object.assign({},defaults.wallets,d.data().wallets||{});localStorage.setItem(KEY,JSON.stringify(c));applyForm(c)}}catch(e){}}
+
+async function saveAll(){
+  const c={
+    coinsPerUsd:Math.max(1,+coinsPerUsd.value||100),
+    minDeposit:+minDeposit.value||1,
+    starsPerUsd:Math.max(1,+(window.starsPerUsd&&starsPerUsd.value)||77),
+    minWithdraw:+minWithdraw.value||100,
+    quick:quick.value.split(',').map(Number).filter(x=>x>0),
+    networks:['BNB Chain','USDT BEP-20','TON','TRON','BTC','ETH','SOL'],
+    wallets:{
+      bnb:bnbWallet.value.trim(),
+      usdt:usdtWallet.value.trim(),
+      ton:tonWallet.value.trim(),
+      trx:trxWallet.value.trim(),
+      btc:btcWallet.value.trim(),
+      eth:ethWallet.value.trim(),
+      sol:solWallet.value.trim()
+    },
+    roundSeconds:Math.max(15,Math.floor(+roundSeconds.value||60)),
+    welcomeCoins:+x_welcome.value||0,
+    minBet:+x_minBet.value||1,
+    maxBet:+x_maxBet.value||50000,
+    houseFee:+x_house.value||5,
+    contestPrize:+x_prize.value||2000,
+    contestStart:x_cs.value,
+    contestEnd:x_ce.value,
+    refBonus:+refBonus.value||0,
+    refJoinCoins:Math.max(0,+(window.refJoinCoins&&refJoinCoins.value)||2),
+    ref:[+ref0.value,+ref1.value,+ref2.value]
+  };
+  localStorage.setItem(KEY,JSON.stringify(c));
+  saved.textContent='Saved locally! Syncing to cloud...';
+  if(DB&&AUTH.currentUser){
+    try{await S.setDoc(S.doc(DB,'config','main'),c);saved.textContent='✓ All settings saved & synced live!'}
+    catch(e){saved.textContent='Cloud sync error: '+(e.code||e.message)}
+  }
+}
+
+async function lookupUser(){
+  const id=userSearch.value.trim();if(!id)return;
+  try{
+    const snap=await S.getDoc(S.doc(DB,'users',id));
+    if(!snap.exists()){userAdminResult.textContent='User not found.';return}
+    const d=snap.data();
+    userBalance.value=Number(d.balance||0);
+    userAdminResult.innerHTML=`Found: <b>${esc(d.name||id)}</b> | Current Balance: <b style="color:#f5b027">${Number(d.balance||0)} Coins</b>`;
+  }catch(e){userAdminResult.textContent='Error: '+e.message}
+}
+
+async function updateUserBalance(){
+  const id=userSearch.value.trim(),bal=Number(userBalance.value);
+  if(!id||!Number.isFinite(bal)||bal<0)return alert('Enter valid User ID and Coin balance.');
+  try{
+    await S.updateDoc(S.doc(DB,'users',id),{balance:bal,updated:Date.now()});
+    userAdminResult.innerHTML=`Updated <b>${esc(id)}</b> balance to <b style="color:#f5b027">${bal} Coins</b>.`;
+  }catch(e){alert('Update failed: '+e.message)}
+}
+
+async function loadCloud(){
+  try{
+    const us=await S.getDocs(S.collection(DB,'users')),rf=await S.getDocs(S.collection(DB,'referrals')),ws=await S.getDocs(S.collection(DB,'withdrawals')),ds=await S.getDocs(S.collection(DB,'depositRequests'));
+    kUsers.textContent=us.size;kRefs.textContent=rf.size;kDeps.textContent=ds.size;kWds.textContent=ws.size;
+
+    dList.innerHTML=ds.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>b.created-a.created).map(x=>`
+      <div class="req-item">
+        <span><b>${esc(x.name||x.userId)}</b> · <b style="color:#f5b027">$${Number(x.amount).toFixed(2)} USD</b> (${Number(x.coins||0)} Coins) · <span class="muted">${esc(x.network||'')}</span><br>
+        <small class="muted">TxID: ${esc(x.txid||'N/A')} · Status: ${esc(x.status)}</small></span>
+        ${x.status==='Pending'?`<span style="display:flex;gap:6px"><button class="btn green" onclick="setD('${esc(x.id)}','Approved')">APPROVE</button><button class="btn red" onclick="setD('${esc(x.id)}','Rejected')">REJECT</button></span>`:''}
+      </div>`).join('')||'<div class="muted">No deposit requests yet.</div>';
+
+    wList.innerHTML=ws.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>b.created-a.created).map(x=>`
+      <div class="req-item">
+        <span><b>${esc(x.name||x.userId)}</b> · <b style="color:#f5b027">${Number(x.amount)} Coins</b> ($${Number(x.usdValue||0).toFixed(2)} USD) · <span class="muted">${esc(x.network||'')}</span><br>
+        <small class="muted">Wallet: ${esc(x.wallet||'N/A')} · Status: ${esc(x.status)}</small></span>
+        ${x.status==='Pending'?`<span style="display:flex;gap:6px"><button class="btn green" onclick="setW('${esc(x.id)}','Paid')">PAID</button><button class="btn red" onclick="setW('${esc(x.id)}','Rejected')">REJECT</button></span>`:''}
+      </div>`).join('')||'<div class="muted">No withdrawal requests yet.</div>';
+  }catch(e){saved.textContent='Load error: '+(e.code||e.message)}
+}
+
+async function setD(id,st){
+  if(st==='Approved'&&!confirm('Approve deposit and credit coins to user balance?'))return;
+  try{
+    const r=S.doc(DB,'depositRequests',id),snap=await S.getDoc(r);
+    if(!snap.exists())throw new Error('Request not found');
+    const x=snap.data();if(x.status!=='Pending')throw new Error('Already processed');
+    if(st==='Approved'){
+      const ur=S.doc(DB,'users',x.userDocId);
+      await S.runTransaction(DB,async tx=>{
+        const us=await tx.get(ur);if(!us.exists())throw new Error('User not found');
+        const rateVal=Number((await tx.get(S.doc(DB,'config','main'))).data()?.coinsPerUsd||100);
+        const addCoins=Number(x.coins||(Number(x.amount)*rateVal));
+        tx.update(ur,{balance:Number(us.data().balance||0)+addCoins,deposited:Number(us.data().deposited||0)+Number(x.amount)});
+        tx.update(r,{status:'Approved',reviewed:Date.now(),reviewedBy:AUTH.currentUser.uid});
+      });
+    }else{
+      await S.updateDoc(r,{status:'Rejected',reviewed:Date.now(),reviewedBy:AUTH.currentUser.uid});
+    }
+    await loadCloud();
+  }catch(e){alert('Error: '+(e.code||e.message))}
+}
+
+async function setW(id,st){
+  try{await S.updateDoc(S.doc(DB,'withdrawals',id),{status:st,reviewed:Date.now(),reviewedBy:AUTH.currentUser.uid});loadCloud()}
+  catch(e){alert(e.code||e.message)}
+}
+</script>
+</body>
+</html>
