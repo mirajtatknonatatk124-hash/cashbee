@@ -532,6 +532,55 @@ nav button.on .big { display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0
 #loader { position: fixed; inset: 0; z-index: 50; background: var(--bg-dark); display: grid; place-content: center; justify-items: center; gap: 16px; }
 .spin { width: 42px; height: 42px; border: 4px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: r 0.9s linear infinite; }
 @keyframes r { to { transform: rotate(360deg); } }
+
+.tg-spinner-float {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1.5px solid #38bdf8;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.65);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: tgFloatSway 2.4s ease-in-out infinite;
+}
+.tg-spinner-float.spinning {
+  animation: tgSpinOrbit 0.85s ease-in-out infinite;
+  border-color: #f5b027;
+}
+@keyframes tgFloatSway {
+  0%, 100% { transform: translateX(-50%) translateY(0px) rotate(-5deg); }
+  50% { transform: translateX(-50%) translateY(-5px) rotate(5deg); }
+}
+@keyframes tgSpinOrbit {
+  0% { transform: translateX(-50%) translateY(-2px) rotate(-14deg) scale(1.04); }
+  50% { transform: translateX(-50%) translateY(-7px) rotate(14deg) scale(1.08); }
+  100% { transform: translateX(-50%) translateY(-2px) rotate(-14deg) scale(1.04); }
+}
+.wheel-wedge-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.85);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 0.2px;
+}
+
 </style>
 </head>
 <body>
@@ -569,8 +618,12 @@ nav button.on .big { display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0
     <p class="muted" style="margin:0 0 8px; font-size:12px">3 Daily Free Spins (every 24h) + Paid/Coin Trade Spins (3x Entries).</p>
 
     <div class="wheel-wrap">
+      <div class="tg-spinner-float" id="tgSpinnerFloat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.4.18 1.14 1.29l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        <span id="tgSpinnerFloatName">TG Player</span>
+      </div>
       <div class="ptr"></div>
-      <div id="wheel"></div>
+      <div id="wheel"><div id="wheelNamesLayer" style="position:absolute;inset:0;pointer-events:none"></div></div>
       <div class="hub">
         <small>NEXT SPIN</small>
         <b id="spinTimer">60s</b>
@@ -960,16 +1013,43 @@ function syncDailyFreeSpins(){
   if(typeof u.freeSpinsLeft!=='number'||u.freeSpinsLeft<0){
     u.freeSpinsLeft=maxFree;
   }
+  const balNum=Math.max(0,Number(u.balance||0));
+  const rangeEl=$('betRange');
+  const outEl=$('betOut');
+  const stakePanel=rangeEl?rangeEl.closest('.panel'):null;
+  const msgEl=$('spinMessage');
+
   if($('freeSpinCountBadge'))$('freeSpinCountBadge').textContent=u.freeSpinsLeft+' Free';
+
+  if(u.freeSpinsLeft>0){
+    if(stakePanel)stakePanel.style.display='none';
+    if(msgEl && !isSpinning)msgEl.textContent='FREE SPIN ready! Click below to spin.';
+  }else if(balNum>=5){
+    if(stakePanel)stakePanel.style.display='block';
+    const maxAllowed=Math.max(5,Math.floor(balNum));
+    if(rangeEl){
+      rangeEl.min=5;
+      rangeEl.max=maxAllowed;
+      rangeEl.step=1;
+      const curVal=Math.min(maxAllowed,Math.max(5,Number(rangeEl.value)||5));
+      rangeEl.value=curVal;
+      if(outEl)outEl.textContent=curVal+' Coins (5¢)';
+    }
+    if(msgEl && !isSpinning)msgEl.textContent='Free spins finished! You can spin with your '+balNum+' Coins (5¢).';
+  }else{
+    if(stakePanel)stakePanel.style.display='none';
+    if(msgEl && !isSpinning)msgEl.textContent='Free spins and balance finished. Deposit to continue.';
+  }
+
   const btn=$('spinBtn');
   if(btn && !isSpinning){
     if(u.freeSpinsLeft>0){
       btn.textContent='FREE SPIN';
-    }else if(Number(u.balance||0)>=5){
-      const stake=Math.max(5,Number($('betRange')?$('betRange').value:5)||5);
+    }else if(balNum>=5){
+      const stake=Math.min(Math.floor(balNum),Math.max(5,Number(rangeEl?rangeEl.value:5)||5));
       btn.textContent='SPIN ('+stake+' COINS / 5¢)';
     }else{
-      btn.textContent='DEPOSIT COINS';
+      btn.textContent='DEPOSIT';
     }
   }
 }
@@ -993,6 +1073,8 @@ function renderTgBadge(){
   $('headerSub').textContent=tu.username?'@'+tu.username:'ID '+u.id;
   $('liveUserName').textContent=tu.first_name||name;
   $('headerAvatar').innerHTML=tu.photo_url?`<img src="${tu.photo_url}" alt="TG" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:initial;
+  updateFloatingTgSpinner(name);
+  renderWheelNames(name);
 }
 
 function sv(){
@@ -1238,8 +1320,50 @@ function renderC(){
 setInterval(()=>{if(!c)return;let s=Math.max(0,new Date(c.contestEnd+'T23:59:59')-Date.now())/1000|0,d=s/86400|0,h=(s%86400)/3600|0,m=(s%3600)/60|0,x=s%60,p=n=>String(n).padStart(2,'0');$('cd').textContent=d+'d '+p(h)+':'+p(m)+':'+p(x);syncDailyFreeSpins()},1000);
 
 let currentBet=0,isFreeSpinActive=false,wheelAngle=0,isSpinning=false,lastRoundId=0;
+
+const WHEEL_NAME_POOL = [
+  'Alex', 'Liam', 'Noah', 'Oliver', 'Emma', 'Sophia', 'Lucas', 'Mason',
+  'Ethan', 'Chloe', 'Daniel', 'Hannah', 'Ryan', 'Maya', 'Victor', 'Leo',
+  'Александр', 'Дмитрий', 'Максим', 'Артём', 'София', 'Анастасия', 'Елена', 'Иван',
+  'Никита', 'Виктория', 'Мария', 'Сергей'
+];
+
+function updateFloatingTgSpinner(activeName){
+  const nm = (activeName || (typeof fullTgName === 'function' ? fullTgName() : 'TG Player'));
+  if($('tgSpinnerFloatName'))$('tgSpinnerFloatName').textContent = nm;
+  const badge = $('tgSpinnerFloat');
+  if(badge){
+    if(window.isSpinning) badge.classList.add('spinning');
+    else badge.classList.remove('spinning');
+  }
+}
+
+function renderWheelNames(overrideFirstName){
+  const layer = $('wheelNamesLayer');
+  if(!layer)return;
+  const currentUser = (overrideFirstName || (typeof fullTgName === 'function' ? fullTgName() : 'Player')).split(' ')[0] || 'Player';
+  const totalSlices = 8;
+  const sliceDeg = 360 / totalSlices;
+  let html = '';
+  for(let i = 0; i < totalSlices; i++){
+    let label = '';
+    if(i === 0){
+      label = currentUser;
+    } else {
+      const poolIdx = (i - 1 + (window.lastRoundId || 0) * 3) % WHEEL_NAME_POOL.length;
+      label = WHEEL_NAME_POOL[poolIdx];
+    }
+    const midAngle = i * sliceDeg + sliceDeg / 2 - 90;
+    html += `<span class="wheel-wedge-label" style="transform:rotate(${midAngle}deg) translate(66px, -6px)">${label}</span>`;
+  }
+  layer.innerHTML = html;
+}
+
 function onBetSlide(val){
-  const v=Math.max(5,Number(val)||5);
+  const balNum=Math.max(0,Number(u.balance||0));
+  const maxAllowed=balNum>=5?Math.floor(balNum):5;
+  const v=Math.min(maxAllowed,Math.max(5,Math.floor(Number(val)||5)));
+  if($('betRange'))$('betRange').value=v;
   if($('betOut'))$('betOut').textContent=v+' Coins (5¢)';
   syncDailyFreeSpins();
 }
@@ -1273,9 +1397,11 @@ function primaryActionSpin(){
     executeSpin(false);
     return;
   }
-  const stake=Math.max(5,Number($('betRange')?$('betRange').value:5)||5);
-  if(Number(u.balance||0)>=stake){
-    u.balance=Number((Number(u.balance)-stake).toFixed(2));
+  const balNum=Math.max(0,Number(u.balance||0));
+  if(balNum>=5){
+    const maxAllowed=Math.floor(balNum);
+    const stake=Math.min(maxAllowed,Math.max(5,Math.floor(Number($('betRange')?$('betRange').value:5)||5)));
+    u.balance=Number((balNum-stake).toFixed(2));
     currentBet=stake;
     isFreeSpinActive=false;
     if($('yourBetTag'))$('yourBetTag').textContent=fmtCoins(currentBet);
@@ -1285,7 +1411,7 @@ function primaryActionSpin(){
     executeSpin(false);
     return;
   }
-  openVipWdModal('Your free spins and 5 Coins (5¢) are used. Deposit minimum <b class="gold">$1.00 USD</b> to keep spinning.');
+  openVipWdModal('Your free spins and balance are finished. Deposit minimum <b class="gold">$1.00 USD</b> to continue.');
   show('deposit');
 }
 
@@ -1339,6 +1465,8 @@ async function executeSpin(isAuto=false){
   if(isSpinning)return;
   isSpinning=true;
   syncDailyFreeSpins();
+  updateFloatingTgSpinner(isAuto ? 'Auto Spin' : fullTgName());
+  renderWheelNames(isAuto ? WHEEL_NAME_POOL[(lastRoundId||0)%WHEEL_NAME_POOL.length] : fullTgName());
   if(typeof window.startSpinWheelSound==='function')window.startSpinWheelSound();
   const wheel=$('wheel');
   $('wst').textContent='SPINNING';
@@ -1395,7 +1523,7 @@ async function executeSpin(isAuto=false){
   }else{
     $('spinMessage').textContent='Spin finished! Place a paid trade or use a Free Spin.';
   }
-  $('wst').textContent='LIVE';isSpinning=false;syncDailyFreeSpins();
+  $('wst').textContent='LIVE';isSpinning=false;updateFloatingTgSpinner(fullTgName());renderWheelNames(fullTgName());syncDailyFreeSpins();
 }
 function manualSpin(){
   primaryActionSpin();
