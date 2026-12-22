@@ -1,0 +1,108 @@
+{
+  "rules": {
+    ".read": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+    ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+    "users": {
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+      "$k": {
+        ".read": true,
+        ".write": true
+      },
+      ".read": true
+    },
+    "phones": {
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+      "$k": {
+        ".read": true,
+        ".write": true
+      },
+      ".read": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'"
+    },
+    "creds": {
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+      "$k": {
+        ".read": true,
+        ".write": true
+      },
+      ".read": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'"
+    },
+    "referrals": {
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+      "$k": {
+        ".read": true,
+        ".write": true
+      },
+      ".read": true
+    },
+    "taskCounts": {
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+      "$k": {
+        ".read": true,
+        ".write": true
+      },
+      ".read": true
+    },
+    "microSubmissions": {
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+      "$k": {
+        ".read": true,
+        ".write": true
+      },
+      ".read": true
+    },
+    "withdrawals": {
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+      "$k": {
+        ".read": true,
+        ".write": true
+      },
+      ".read": true
+    },
+    "codes": {
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+      "$k": {
+        ".read": true,
+        ".write": true
+      },
+      ".read": true
+    },
+    "stats": {
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+      "$k": {
+        ".read": true,
+        ".write": true
+      },
+      ".read": true
+    },
+    "adLog": {
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+      "$k": {
+        ".read": true,
+        ".write": true
+      },
+      ".read": true
+    },
+    "mjDev": {
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'",
+      "$k": {
+        ".read": true,
+        ".write": true
+      },
+      ".read": true
+    },
+    "config": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'"
+    },
+    "notices": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'"
+    },
+    "devices": {
+      "$k": {
+        ".read": true,
+        ".write": "!data.exists() || auth != null && auth.uid === 'BB2osJibZZVRMlpYhAh8TGIQtZB3'"
+      }
+    }
+  }
+}
