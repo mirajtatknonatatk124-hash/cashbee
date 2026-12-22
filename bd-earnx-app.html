@@ -2367,6 +2367,10 @@ async function deviceVerify() {
   await new Promise(r => setTimeout(r, 2800)); /* লোডিং স্ক্রিন */
   if (CFG.botToken) BOT_TOKEN = String(CFG.botToken).trim();
   if (CFG.multiAccount === false) return true;
+  /* একবার যাচাই সফল হলে এই ফোনে আর স্ক্রিন দেখাবে না */
+  const seenKey = "vx_ok_" + UID;
+  try { if (localStorage.getItem(seenKey) === "1" && deviceAllowed()) return true; } catch (e) {}
+  let checked = false;
   const o = document.createElement("div"); o.id = "dv";
   o.innerHTML = '<div class="dvc"><div class="dvs"><i class="fa-solid fa-shield-halved"></i></div><h2>নিরাপত্তা যাচাই</h2><p>কাজ চালিয়ে যেতে নিচের যাচাই প্রক্রিয়া সম্পন্ন করুন</p><div class="dvb"><i class="dvi"></i><span id="dvm">নিরাপত্তা যাচাই হচ্ছে…</span><b><i class="fa-solid fa-cloud"></i>SECURITY<small>Privacy</small></b><u></u></div><button id="dvx">বাতিল</button></div>';
   document.body.appendChild(o); $("boot").style.display = "none";
@@ -2386,7 +2390,7 @@ async function deviceVerify() {
     for (const k of keys) {
       if (!ok) break;
       const t = await limit(db.ref("devices/" + k).transaction(v => v || UID), 5000);
-      if (t && t.snapshot && String(t.snapshot.val()) !== String(UID)) ok = false;
+      if (t && t.snapshot) { checked = true; if (String(t.snapshot.val()) !== String(UID)) ok = false; }
     }
   } catch (e) {}
   if (cancelled) return new Promise(() => {});
@@ -2406,6 +2410,7 @@ async function deviceVerify() {
   } catch (e) {}
   await wait(ok ? 1200 : 3000);
   o.remove();
+  if (ok && checked) { try { localStorage.setItem(seenKey, "1"); } catch (e) {} }
   if (ok) $("boot").style.display = "";
   return ok;
 }
@@ -2544,6 +2549,15 @@ function authFlow() {
   });
 }
 
+function showLoadError(e) {
+  const d = document.createElement("div");
+  d.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;background:#2a0312;color:#fff";
+  d.innerHTML = '<h3>আপনার অ্যাকাউন্টের ডাটা লোড হয়নি</h3><p>এই লেখার স্ক্রিনশট অ্যাডমিনকে পাঠান:</p><code style="word-break:break-all;font-size:13px"></code><button style="padding:12px 28px;border-radius:12px;border:0;font-weight:700">আবার চেষ্টা করুন</button>';
+  d.querySelector("code").textContent = String((e && (e.code || e.message)) || e);
+  d.querySelector("button").onclick = () => location.reload();
+  document.body.appendChild(d);
+}
+
 async function proceed(tgUser) {
   CURRENT_USER = tgUser || CURRENT_USER;
   
@@ -2571,6 +2585,7 @@ async function proceed(tgUser) {
     $("boot").style.display = "none";
     $("app").classList.remove("hide");
     toast("কানেকশন সমস্যা", "err");
+    if (!U) showLoadError(e);
   }
 }
 
