@@ -2865,7 +2865,7 @@ function renderAll() {
 function refShareLink() {
   const b = botName();
   if (!b || !UID) return "";
-  return "https://t.me/" + b + "?startapp=" + UID;
+  return miniAppLink(UID);
 }
 
 function doneTaskCount() {
@@ -6240,12 +6240,15 @@ var p=document.getElementById("page-team");if(!p)return;
 var d=document.createElement("div");d.id="vxref";
 d.innerHTML='<div class="h"><h2>🎁 ইনভাইট করুন ও বোনাস পান</h2><div>প্রতি সফল রেফারে ব্যালেন্সে বোনাস যোগ হবে</div><div class="g"><div><b id="vxn">0</b>মোট রেফারেল</div><div><b id="vxr1">–</b>প্রতি রেফার বোনাস</div></div></div><div class="c"><h3>🔗 আপনার রেফারেল লিংক</h3><div class="st"><div><i>১</i>লিংক কপি বা শেয়ার করুন</div><div><i>২</i>বন্ধু অ্যাপ ওপেন করবে</div><div><i>৩</i>যাচাই হলে বোনাস পান</div></div><div class="l" id="vxl"></div><div class="b"><button class="sh" id="vxs">✈ শেয়ার করুন</button><button id="vxc">📋</button></div></div>';
 p.appendChild(d);
+var lc=document.createElement("div");lc.className="c";lc.innerHTML='<h3>👥 যারা জয়েন করেছে</h3><div id="vxlist"></div>';d.appendChild(lc);
 var q=function(i){return document.getElementById(i)};
 q("vxs").onclick=function(){q("shareBtn").click()};
 q("vxc").onclick=function(){var t=q("vxl").textContent;if(t)navigator.clipboard.writeText(t).then(function(){toast("লিংক কপি হয়েছে")}).catch(function(){toast("লিংকটা চেপে ধরে কপি করুন","err")})};
 setInterval(function(){try{
   if(U){q("vxn").textContent=num(U.refCount);q("vxl").textContent=refShareLink()}
   q("vxr1").textContent=money(CFG.refReward);
+  var h=(REFS||[]).map(function(r){return '<div class="ajrefrow"><div class="m">'+esc(r.name||"User")+'</div><div class="a">+'+money(r.bonus!=null?r.bonus:CFG.refReward)+'</div></div>'}).join("")||'<div style="text-align:center;color:#6b7280">এখনো কেউ জয়েন করেনি</div>';
+  if(q("vxlist").innerHTML!==h)q("vxlist").innerHTML=h;
   var w=q("page-wallet");w.style.setProperty("--min",JSON.stringify("Min "+money(CFG.minWithdraw)));
   var x=w.querySelector("#ajMeth");if(x){var a=w.querySelector(".vxbal");if(!a){var e=[].find.call(w.querySelectorAll("div"),function(n){return /ফ্রি চার্জ/.test(n.textContent)&&/পেন্ডিং/.test(n.textContent)&&!n.querySelector("#ajMeth")});if(e)e.classList.add("vxbal")}}
 }catch(e){}},700);
