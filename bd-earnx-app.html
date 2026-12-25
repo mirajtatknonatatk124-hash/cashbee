@@ -1849,7 +1849,17 @@ function haptic(kind) {
     else tg.HapticFeedback.impactOccurred("light");
   } catch (e) {}
 }
+/* অসম্পূর্ণ লিংক ঠিক করা: @name, t.me/name, example.com */
+function fixUrl(u) {
+  u = String(u || "").trim();
+  if (!u || /^(https?|tg):/i.test(u)) return u;
+  if (u[0] === "@") return "https://t.me/" + u.slice(1);
+  if (/^[\w-]+(\.[\w-]+)+([\/?#]|$)/.test(u)) return "https://" + u;
+  if (/^[A-Za-z]\w{3,}$/.test(u)) return "https://t.me/" + u;
+  return "";
+}
 function openLink(url) {
+  url = fixUrl(url);
   if (!url) return;
   try {
     if (tg && tg.openLink) { tg.openLink(url); return; }
@@ -1857,13 +1867,14 @@ function openLink(url) {
   } catch (e) { window.open(url, "_blank"); }
 }
 function openTg(url) {
+  url = fixUrl(url);
   if (!url) return;
   try {
     if (tg && tg.openTelegramLink && /^https?:\/\/t\.me\//i.test(url)) {
       tg.openTelegramLink(url); return;
     }
   } catch (e) {}
-  try { window.location.href = url; } catch (e) { window.open(url, "_blank"); }
+  openLink(url);
 }
 function dt(ms) {
   if (!ms) return "—";
@@ -6306,6 +6317,17 @@ html body #mjBot#mjBot{width:60px!important;height:60px!important;padding:4px!im
 @keyframes btc{to{transform:rotate(360deg)}}
 @keyframes bte{0%,100%{transform:none}25%{transform:scale(1.45)}50%{transform:scale(.7)}75%{transform:translateY(6px)}88%{transform:scale(1.25,.15)}}
 @keyframes btk{33%{background:#a3e635;color:#a3e635}66%{background:#f472b6;color:#f472b6}}
+</style>
+<style id="vxtiles">
+html body #app #page-home :has(>[data-noad])>button:nth-of-type(1) i{background:linear-gradient(135deg,#38bdf8,#0369a1)!important;box-shadow:0 8px 18px #0369a166!important;color:#fff!important}
+html body #app #page-home :has(>[data-noad])>button:nth-of-type(2) i{background:linear-gradient(135deg,#c084fc,#6d28d9)!important;box-shadow:0 8px 18px #6d28d966!important;color:#fff!important}
+html body #app #page-home :has(>[data-noad])>button:nth-of-type(3) i{background:linear-gradient(135deg,#fb7185,#e11d48)!important;box-shadow:0 8px 18px #e11d4866!important;color:#fff!important}
+html body #app #page-home :has(>[data-noad])>button:nth-of-type(4) i{background:linear-gradient(135deg,#f87171,#b91c1c)!important;box-shadow:0 8px 18px #b91c1c66!important;color:#fff!important}
+html body #app #page-home :has(>[data-noad])>button:nth-of-type(5) i{background:linear-gradient(135deg,#34d399,#047857)!important;box-shadow:0 8px 18px #04785766!important;color:#fff!important}
+html body #app #page-home :has(>[data-noad])>button:nth-of-type(6) i{background:linear-gradient(135deg,#fbbf24,#d97706)!important;box-shadow:0 8px 18px #d9770666!important;color:#fff!important}
+html body #app #page-home :has(>[data-noad])>button:nth-of-type(7) i{background:linear-gradient(135deg,#f472b6,#be185d)!important;box-shadow:0 8px 18px #be185d66!important;color:#fff!important}
+html body #app #page-home :has(>[data-noad])>button:nth-of-type(8) i{background:linear-gradient(135deg,#fde047,#ca8a04)!important;box-shadow:0 8px 18px #ca8a0466!important;color:#fff!important}
+html body #app #page-home :has(>[data-noad])>button i *{color:#fff!important}
 </style>
 </body>
 </html>
