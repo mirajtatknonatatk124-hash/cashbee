@@ -18,6 +18,10 @@ iframe,video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}img{width:
 <input id="title" placeholder="টাইটেল"><input id="url" placeholder="বটের লিঙ্ক / YouTube লিঙ্ক"><input id="cat" placeholder="ক্যাটাগরি"><br><br><small>থাম্বনেল ছবি বাছুন</small><input id="pic" type="file" accept="image/*"><img id="pre" hidden><button onclick="add()">সেভ করুন</button></div>
 <div class="card"><b>📺 অ্যাড সেটিং</b><input id="gigaId" inputmode="numeric" placeholder="GigaPub Project ID"><input id="blockId" placeholder="Adsgram Block ID (না থাকলে খালি)"><input id="adLink" placeholder="অ্যাড লিঙ্ক (না থাকলে খালি)"><input id="every" type="number" placeholder="কত মিনিট পর পর অ্যাড"><input id="banImg" placeholder="ব্যানার ছবির লিঙ্ক"><input id="banLink" placeholder="ব্যানার ক্লিক লিঙ্ক"><input id="notice" placeholder="নোটিশ"><input id="vipLink" placeholder="VIP চ্যানেলের লিঙ্ক (https://t.me/...)"><input id="botLink" placeholder="বটের লিঙ্ক (শেয়ার)"><button onclick="saveAd()">সেভ করুন</button></div>
 <div class="card"><b>👑 VIP</b><input id="vid" inputmode="numeric" placeholder="ইউজার ID"><button onclick="setVip(true)">VIP দিন</button><button onclick="setVip(null)">VIP বাতিল</button></div>
+<div class="card"><b>📢 বট</b><input id="wurl" placeholder="Cloudflare Worker লিঙ্ক (https://...)">
+<h3 id="stat">👥 …</h3><button onclick="users()">ইউজার সংখ্যা দেখুন</button></div>
+<div class="card"><b>✉️ সবাইকে মেসেজ</b><textarea id="msg" rows="4" maxlength="1000" placeholder="মেসেজ লিখুন" style="width:100%;margin-top:8px;padding:12px;border:2px solid #f8d0d8;border-radius:14px"></textarea><input id="mpic" type="file" accept="image/*"><button id="sendb" onclick="send()">পাঠান</button></div>
+<div class="card"><b>🔑 বটের টোকেন</b><input id="tok" type="password" autocomplete="off" placeholder="BotFather-এর টোকেন"><button onclick="saveToken()">টোকেন সেভ করুন</button></div>
 <b id="count"></b><div id="list"></div></div>
 <script>
 
@@ -57,12 +61,30 @@ input{background:#fffafb;font-size:15px}input:focus{outline:0;border-color:#e11d
 </style>
 <script>
 (function(){
- const panel=$("panel"),cards=[...panel.querySelectorAll(":scope>.card")],groups=[[cards[0],$("count"),$("list")],[cards[1]],[cards[2]]];
+ const panel=$("panel"),cards=[...panel.querySelectorAll(":scope>.card")],groups=[[cards[0],$("count"),$("list")],[cards[1]],[cards[2]],cards.slice(3)];
  const bar=document.createElement("div");bar.id="tabs";
- ["🎬 ভিডিও","📺 অ্যাড","👑 VIP"].forEach((name,i)=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>show(i);bar.appendChild(b)});
+ ["🎬 ভিডিও","📺 অ্যাড","👑 VIP","📢 বট"].forEach((name,i)=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>show(i);bar.appendChild(b)});
  panel.prepend(bar);
  function show(i){groups.forEach((g,n)=>g.forEach(e=>e.hidden=n!==i));[...bar.children].forEach((b,n)=>b.className=n===i?"on":"")}
  show(0);
 })();
+</script>
+<script>
+try{$("wurl").value=localStorage.getItem("wurl")||""}catch(e){}
+async function call(path,data){
+ const u=$("wurl").value.trim().replace(/\/+$/,"");if(!u.startsWith("https://"))throw new Error("Worker লিঙ্ক দিন");
+ try{localStorage.setItem("wurl",u)}catch(e){}
+ const f=new FormData();f.set("idToken",await firebase.auth().currentUser.getIdToken());for(const k in data)if(data[k])f.set(k,data[k]);
+ const r=await fetch(u+path,{method:"POST",body:f}).then(x=>x.json());if(!r.ok)throw new Error(r.error);return r;
+}
+async function users(){try{const r=await call("/users",{});const s=await db.child("views/users").once("value");$("stat").textContent="👥 বটে: "+r.count+" জন | অ্যাপে: "+(s.val()||0)+" জন"}catch(e){err(e)}}
+async function saveToken(){try{const r=await call("/token",{token:$("tok").value});$("tok").value="";alert("চালু হয়েছে: @"+r.name)}catch(e){err(e)}}
+async function send(){
+ const text=$("msg").value.trim(),photo=$("mpic").files[0];if(!text&&!photo)return alert("মেসেজ বা ছবি দিন");
+ const b=$("sendb");b.disabled=true;let cursor="",fileId="",n=0;
+ try{do{const r=await call("/send",{text,cursor,fileId,photo:fileId?"":photo});n+=r.sent;cursor=r.cursor;fileId=r.fileId;b.textContent="পাঠানো হচ্ছে… "+n}while(cursor);alert(n+" জনকে পাঠানো হয়েছে");$("msg").value=$("mpic").value=""}
+ catch(e){alert(n+" জনের পর থেমে গেছে: "+e.message)}
+ b.disabled=false;b.textContent="পাঠান";
+}
 </script>
 </html>

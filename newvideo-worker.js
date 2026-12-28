@@ -23,9 +23,60 @@ async function thumbOf(env, file) {
   return "data:image/jpeg;base64," + btoa(String.fromCharCode(...new Uint8Array(buf)));
 }
 
+const CORS = { "Access-Control-Allow-Origin": "*" };
+const json = o => Response.json(o, { headers: CORS });
+const withToken = async env => ({ ...env, BOT_TOKEN: (await env.KV.get("token")) || env.BOT_TOKEN });
+
+async function panel(req, env, url) {
+  const f = await req.formData();
+  const who = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FB_KEY, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken: f.get("idToken") })
+  }).then(r => r.json());
+  const email = who.users?.[0]?.email;
+  if (!email || email.toLowerCase() !== String(env.FB_EMAIL).toLowerCase()) return json({ ok: false, error: "অনুমতি নেই" });
+  if (url.pathname === "/users") {
+    let count = 0, cursor, page;
+    do { page = await env.KV.list({ prefix: "u:", cursor }); count += page.keys.length; cursor = page.cursor; } while (!page.list_complete);
+    return json({ ok: true, count });
+  }
+  if (url.pathname === "/token") {
+    const token = String(f.get("token") || "").trim();
+    if (!/^\d+:[\w-]{30,}$/.test(token)) return json({ ok: false, error: "টোকেন সঠিক নয়" });
+    const next = { ...env, BOT_TOKEN: token };
+    const hook = await api(next, "setWebhook", { url: url.origin, secret_token: env.HOOK_SECRET });
+    if (!hook.ok) return json({ ok: false, error: hook.description });
+    await env.KV.put("token", token);
+    const me = await api(next, "getMe", {});
+    return json({ ok: true, name: me.result.username });
+  }
+  if (url.pathname === "/send") {
+    const text = String(f.get("text") || ""), photo = f.get("photo");
+    let fileId = f.get("fileId") || "", sent = 0;
+    const page = await env.KV.list({ prefix: "u:", limit: 20, cursor: f.get("cursor") || undefined });
+    for (const { name } of page.keys) {
+      const chat = name.slice(2);
+      let r;
+      if (photo && !fileId) {
+        const body = new FormData();
+        body.set("chat_id", chat); body.set("caption", text); body.set("photo", photo, "photo.jpg");
+        r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendPhoto`, { method: "POST", body }).then(x => x.json());
+        if (r.ok) fileId = r.result.photo.at(-1).file_id;
+      } else {
+        r = await api(env, fileId ? "sendPhoto" : "sendMessage", fileId ? { chat_id: chat, photo: fileId, caption: text } : { chat_id: chat, text });
+      }
+      if (r.ok) sent++;
+      else if (r.error_code === 403) await env.KV.delete(name);
+    }
+    return json({ ok: true, sent, fileId, cursor: page.list_complete ? "" : page.cursor });
+  }
+  return json({ ok: false, error: "unknown" });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    env = await withToken(env);
+    if (req.method === "POST" && ["/users", "/token", "/send"].includes(url.pathname)) return panel(req, env, url);
     if (req.method === "GET") {
       const miss = ["BOT_TOKEN", "ADMIN_ID", "HOOK_SECRET", "KV"].filter(k => !env[k]);
       if (miss.length) return new Response("Missing: " + miss.join(", "));
@@ -35,6 +86,7 @@ export default {
     if (req.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.HOOK_SECRET) return new Response("no", { status: 403 });
     const m = (await req.json()).message;
     if (!m || m.chat.type !== "private") return new Response("ok");
+    if (!(await env.KV.get("u:" + m.chat.id))) await env.KV.put("u:" + m.chat.id, "1");
     const chat = m.chat.id, say = text => api(env, "sendMessage", { chat_id: chat, text });
     const file = m.video || m.document;
     const admin = String(m.from.id) === env.ADMIN_ID;
@@ -72,6 +124,7 @@ export default {
   },
 
   async scheduled(event, env) {
+    env = await withToken(env);
     const list = await env.KV.list({ prefix: "d:", limit: 40 });
     for (const { name } of list.keys) {
       const [, due, chat, msg] = name.split(":");
