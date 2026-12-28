@@ -4,6 +4,25 @@ const api = (env, method, body) =>
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
   }).then(r => r.json());
 
+const FB_KEY = "AIzaSyDMmb3OYuFS4msWLUkriqvWirTG62WMnuc", FB_DB = "https://bd-vexo-default-rtdb.asia-southeast1.firebasedatabase.app";
+async function publish(env, video) {
+  const a = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + FB_KEY, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: env.FB_EMAIL, password: env.FB_PASSWORD, returnSecureToken: true })
+  }).then(r => r.json());
+  if (!a.idToken) return false;
+  const r = await fetch(`${FB_DB}/vbot/videos.json?auth=${a.idToken}`, { method: "POST", body: JSON.stringify(video) });
+  return r.ok;
+}
+async function thumbOf(env, file) {
+  const t = file.thumbnail || file.thumb;
+  if (!t) return "";
+  const f = await api(env, "getFile", { file_id: t.file_id });
+  if (!f.ok) return "";
+  const buf = await fetch(`https://api.telegram.org/file/bot${env.BOT_TOKEN}/${f.result.file_path}`).then(r => r.arrayBuffer());
+  return "data:image/jpeg;base64," + btoa(String.fromCharCode(...new Uint8Array(buf)));
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -18,11 +37,21 @@ export default {
     if (!m || m.chat.type !== "private") return new Response("ok");
     const chat = m.chat.id, say = text => api(env, "sendMessage", { chat_id: chat, text });
     const file = m.video || m.document;
+    const admin = String(m.from.id) === env.ADMIN_ID;
+    if (admin && m.text && !m.text.startsWith("/")) {
+      await env.KV.put("title", m.text, { expirationTtl: 3600 });
+      await say("✅ টাইটেল রাখা হলো। এবার ভিডিওটা পাঠান।");
+      return new Response("ok");
+    }
     if (file && String(m.from.id) === env.ADMIN_ID) {
       const code = crypto.randomUUID().slice(0, 8);
-      await env.KV.put("v:" + code, JSON.stringify({ id: file.file_id, type: m.video ? "video" : "document", name: m.caption || "" }));
+      const title = m.caption || (await env.KV.get("title")) || "নতুন ভিডিও";
+      await env.KV.put("v:" + code, JSON.stringify({ id: file.file_id, type: m.video ? "video" : "document", name: title }));
+      await env.KV.delete("title");
       const me = await api(env, "getMe", {});
-      await say(`অ্যাডমিন প্যানেলে ভিডিওর লিঙ্ক হিসেবে এটা দিন:\nhttps://t.me/${me.result.username}?start=${code}`);
+      const link = `https://t.me/${me.result.username}?start=${code}`;
+      const done = env.FB_EMAIL && await publish(env, { title, url: link, thumb: await thumbOf(env, file), cat: "" });
+      await say(done ? `✅ অ্যাপে পোস্ট হয়ে গেছে: ${title}` : `অটো পোস্ট হয়নি। অ্যাডমিন প্যানেলে এই লিঙ্ক দিন:\n${link}`);
       return new Response("ok");
     }
     const code = (m.text || "").split(" ")[1];

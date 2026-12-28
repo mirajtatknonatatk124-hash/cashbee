@@ -12,7 +12,7 @@ iframe,video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}img{width:
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
-<div id="load"><i></i></div><h2>🎬 নতুন ভিডিও</h2><div id="me" class="card"></div><div id="notice" class="card" hidden></div><input id="q" placeholder="🔍 ভিডিও খুঁজুন">
+<div id="load"><i></i></div><h2>🎬 নতুন ভিডিও</h2><div id="me" class="card"></div><button id="vipb" hidden onclick="go(set.vipLink)">👑 VIP চ্যানেলে জয়েন করুন</button><div id="notice" class="card" hidden></div><input id="q" placeholder="🔍 ভিডিও খুঁজুন">
 <div style="display:flex;gap:6px"><button onclick="tab='new';draw()">নতুন</button><button onclick="tab='top';draw()">জনপ্রিয়</button><button onclick="tab='fav';draw()">❤️ পছন্দ</button></div>
 <select id="cat" style="width:100%;padding:12px;margin:8px 0;border-radius:14px"></select><div id="list"></div>
 <script>
@@ -27,25 +27,30 @@ firebase.initializeApp({
   appId: "1:1037724042233:web:3d5eb64f7f68a0b521f328"
 });const db=firebase.database().ref("vbot");const $=id=>document.getElementById(id);
 const tg=window.Telegram&&Telegram.WebApp,uid=String(tg?.initDataUnsafe?.user?.id||"guest");if(tg){tg.ready();tg.expand()}
+const BOT="https://t.me/New_43video_bot",EM=["👍","❤️","😂","🔥"],start=tg?.initDataUnsafe?.start_param;
+let mine={};try{mine=JSON.parse(localStorage.getItem("vre"))||{}}catch(e){}
 let videos={},set={},vip=false,seen={},open={},busy=false,tab="new",views={},fav={},last=Date.now();
 try{fav=JSON.parse(localStorage.getItem("vfav"))||{}}catch(e){}
 function draw(){
  $("me").innerHTML="আপনার ID: <b>"+uid+"</b><br>"+(vip?"👑 VIP: অ্যাড ছাড়া দেখুন":"প্রতি ভিডিওর আগে ৩টি অ্যাড");
  $("list").innerHTML=Object.entries(videos).reverse()
+  .sort((a,b)=>(b[0]===start)-(a[0]===start))
   .filter(([k,v])=>(v.title||"").toLowerCase().includes($("q").value.toLowerCase())&&(!$("cat").value||v.cat===$("cat").value)&&(tab!=="fav"||fav[k]))
   .sort((a,b)=>tab==="top"?(views[b[0]]||0)-(views[a[0]]||0):0).map(([k,v],i)=>{
   let body;
-  if(open[k]&&v.url.startsWith("https://t.me/")){body='<button onclick="go(videos[\''+k+'\'].url)">📥 বটে ভিডিও নিন</button>'}
+  if(open[k]&&v.url.startsWith("https://t.me/")){body='<button onclick="go(videos[\''+k+'\'].url);setTimeout(()=>tg&&tg.close(),600)">📥 বটে ভিডিও নিন</button>'}
   else if(open[k]){const y=v.url.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
    body=y?'<iframe src="https://www.youtube.com/embed/'+y[1]+'" allow="autoplay;encrypted-media" allowfullscreen></iframe>':'<video controls playsinline src="'+esc(v.url)+'"></video>'}
   else{const id=v.url.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/),th=v.thumb||(id?"https://img.youtube.com/vi/"+id[1]+"/hqdefault.jpg":"");
    body=(th?'<img src="'+esc(th)+'">':'')+'<button onclick="watch(\''+k+'\')">'+(vip?"▶ দেখুন":"📺 অ্যাড দেখুন ("+(seen[k]||0)+"/3)")+'</button>'}
   const ban=i%3===2&&set.banImg&&!vip?'<div class="card" onclick="go(set.banLink)"><small>বিজ্ঞাপন</small><img src="'+esc(set.banImg)+'"></div>':'';
-  return '<div class="card"><b>'+esc(v.title)+'</b><br><small>👁 '+(views[k]||0)+'</small><br>'+body+'<div style="display:flex;gap:6px"><button onclick="like(\''+k+'\')">'+(fav[k]?"❤️":"🤍")+'</button><button onclick="share()">↗ শেয়ার</button></div></div>'+ban}).join("")||'<div class="card">এখনো কোনো ভিডিও নেই</div>';
+  return '<div class="card"><b>'+esc(v.title)+'</b><br><small>👁 '+(views[k]||0)+'</small><br>'+body+'<div style="display:flex;gap:6px"><button onclick="like(\''+k+'\')">'+(fav[k]?"❤️":"🤍")+'</button><button onclick="share(\''+k+'\')">↗ শেয়ার</button></div><div style="display:flex;gap:6px">'+EM.map((e,n)=>'<button style="background:'+(mine[k]===n?'#fda4af':'#fff1f3')+';color:#1f1720" onclick="react(\''+k+'\','+n+')">'+e+' '+(views[k+"_r"+n]||0)+'</button>').join("")+'</div></div>'+ban}).join("")||'<div class="card">এখনো কোনো ভিডিও নেই</div>';
 }
 function go(u){if(u&&u.startsWith("https://"))tg?(u.startsWith("https://t.me/")?tg.openTelegramLink(u):tg.openLink(u)):window.open(u)}
 function like(k){fav[k]=!fav[k];try{localStorage.setItem("vfav",JSON.stringify(fav))}catch(e){}draw()}
-function share(){if(set.botLink)go("https://t.me/share/url?url="+encodeURIComponent(set.botLink))}
+function share(k){go("https://t.me/share/url?url="+encodeURIComponent(BOT+"?startapp="+k)+"&text="+encodeURIComponent(videos[k].title))}
+function react(k,n){const old=mine[k];const add=(i,d)=>db.child("views/"+k+"_r"+i).transaction(v=>Math.max(0,(v||0)+d));
+ if(old!==undefined)add(old,-1);if(old===n)delete mine[k];else{mine[k]=n;add(n,1)}try{localStorage.setItem("vre",JSON.stringify(mine))}catch(e){}draw()}
 setInterval(async()=>{const m=Number(set.every)||0,playing=Object.keys(open).length;
  if(!m||vip||busy||playing||!(set.gigaId||set.blockId)||Date.now()-last<m*60000)return;
  busy=true;try{await showAd()}catch(e){}last=Date.now();busy=false},15000);
@@ -63,11 +68,11 @@ async function showAd(){
 async function watch(k){
  if(busy)return;
  if(!vip&&(seen[k]||0)<3){busy=true;try{await showAd();seen[k]=(seen[k]||0)+1}catch(e){}busy=false}
- if((vip||seen[k]>=3)&&!open[k]){open[k]=true;db.child("views/"+k).transaction(n=>(n||0)+1)}
+ if((vip||seen[k]>=3)&&!open[k]){open[k]=true;db.child("views/"+k).transaction(n=>(n||0)+1);const u=videos[k].url;if(u.startsWith("https://t.me/")){draw();go(u);setTimeout(()=>tg&&tg.close(),600)}}
  draw();
 }
 const fail=()=>{$("load").hidden=true;$("list").textContent="লোড হয়নি। ডাটাবেস রুলস দেখুন।"};
-db.child("settings").on("value",s=>{set=s.val()||{};if(set.gigaId)loadGiga(set.gigaId).catch(()=>{});$("notice").hidden=!set.notice;$("notice").textContent="📢 "+set.notice;draw()},fail);
+db.child("settings").on("value",s=>{set=s.val()||{};$("vipb").hidden=!set.vipLink;if(set.gigaId)loadGiga(set.gigaId).catch(()=>{});$("notice").hidden=!set.notice;$("notice").textContent="📢 "+set.notice;draw()},fail);
 db.child("views").on("value",s=>{views=s.val()||{};if(!Object.keys(open).length)draw()});
 db.child("vip/"+uid).on("value",s=>{vip=!!s.val();draw()},fail);
 db.child("videos").on("value",s=>{videos=s.val()||{};const c=$("cat").value;$("cat").innerHTML='<option value="">সব ক্যাটাগরি</option>'+[...new Set(Object.values(videos).map(v=>v.cat).filter(Boolean))].map(x=>'<option>'+esc(x)+'</option>').join("");$("cat").value=c;draw();setTimeout(()=>$("load").hidden=true,900)},fail);

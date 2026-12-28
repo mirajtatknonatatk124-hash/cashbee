@@ -16,7 +16,7 @@ iframe,video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}img{width:
 <div id="panel" hidden>
 <div class="card"><b>➕ নতুন ভিডিও</b><br><small>বটে ভিডিও পাঠান, বট যে লিঙ্ক দেবে সেটা এখানে দিন</small>
 <input id="title" placeholder="টাইটেল"><input id="url" placeholder="বটের লিঙ্ক / YouTube লিঙ্ক"><input id="cat" placeholder="ক্যাটাগরি"><br><br><small>থাম্বনেল ছবি বাছুন</small><input id="pic" type="file" accept="image/*"><img id="pre" hidden><button onclick="add()">সেভ করুন</button></div>
-<div class="card"><b>📺 অ্যাড সেটিং</b><input id="gigaId" inputmode="numeric" placeholder="GigaPub Project ID"><input id="blockId" placeholder="Adsgram Block ID (না থাকলে খালি)"><input id="adLink" placeholder="অ্যাড লিঙ্ক (না থাকলে খালি)"><input id="every" type="number" placeholder="কত মিনিট পর পর অ্যাড"><input id="banImg" placeholder="ব্যানার ছবির লিঙ্ক"><input id="banLink" placeholder="ব্যানার ক্লিক লিঙ্ক"><input id="notice" placeholder="নোটিশ"><input id="botLink" placeholder="বটের লিঙ্ক (শেয়ার)"><button onclick="saveAd()">সেভ করুন</button></div>
+<div class="card"><b>📺 অ্যাড সেটিং</b><input id="gigaId" inputmode="numeric" placeholder="GigaPub Project ID"><input id="blockId" placeholder="Adsgram Block ID (না থাকলে খালি)"><input id="adLink" placeholder="অ্যাড লিঙ্ক (না থাকলে খালি)"><input id="every" type="number" placeholder="কত মিনিট পর পর অ্যাড"><input id="banImg" placeholder="ব্যানার ছবির লিঙ্ক"><input id="banLink" placeholder="ব্যানার ক্লিক লিঙ্ক"><input id="notice" placeholder="নোটিশ"><input id="vipLink" placeholder="VIP চ্যানেলের লিঙ্ক (https://t.me/...)"><input id="botLink" placeholder="বটের লিঙ্ক (শেয়ার)"><button onclick="saveAd()">সেভ করুন</button></div>
 <div class="card"><b>👑 VIP</b><input id="vid" inputmode="numeric" placeholder="ইউজার ID"><button onclick="setVip(true)">VIP দিন</button><button onclick="setVip(null)">VIP বাতিল</button></div>
 <b id="count"></b><div id="list"></div></div>
 <script>
@@ -31,7 +31,7 @@ firebase.initializeApp({
   messagingSenderId: "1037724042233",
   appId: "1:1037724042233:web:3d5eb64f7f68a0b521f328"
 });const db=firebase.database().ref("vbot");const $=id=>document.getElementById(id);
-const KEYS=["gigaId","blockId","adLink","every","banImg","banLink","notice","botLink"];
+const KEYS=["gigaId","blockId","adLink","every","banImg","banLink","notice","botLink","vipLink"];
 const err=e=>alert("হয়নি: "+e.message);
 let thumb="";
 $("pic").onchange=()=>{const f=$("pic").files[0];if(!f)return;const i=new Image();i.onload=()=>{const c=document.createElement("canvas"),w=Math.min(480,i.width);c.width=w;c.height=i.height*w/i.width;c.getContext("2d").drawImage(i,0,0,c.width,c.height);thumb=c.toDataURL("image/jpeg",.7);$("pre").src=thumb;$("pre").hidden=false;URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)};
@@ -44,4 +44,25 @@ function add(){const title=$("title").value.trim(),url=$("url").value.trim();if(
 let armed;function del(k){if(armed!==k){armed=k;return alert("মুছতে আবার চাপুন")}db.child("videos/"+k).remove().catch(err)}
 function saveAd(){db.child("settings").set(Object.fromEntries(KEYS.map(k=>[k,$(k).value.trim()]))).then(()=>alert("সেভ হয়েছে"),err)}
 function setVip(v){const id=$("vid").value.trim();if(!/^\d+$/.test(id))return alert("সঠিক ID দিন");db.child("vip/"+id).set(v).then(()=>alert("হয়েছে"),err)}
-</script></html>
+</script><style>
+body{background:linear-gradient(180deg,#ffe4e9,#fff7f8 300px);max-width:560px;margin:auto}
+h2{background:linear-gradient(120deg,#be123c,#ec4899);color:#fff;padding:22px;border-radius:24px;margin:0 0 14px;text-align:center}
+.card{border:1px solid #fbd5dc;padding:18px}.card>b{font-size:18px;color:#be123c}
+input{background:#fffafb;font-size:15px}input:focus{outline:0;border-color:#e11d48}
+.card img{margin-top:10px;max-height:180px;object-fit:cover}
+#tabs{display:flex;gap:8px;position:sticky;top:0;padding:8px 0;background:#ffedf0;z-index:2}
+#tabs button{margin:0;background:#fff;color:#be123c;border:1px solid #fbd5dc}
+#tabs button.on{background:#e11d48;color:#fff}
+#count{display:block;margin:6px 4px}
+</style>
+<script>
+(function(){
+ const panel=$("panel"),cards=[...panel.querySelectorAll(":scope>.card")],groups=[[cards[0],$("count"),$("list")],[cards[1]],[cards[2]]];
+ const bar=document.createElement("div");bar.id="tabs";
+ ["🎬 ভিডিও","📺 অ্যাড","👑 VIP"].forEach((name,i)=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>show(i);bar.appendChild(b)});
+ panel.prepend(bar);
+ function show(i){groups.forEach((g,n)=>g.forEach(e=>e.hidden=n!==i));[...bar.children].forEach((b,n)=>b.className=n===i?"on":"")}
+ show(0);
+})();
+</script>
+</html>
