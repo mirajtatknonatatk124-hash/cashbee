@@ -14,11 +14,13 @@ iframe,video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}img{width:
 <h2>⚙️ অ্যাডমিন প্যানেল</h2>
 <div id="login" class="card"><input id="em" placeholder="ইমেইল"><input id="pw" type="password" placeholder="পাসওয়ার্ড"><button onclick="login()">লগইন</button></div>
 <div id="panel" hidden>
-<div class="card"><b>নতুন ভিডিও</b><input id="title" placeholder="নাম"><input id="url" placeholder="YouTube বা mp4 লিঙ্ক"><input id="cat" placeholder="ক্যাটাগরি (যেমন: গান)"><input id="thumb" placeholder="ছবির লিঙ্ক (না দিলেও চলে)"><button onclick="add()">সেভ করুন</button></div>
-<div class="card"><b>অ্যাড সেটিং</b><input id="blockId" placeholder="Adsgram Block ID"><input id="adLink" placeholder="অথবা অ্যাড লিঙ্ক"><input id="every" type="number" placeholder="কত মিনিট পর পর অ্যাড"><input id="banImg" placeholder="ব্যানার ছবির লিঙ্ক"><input id="banLink" placeholder="ব্যানার ক্লিক লিঙ্ক"><input id="notice" placeholder="নোটিশ"><input id="botLink" placeholder="বটের লিঙ্ক (শেয়ার)"><button onclick="saveAd()">সেভ করুন</button></div>
+<div class="card"><b>➕ নতুন ভিডিও</b><br><small>বটে ভিডিও পাঠান, বট যে লিঙ্ক দেবে সেটা এখানে দিন</small>
+<input id="title" placeholder="টাইটেল"><input id="url" placeholder="বটের লিঙ্ক / YouTube লিঙ্ক"><input id="cat" placeholder="ক্যাটাগরি"><br><br><small>থাম্বনেল ছবি বাছুন</small><input id="pic" type="file" accept="image/*"><img id="pre" hidden><button onclick="add()">সেভ করুন</button></div>
+<div class="card"><b>📺 অ্যাড সেটিং</b><input id="gigaId" inputmode="numeric" placeholder="GigaPub Project ID"><input id="blockId" placeholder="Adsgram Block ID (না থাকলে খালি)"><input id="adLink" placeholder="অ্যাড লিঙ্ক (না থাকলে খালি)"><input id="every" type="number" placeholder="কত মিনিট পর পর অ্যাড"><input id="banImg" placeholder="ব্যানার ছবির লিঙ্ক"><input id="banLink" placeholder="ব্যানার ক্লিক লিঙ্ক"><input id="notice" placeholder="নোটিশ"><input id="botLink" placeholder="বটের লিঙ্ক (শেয়ার)"><button onclick="saveAd()">সেভ করুন</button></div>
 <div class="card"><b>👑 VIP</b><input id="vid" inputmode="numeric" placeholder="ইউজার ID"><button onclick="setVip(true)">VIP দিন</button><button onclick="setVip(null)">VIP বাতিল</button></div>
-<div id="list"></div></div>
+<b id="count"></b><div id="list"></div></div>
 <script>
+
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 firebase.initializeApp({
   apiKey: "AIzaSyDMmb3OYuFS4msWLUkriqvWirTG62WMnuc",
@@ -29,14 +31,16 @@ firebase.initializeApp({
   messagingSenderId: "1037724042233",
   appId: "1:1037724042233:web:3d5eb64f7f68a0b521f328"
 });const db=firebase.database().ref("vbot");const $=id=>document.getElementById(id);
-const KEYS=["blockId","adLink","every","banImg","banLink","notice","botLink"];
+const KEYS=["gigaId","blockId","adLink","every","banImg","banLink","notice","botLink"];
 const err=e=>alert("হয়নি: "+e.message);
+let thumb="";
+$("pic").onchange=()=>{const f=$("pic").files[0];if(!f)return;const i=new Image();i.onload=()=>{const c=document.createElement("canvas"),w=Math.min(480,i.width);c.width=w;c.height=i.height*w/i.width;c.getContext("2d").drawImage(i,0,0,c.width,c.height);thumb=c.toDataURL("image/jpeg",.7);$("pre").src=thumb;$("pre").hidden=false;URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)};
 function login(){firebase.auth().signInWithEmailAndPassword($("em").value.trim(),$("pw").value).catch(err)}
 firebase.auth().onAuthStateChanged(u=>{if(!u)return;$("login").hidden=true;$("panel").hidden=false;
  db.child("settings").once("value").then(s=>{const v=s.val()||{};KEYS.forEach(k=>$(k).value=v[k]||"")});
- db.child("videos").on("value",s=>{$("list").innerHTML=Object.entries(s.val()||{}).reverse().map(([k,v])=>'<div class="card">'+esc(v.title)+'<button onclick="del(\''+k+'\')">মুছুন</button></div>').join("")},err)});
+ db.child("videos").on("value",s=>{const all=Object.entries(s.val()||{}).reverse();$("count").textContent="মোট ভিডিও: "+all.length;$("list").innerHTML=all.map(([k,v])=>'<div class="card">'+(v.thumb?'<img src="'+esc(v.thumb)+'">':"")+esc(v.title)+'<button onclick="del(\''+k+'\')">মুছুন</button></div>').join("")},err)});
 function add(){const title=$("title").value.trim(),url=$("url").value.trim();if(!title||!url.startsWith("https://"))return alert("নাম আর https লিঙ্ক দিন");
- db.child("videos").push({title,url,cat:$("cat").value.trim(),thumb:$("thumb").value.trim()}).then(()=>{$("title").value=$("url").value=$("thumb").value="";alert("সেভ হয়েছে")},err)}
+ db.child("videos").push({title,url,cat:$("cat").value.trim(),thumb}).then(()=>{$("title").value=$("url").value=$("pic").value=thumb="";$("pre").hidden=true;alert("সেভ হয়েছে")},err)}
 let armed;function del(k){if(armed!==k){armed=k;return alert("মুছতে আবার চাপুন")}db.child("videos/"+k).remove().catch(err)}
 function saveAd(){db.child("settings").set(Object.fromEntries(KEYS.map(k=>[k,$(k).value.trim()]))).then(()=>alert("সেভ হয়েছে"),err)}
 function setVip(v){const id=$("vid").value.trim();if(!/^\d+$/.test(id))return alert("সঠিক ID দিন");db.child("vip/"+id).set(v).then(()=>alert("হয়েছে"),err)}

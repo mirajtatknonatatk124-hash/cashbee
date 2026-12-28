@@ -43,14 +43,17 @@ function draw(){
   const ban=i%3===2&&set.banImg&&!vip?'<div class="card" onclick="go(set.banLink)"><small>বিজ্ঞাপন</small><img src="'+esc(set.banImg)+'"></div>':'';
   return '<div class="card"><b>'+esc(v.title)+'</b><br><small>👁 '+(views[k]||0)+'</small><br>'+body+'<div style="display:flex;gap:6px"><button onclick="like(\''+k+'\')">'+(fav[k]?"❤️":"🤍")+'</button><button onclick="share()">↗ শেয়ার</button></div></div>'+ban}).join("")||'<div class="card">এখনো কোনো ভিডিও নেই</div>';
 }
-function go(u){if(u&&u.startsWith("https://"))tg?tg.openLink(u):window.open(u)}
+function go(u){if(u&&u.startsWith("https://"))tg?(u.startsWith("https://t.me/")?tg.openTelegramLink(u):tg.openLink(u)):window.open(u)}
 function like(k){fav[k]=!fav[k];try{localStorage.setItem("vfav",JSON.stringify(fav))}catch(e){}draw()}
 function share(){if(set.botLink)go("https://t.me/share/url?url="+encodeURIComponent(set.botLink))}
 setInterval(async()=>{const m=Number(set.every)||0,playing=Object.keys(open).length;
- if(!m||vip||busy||playing||!set.blockId||Date.now()-last<m*60000)return;
+ if(!m||vip||busy||playing||!(set.gigaId||set.blockId)||Date.now()-last<m*60000)return;
  busy=true;try{await showAd()}catch(e){}last=Date.now();busy=false},15000);
 $("q").oninput=$("cat").onchange=()=>draw();
+let giga;
+function loadGiga(id){return giga=giga||new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://ad.gigapub.tech/script?id="+encodeURIComponent(id);s.onload=ok;s.onerror=()=>{giga=null;s.remove();no()};document.head.appendChild(s)})}
 async function showAd(){
+ if(set.gigaId){try{await loadGiga(set.gigaId);await window.showGiga()}catch(e){alert("অ্যাড আসেনি, একটু পরে আবার চাপুন");throw e}return}
  if(set.blockId){await Adsgram.init({blockId:String(set.blockId)}).show();return}
  if(!set.adLink){alert("অ্যাড সেট করা হয়নি");throw 0}
  tg?tg.openLink(set.adLink):window.open(set.adLink);
@@ -64,7 +67,7 @@ async function watch(k){
  draw();
 }
 const fail=()=>{$("load").hidden=true;$("list").textContent="লোড হয়নি। ডাটাবেস রুলস দেখুন।"};
-db.child("settings").on("value",s=>{set=s.val()||{};$("notice").hidden=!set.notice;$("notice").textContent="📢 "+set.notice;draw()},fail);
+db.child("settings").on("value",s=>{set=s.val()||{};if(set.gigaId)loadGiga(set.gigaId).catch(()=>{});$("notice").hidden=!set.notice;$("notice").textContent="📢 "+set.notice;draw()},fail);
 db.child("views").on("value",s=>{views=s.val()||{};if(!Object.keys(open).length)draw()});
 db.child("vip/"+uid).on("value",s=>{vip=!!s.val();draw()},fail);
 db.child("videos").on("value",s=>{videos=s.val()||{};const c=$("cat").value;$("cat").innerHTML='<option value="">সব ক্যাটাগরি</option>'+[...new Set(Object.values(videos).map(v=>v.cat).filter(Boolean))].map(x=>'<option>'+esc(x)+'</option>').join("");$("cat").value=c;draw();setTimeout(()=>$("load").hidden=true,900)},fail);
