@@ -43,7 +43,7 @@ $("pic").onchange=()=>{const f=$("pic").files[0];if(!f)return;const i=new Image(
 function login(){firebase.auth().signInWithEmailAndPassword($("em").value.trim(),$("pw").value).catch(err)}
 firebase.auth().onAuthStateChanged(u=>{if(!u)return;$("login").hidden=true;$("panel").hidden=false;
  db.child("settings").once("value").then(s=>{const v=s.val()||{};KEYS.forEach(k=>$(k).value=v[k]||"")});
- db.child("videos").on("value",s=>{const all=Object.entries(s.val()||{}).reverse();$("count").textContent="মোট ভিডিও: "+all.length;$("list").innerHTML=all.map(([k,v])=>'<div class="card">'+(v.thumb?'<img src="'+esc(v.thumb)+'">':"")+esc(v.title)+'<br><b data-v="'+esc(k)+'">👁 '+(VIEWS[k]||0)+' ভিউ</b>'+'<button onclick="del(\''+k+'\')">মুছুন</button></div>').join("")},err)});
+ db.child("videos").on("value",s=>{const all=Object.entries(s.val()||{}).reverse();$("count").textContent="মোট ভিডিও: "+all.length;$("list").innerHTML=all.map(([k,v])=>'<div class="card">'+(v.thumb?'<img src="'+esc(v.thumb)+'">':"")+esc(v.title)+'<br><b data-v="'+esc(k)+'">👁 '+(VIEWS[k]||0)+' ভিউ</b>'+'<button onclick="edit(\''+k+'\')">✏️ এডিট</button><button onclick="del(\''+k+'\')">মুছুন</button></div>').join("")},err)});
 function add(){const title=$("title").value.trim(),url=$("url").value.trim();if(!title||!url.startsWith("https://"))return alert("নাম আর https লিঙ্ক দিন");
  db.child("videos").push({title,url,cat:$("cat").value.trim(),thumb}).then(()=>{$("title").value=$("url").value=$("pic").value=thumb="";$("pre").hidden=true;alert("সেভ হয়েছে")},err)}
 let armed;function del(k){if(armed!==k){armed=k;return alert("মুছতে আবার চাপুন")}db.child("videos/"+k).remove().catch(err)}
@@ -98,5 +98,20 @@ async function send(){
 </script>
 <script>
 firebase.auth().onAuthStateChanged(u=>{if(u)db.child("views").on("value",s=>{VIEWS=s.val()||{};document.querySelectorAll("[data-v]").forEach(e=>e.textContent="👁 "+(VIEWS[e.dataset.v]||0)+" ভিউ")},err)});
+</script>
+<script>
+let editing=null;
+const form=$("title").closest(".card"),saveBtn=form.querySelector('button[onclick="add()"]'),addNew=add;
+const cancel=document.createElement("button");cancel.textContent="বাতিল";cancel.hidden=true;cancel.onclick=()=>done();form.appendChild(cancel);
+function done(){editing=null;thumb="";["title","url","cat","pic"].forEach(id=>$(id).value="");$("pre").hidden=true;cancel.hidden=true;saveBtn.textContent="সেভ করুন"}
+function edit(k){db.child("videos/"+k).once("value").then(s=>{const v=s.val();if(!v)return;done();editing=k;
+ $("title").value=v.title||"";$("url").value=v.url||"";$("cat").value=v.cat||"";if(v.thumb){$("pre").src=v.thumb;$("pre").hidden=false}
+ cancel.hidden=false;saveBtn.textContent="আপডেট করুন";form.scrollIntoView({behavior:"smooth"})},err)}
+window.add=function(){
+ if(!editing)return addNew();
+ const title=$("title").value.trim(),url=$("url").value.trim();if(!title||!url.startsWith("https://"))return alert("নাম আর https লিঙ্ক দিন");
+ const data={title,url,cat:$("cat").value.trim()};if(thumb)data.thumb=thumb;
+ db.child("videos/"+editing).update(data).then(()=>{done();alert("আপডেট হয়েছে")},err);
+};
 </script>
 </html>
