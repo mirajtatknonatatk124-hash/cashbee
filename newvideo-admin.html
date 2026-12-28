@@ -18,8 +18,8 @@ iframe,video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}img{width:
 <input id="title" placeholder="টাইটেল"><input id="url" placeholder="বটের লিঙ্ক / YouTube লিঙ্ক"><input id="cat" placeholder="ক্যাটাগরি"><br><br><small>থাম্বনেল ছবি বাছুন</small><input id="pic" type="file" accept="image/*"><img id="pre" hidden><button onclick="add()">সেভ করুন</button></div>
 <div class="card"><b>📺 অ্যাড সেটিং</b><input id="gigaId" inputmode="numeric" placeholder="GigaPub Project ID"><input id="blockId" placeholder="Adsgram Block ID (না থাকলে খালি)"><input id="adLink" placeholder="অ্যাড লিঙ্ক (না থাকলে খালি)"><input id="every" type="number" placeholder="কত মিনিট পর পর অ্যাড"><input id="banImg" placeholder="ব্যানার ছবির লিঙ্ক"><input id="banLink" placeholder="ব্যানার ক্লিক লিঙ্ক"><input id="notice" placeholder="নোটিশ"><input id="vipLink" placeholder="VIP চ্যানেলের লিঙ্ক (https://t.me/...)"><input id="botLink" placeholder="বটের লিঙ্ক (শেয়ার)"><button onclick="saveAd()">সেভ করুন</button></div>
 <div class="card"><b>👑 VIP</b><input id="vid" inputmode="numeric" placeholder="ইউজার ID"><button onclick="setVip(true)">VIP দিন</button><button onclick="setVip(null)">VIP বাতিল</button></div>
-<div class="card"><b>📢 বট</b><input id="wurl" placeholder="Cloudflare Worker লিঙ্ক (https://...)">
-<h3 id="stat">👥 …</h3><button onclick="users()">ইউজার সংখ্যা দেখুন</button></div>
+<div class="card"><b>📢 বট</b><input id="workerUrl" placeholder="Cloudflare Worker লিঙ্ক (https://...)">
+<h3 id="stat">👥 …</h3><div id="names" style="max-height:300px;overflow:auto;font-size:14px"></div><button onclick="users()">রিফ্রেশ / দেখুন</button></div>
 <div class="card"><b>✉️ সবাইকে মেসেজ</b><textarea id="msg" rows="4" maxlength="1000" placeholder="মেসেজ লিখুন" style="width:100%;margin-top:8px;padding:12px;border:2px solid #f8d0d8;border-radius:14px"></textarea><input id="mpic" type="file" accept="image/*"><button id="sendb" onclick="send()">পাঠান</button></div>
 <div class="card"><b>🔑 বটের টোকেন</b><input id="tok" type="password" autocomplete="off" placeholder="BotFather-এর টোকেন"><button onclick="saveToken()">টোকেন সেভ করুন</button></div>
 <b id="count"></b><div id="list"></div></div>
@@ -35,14 +35,15 @@ firebase.initializeApp({
   messagingSenderId: "1037724042233",
   appId: "1:1037724042233:web:3d5eb64f7f68a0b521f328"
 });const db=firebase.database().ref("vbot");const $=id=>document.getElementById(id);
-const KEYS=["gigaId","blockId","adLink","every","banImg","banLink","notice","botLink","vipLink"];
+let VIEWS={};
+const KEYS=["gigaId","blockId","adLink","every","banImg","banLink","notice","botLink","vipLink","workerUrl"];
 const err=e=>alert("হয়নি: "+e.message);
 let thumb="";
 $("pic").onchange=()=>{const f=$("pic").files[0];if(!f)return;const i=new Image();i.onload=()=>{const c=document.createElement("canvas"),w=Math.min(480,i.width);c.width=w;c.height=i.height*w/i.width;c.getContext("2d").drawImage(i,0,0,c.width,c.height);thumb=c.toDataURL("image/jpeg",.7);$("pre").src=thumb;$("pre").hidden=false;URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)};
 function login(){firebase.auth().signInWithEmailAndPassword($("em").value.trim(),$("pw").value).catch(err)}
 firebase.auth().onAuthStateChanged(u=>{if(!u)return;$("login").hidden=true;$("panel").hidden=false;
  db.child("settings").once("value").then(s=>{const v=s.val()||{};KEYS.forEach(k=>$(k).value=v[k]||"")});
- db.child("videos").on("value",s=>{const all=Object.entries(s.val()||{}).reverse();$("count").textContent="মোট ভিডিও: "+all.length;$("list").innerHTML=all.map(([k,v])=>'<div class="card">'+(v.thumb?'<img src="'+esc(v.thumb)+'">':"")+esc(v.title)+'<button onclick="del(\''+k+'\')">মুছুন</button></div>').join("")},err)});
+ db.child("videos").on("value",s=>{const all=Object.entries(s.val()||{}).reverse();$("count").textContent="মোট ভিডিও: "+all.length;$("list").innerHTML=all.map(([k,v])=>'<div class="card">'+(v.thumb?'<img src="'+esc(v.thumb)+'">':"")+esc(v.title)+'<br><b data-v="'+esc(k)+'">👁 '+(VIEWS[k]||0)+' ভিউ</b>'+'<button onclick="del(\''+k+'\')">মুছুন</button></div>').join("")},err)});
 function add(){const title=$("title").value.trim(),url=$("url").value.trim();if(!title||!url.startsWith("https://"))return alert("নাম আর https লিঙ্ক দিন");
  db.child("videos").push({title,url,cat:$("cat").value.trim(),thumb}).then(()=>{$("title").value=$("url").value=$("pic").value=thumb="";$("pre").hidden=true;alert("সেভ হয়েছে")},err)}
 let armed;function del(k){if(armed!==k){armed=k;return alert("মুছতে আবার চাপুন")}db.child("videos/"+k).remove().catch(err)}
@@ -70,14 +71,14 @@ input{background:#fffafb;font-size:15px}input:focus{outline:0;border-color:#e11d
 })();
 </script>
 <script>
-try{$("wurl").value=localStorage.getItem("wurl")||""}catch(e){}
+firebase.auth().onAuthStateChanged(u=>{if(u)db.child("settings/workerUrl").once("value").then(s=>{if(s.val()){$("workerUrl").value=s.val();users()}})});
 async function call(path,data){
- const u=$("wurl").value.trim().replace(/\/+$/,"");if(!u.startsWith("https://"))throw new Error("Worker লিঙ্ক দিন");
- try{localStorage.setItem("wurl",u)}catch(e){}
+ const u=$("workerUrl").value.trim().replace(/\/+$/,"");if(!u.startsWith("https://"))throw new Error("Worker লিঙ্ক দিন");
+ await db.child("settings/workerUrl").set(u);
  const f=new FormData();f.set("idToken",await firebase.auth().currentUser.getIdToken());for(const k in data)if(data[k])f.set(k,data[k]);
  const r=await fetch(u+path,{method:"POST",body:f}).then(x=>x.json());if(!r.ok)throw new Error(r.error);return r;
 }
-async function users(){try{const r=await call("/users",{});const s=await db.child("views/users").once("value");$("stat").textContent="👥 বটে: "+r.count+" জন | অ্যাপে: "+(s.val()||0)+" জন"}catch(e){err(e)}}
+async function users(){try{const r=await call("/users",{});$("stat").textContent="👥 মোট: "+r.count+" জন";$("uCount").textContent=r.count;$("names").innerHTML=r.names.map((n,i)=>"<div>"+(i+1)+". "+esc(n)+"</div>").join("")}catch(e){err(e)}}
 async function saveToken(){try{const r=await call("/token",{token:$("tok").value});$("tok").value="";alert("চালু হয়েছে: @"+r.name)}catch(e){err(e)}}
 async function send(){
  const text=$("msg").value.trim(),photo=$("mpic").files[0];if(!text&&!photo)return alert("মেসেজ বা ছবি দিন");
@@ -86,5 +87,16 @@ async function send(){
  catch(e){alert(n+" জনের পর থেমে গেছে: "+e.message)}
  b.disabled=false;b.textContent="পাঠান";
 }
+</script>
+<style>#dash{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}#dash div{background:#fff;border:1px solid #fbd5dc;border-left:5px solid #be123c;border-radius:22px;padding:16px;font-size:12px;font-weight:700}#dash b{display:block;font-size:32px;margin-top:4px}</style>
+<script>
+(function(){
+ const d=document.createElement("div");d.id="dash";d.innerHTML='<div>👥 TOTAL USERS<b id="uCount">…</b>বটের মোট ইউজার</div><div>📺 TOTAL ADS<b id="aCount">0</b>মোট অ্যাড দেখা</div>';
+ $("panel").prepend(d);
+ firebase.auth().onAuthStateChanged(u=>{if(u)db.child("views/ads").on("value",s=>$("aCount").textContent=s.val()||0,err)});
+})();
+</script>
+<script>
+firebase.auth().onAuthStateChanged(u=>{if(u)db.child("views").on("value",s=>{VIEWS=s.val()||{};document.querySelectorAll("[data-v]").forEach(e=>e.textContent="👁 "+(VIEWS[e.dataset.v]||0)+" ভিউ")},err)});
 </script>
 </html>

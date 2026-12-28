@@ -27,6 +27,24 @@ const CORS = { "Access-Control-Allow-Origin": "*" };
 const json = o => Response.json(o, { headers: CORS });
 const withToken = async env => ({ ...env, BOT_TOKEN: (await env.KV.get("token")) || env.BOT_TOKEN });
 
+const enc = new TextEncoder();
+const hmac = async (key, data) => new Uint8Array(await crypto.subtle.sign("HMAC",
+  await crypto.subtle.importKey("raw", key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]), enc.encode(data)));
+async function saveUser(env, u) {
+  const name = [u.first_name, u.last_name].filter(Boolean).join(" ").slice(0, 60) + (u.username ? " @" + u.username : "");
+  const old = await env.KV.getWithMetadata("u:" + u.id);
+  if (!old.metadata) await env.KV.put("u:" + u.id, "1", { metadata: { name } });
+}
+async function visit(req, env) {
+  const p = new URLSearchParams(String((await req.formData()).get("initData") || ""));
+  const hash = p.get("hash"); p.delete("hash");
+  const data = [...p].map(([k, v]) => k + "=" + v).sort().join("\n");
+  const sig = await hmac(await hmac(enc.encode("WebAppData"), env.BOT_TOKEN), data);
+  if ([...sig].map(b => b.toString(16).padStart(2, "0")).join("") !== hash) return json({ ok: false });
+  await saveUser(env, JSON.parse(p.get("user")));
+  return json({ ok: true });
+}
+
 async function panel(req, env, url) {
   const f = await req.formData();
   const who = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FB_KEY, {
@@ -35,9 +53,9 @@ async function panel(req, env, url) {
   const email = who.users?.[0]?.email;
   if (!email || email.toLowerCase() !== String(env.FB_EMAIL).toLowerCase()) return json({ ok: false, error: "অনুমতি নেই" });
   if (url.pathname === "/users") {
-    let count = 0, cursor, page;
-    do { page = await env.KV.list({ prefix: "u:", cursor }); count += page.keys.length; cursor = page.cursor; } while (!page.list_complete);
-    return json({ ok: true, count });
+    let count = 0, cursor, page; const names = [];
+    do { page = await env.KV.list({ prefix: "u:", cursor }); count += page.keys.length; for (const k of page.keys) if (names.length < 500) names.push((k.metadata?.name || "নাম নেই") + " (" + k.name.slice(2) + ")"); cursor = page.cursor; } while (!page.list_complete);
+    return json({ ok: true, count, names });
   }
   if (url.pathname === "/token") {
     const token = String(f.get("token") || "").trim();
@@ -65,7 +83,6 @@ async function panel(req, env, url) {
         r = await api(env, fileId ? "sendPhoto" : "sendMessage", fileId ? { chat_id: chat, photo: fileId, caption: text } : { chat_id: chat, text });
       }
       if (r.ok) sent++;
-      else if (r.error_code === 403) await env.KV.delete(name);
     }
     return json({ ok: true, sent, fileId, cursor: page.list_complete ? "" : page.cursor });
   }
@@ -77,6 +94,7 @@ export default {
     const url = new URL(req.url);
     env = await withToken(env);
     if (req.method === "POST" && ["/users", "/token", "/send"].includes(url.pathname)) return panel(req, env, url);
+    if (req.method === "POST" && url.pathname === "/visit") return visit(req, env);
     if (req.method === "GET") {
       const miss = ["BOT_TOKEN", "ADMIN_ID", "HOOK_SECRET", "KV"].filter(k => !env[k]);
       if (miss.length) return new Response("Missing: " + miss.join(", "));
@@ -86,13 +104,13 @@ export default {
     if (req.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.HOOK_SECRET) return new Response("no", { status: 403 });
     const m = (await req.json()).message;
     if (!m || m.chat.type !== "private") return new Response("ok");
-    if (!(await env.KV.get("u:" + m.chat.id))) await env.KV.put("u:" + m.chat.id, "1");
+    await saveUser(env, m.from);
     const chat = m.chat.id, say = text => api(env, "sendMessage", { chat_id: chat, text });
     const file = m.video || m.document;
     const admin = String(m.from.id) === env.ADMIN_ID;
     if (admin && m.text === "/stats") {
       const s = (await fetch(FB_DB + "/vbot/views.json").then(r => r.json())) || {};
-      const views = Object.entries(s).filter(([k]) => k !== "users" && !/_r\d$/.test(k)).reduce((t, [, n]) => t + n, 0);
+      const views = Object.entries(s).filter(([k]) => k !== "users" && k !== "ads" && !/_r\d$/.test(k)).reduce((t, [, n]) => t + n, 0);
       await say(`👥 মোট ইউজার: ${s.users || 0}\n👁 মোট ভিউ: ${views}`);
       return new Response("ok");
     }

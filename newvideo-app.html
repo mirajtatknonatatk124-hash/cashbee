@@ -53,12 +53,13 @@ function react(k,n){const old=mine[k];const add=(i,d)=>db.child("views/"+k+"_r"+
  if(old!==undefined)add(old,-1);if(old===n)delete mine[k];else{mine[k]=n;add(n,1)}try{localStorage.setItem("vre",JSON.stringify(mine))}catch(e){}draw()}
 setInterval(async()=>{const m=Number(set.every)||0,playing=Object.keys(open).length;
  if(!m||vip||busy||playing||!(set.gigaId||set.blockId)||Date.now()-last<m*60000)return;
- busy=true;try{await showAd()}catch(e){}last=Date.now();busy=false},15000);
+ busy=true;try{await showAd();countAd()}catch(e){}last=Date.now();busy=false},15000);
 $("q").oninput=$("cat").onchange=()=>draw();
 let giga;
 function loadGiga(id){return giga=giga||new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://ad.gigapub.tech/script?id="+encodeURIComponent(id);s.onload=ok;s.onerror=()=>{giga=null;s.remove();no()};document.head.appendChild(s)})}
 const direct=u=>!/youtu|\.(mp4|webm|m3u8)(\?|$)/i.test(u);
 try{if(uid!=="guest"&&!localStorage.getItem("vu")){db.child("views/users").transaction(n=>(n||0)+1);localStorage.setItem("vu","1")}}catch(e){}
+const countAd=()=>db.child("views/ads").transaction(n=>(n||0)+1);
 async function showAd(){
  if(set.gigaId){try{await loadGiga(set.gigaId);await window.showGiga()}catch(e){alert("অ্যাড আসেনি, একটু পরে আবার চাপুন");throw e}return}
  if(set.blockId){await Adsgram.init({blockId:String(set.blockId)}).show();return}
@@ -69,12 +70,12 @@ async function showAd(){
 }
 async function watch(k){
  if(busy)return;
- if(!vip&&(seen[k]||0)<3){busy=true;try{await showAd();seen[k]=(seen[k]||0)+1}catch(e){}busy=false}
- if((vip||seen[k]>=3)&&!open[k]){open[k]=true;db.child("views/"+k).transaction(n=>(n||0)+1);const u=videos[k].url;if(direct(u)){draw();go(u);if(u.startsWith("https://t.me/"))setTimeout(()=>tg&&tg.close(),600)}}
+ if(!vip&&(seen[k]||0)<3){busy=true;try{await showAd();seen[k]=(seen[k]||0)+1;countAd()}catch(e){}busy=false}
+ if((vip||seen[k]>=3)&&!open[k]){open[k]=true;try{if(!localStorage.getItem("w_"+k)){db.child("views/"+k).transaction(n=>(n||0)+1);localStorage.setItem("w_"+k,"1")}}catch(e){}const u=videos[k].url;if(direct(u)){draw();go(u);if(u.startsWith("https://t.me/"))setTimeout(()=>tg&&tg.close(),600)}}
  draw();
 }
 const fail=()=>{$("load").hidden=true;$("list").textContent="লোড হয়নি। ডাটাবেস রুলস দেখুন।"};
-db.child("settings").on("value",s=>{set=s.val()||{};$("vipb").hidden=!set.vipLink;if(set.gigaId)loadGiga(set.gigaId).catch(()=>{});$("notice").hidden=!set.notice;$("notice").textContent="📢 "+set.notice;draw()},fail);
+db.child("settings").on("value",s=>{set=s.val()||{};if(!window.sentVisit&&set.workerUrl&&tg?.initData){window.sentVisit=1;const f=new FormData();f.set("initData",tg.initData);fetch(set.workerUrl.replace(/\/+$/,"")+"/visit",{method:"POST",body:f}).catch(()=>{})}$("vipb").hidden=!set.vipLink;if(set.gigaId)loadGiga(set.gigaId).catch(()=>{});$("notice").hidden=!set.notice;$("notice").textContent="📢 "+set.notice;draw()},fail);
 db.child("views").on("value",s=>{views=s.val()||{};if(!Object.keys(open).length)draw()});
 db.child("vip/"+uid).on("value",s=>{vip=!!s.val();draw()},fail);
 db.child("videos").on("value",s=>{videos=s.val()||{};const c=$("cat").value;$("cat").innerHTML='<option value="">সব ক্যাটাগরি</option>'+[...new Set(Object.values(videos).map(v=>v.cat).filter(Boolean))].map(x=>'<option>'+esc(x)+'</option>').join("");$("cat").value=c;draw();setTimeout(()=>$("load").hidden=true,900)},fail);
