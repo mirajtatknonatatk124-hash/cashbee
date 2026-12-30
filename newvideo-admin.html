@@ -16,7 +16,7 @@ iframe,video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}img{width:
 <div id="panel" hidden>
 <div class="card"><b>➕ নতুন ভিডিও</b><br><small>বটে ভিডিও পাঠান, বট যে লিঙ্ক দেবে সেটা এখানে দিন</small>
 <input id="title" placeholder="টাইটেল"><input id="url" placeholder="বটের লিঙ্ক / YouTube লিঙ্ক"><input id="cat" placeholder="ক্যাটাগরি"><br><br><small>থাম্বনেল ছবি বাছুন</small><input id="pic" type="file" accept="image/*"><img id="pre" hidden><button onclick="add()">সেভ করুন</button></div>
-<div class="card"><b>📺 অ্যাড সেটিং</b><input id="gigaId" inputmode="numeric" placeholder="GigaPub Project ID"><input id="blockId" placeholder="Adsgram Block ID (না থাকলে খালি)"><input id="adLink" placeholder="অ্যাড লিঙ্ক (না থাকলে খালি)"><input id="every" type="number" placeholder="কত মিনিট পর পর অ্যাড"><input id="banImg" placeholder="ব্যানার ছবির লিঙ্ক"><input id="banLink" placeholder="ব্যানার ক্লিক লিঙ্ক"><input id="notice" placeholder="নোটিশ"><input id="vipLink" placeholder="VIP চ্যানেলের লিঙ্ক (https://t.me/...)"><input id="botLink" placeholder="বটের লিঙ্ক (শেয়ার)"><button onclick="saveAd()">সেভ করুন</button></div>
+<div class="card"><b>📺 অ্যাড সেটিং</b><input id="gigaId" inputmode="numeric" placeholder="GigaPub Project ID"><input id="blockId" placeholder="Adsgram Block ID (না থাকলে খালি)"><input id="adLink" placeholder="অ্যাড লিঙ্ক (না থাকলে খালি)"><input id="every" type="number" placeholder="কত মিনিট পর পর অ্যাড"><input id="banImg" placeholder="ব্যানার ছবির লিঙ্ক"><input id="banLink" placeholder="ব্যানার ক্লিক লিঙ্ক"><input id="notice" placeholder="নোটিশ"><input id="channelLink" placeholder="জয়েন করানোর চ্যানেল (https://t.me/...)"><input id="vipLink" placeholder="VIP চ্যানেলের লিঙ্ক (https://t.me/...)"><input id="botLink" placeholder="বটের লিঙ্ক (শেয়ার)"><button onclick="saveAd()">সেভ করুন</button></div>
 <div class="card"><b>👑 VIP</b><input id="vid" inputmode="numeric" placeholder="ইউজার ID"><button onclick="setVip(true)">VIP দিন</button><button onclick="setVip(null)">VIP বাতিল</button></div>
 <div class="card"><b>📢 বট</b><input id="workerUrl" placeholder="Cloudflare Worker লিঙ্ক (https://...)">
 <h3 id="stat">👥 …</h3><div id="names" style="max-height:300px;overflow:auto;font-size:14px"></div><button onclick="users()">রিফ্রেশ / দেখুন</button></div>
@@ -37,7 +37,7 @@ firebase.initializeApp({
 });const db=firebase.database().ref("vbot");const $=id=>document.getElementById(id);
 let VIEWS={};
 var BOTN=0,APPN=0;
-const KEYS=["gigaId","blockId","adLink","every","banImg","banLink","notice","botLink","vipLink","workerUrl"];
+const KEYS=["channelLink","gigaId","blockId","adLink","every","banImg","banLink","notice","botLink","vipLink","workerUrl"];
 const err=e=>alert("হয়নি: "+e.message);
 let thumb="";
 $("pic").onchange=()=>{const f=$("pic").files[0];if(!f)return;const i=new Image();i.onload=()=>{const c=document.createElement("canvas"),w=Math.min(480,i.width);c.width=w;c.height=i.height*w/i.width;c.getContext("2d").drawImage(i,0,0,c.width,c.height);thumb=c.toDataURL("image/jpeg",.7);$("pre").src=thumb;$("pre").hidden=false;URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)};

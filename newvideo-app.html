@@ -112,4 +112,59 @@ img,video,iframe{box-shadow:0 8px 22px #0006}
  let saved=0;try{saved=Number(localStorage.getItem("theme"))||0}catch(e){}use(saved);
 })();
 </script>
+<div id="gate" hidden style="position:fixed;inset:0;z-index:20;background:linear-gradient(160deg,#0b1020,#1a1033);display:flex;align-items:center;justify-content:center;padding:20px">
+<div class="card" style="text-align:center;width:100%;max-width:360px"><div style="font-size:52px">📢</div><h3>ভিডিও দেখতে চাইলে আগে চ্যানেলে জয়েন করুন</h3>
+<button id="gjoin">✈️ চ্যানেলে জয়েন করুন</button><button id="gdone">✅ জয়েন করেছি</button><p id="gmsg" style="color:#be123c"></p></div></div>
+<style>#gate[hidden]{display:none!important}</style>
+<script>
+(function(){
+ const gate=$("gate"),btn=$("gdone"),open=()=>{gate.hidden=true};
+ gate.hidden=false;
+ let channel="https://t.me/BD_TASK_ZONE";
+ db.child("settings/channelLink").once("value").then(x=>{if(x.val())channel=x.val()});
+ $("gjoin").onclick=()=>go(channel);
+ async function member(){
+  const s=(await db.child("settings/workerUrl").once("value")).val();
+  if(!s||!tg?.initData)return null;
+  const f=new FormData();f.set("initData",tg.initData);
+  const r=await fetch(s.replace(/\/+$/,"")+"/visit",{method:"POST",body:f}).then(x=>x.json());
+  return r.ok?r.member:null;
+ }
+ async function check(clicked){
+  btn.disabled=true;let m=null;try{const c=(await db.child("settings/channelLink").once("value")).val();if(c)channel=c}catch(e){}try{m=await member()}catch(e){}btn.disabled=false;
+  let joined=false;try{joined=!!localStorage.getItem("joined_"+channel)}catch(e){}
+  if(m===true||(m===null&&(clicked||joined))){try{localStorage.setItem("joined_"+channel,"1")}catch(e){}open()}
+  else if(clicked)$("gmsg").textContent="আপনি এখনো চ্যানেলে জয়েন করেননি। জয়েন করে আবার চাপুন।";
+ }
+ btn.onclick=()=>check(true);check(false);
+})();
+</script>
+<style>
+.rgb{--g:linear-gradient(100deg,#e11d48,#2563eb,#16a34a,#e11d48)}
+html.rgb body>h2,html.rgb button{background:var(--g)!important;background-size:300% 100%!important;animation:rgbf 6s linear infinite!important;text-shadow:0 1px 2px #0008}
+html.rgb .card{background:linear-gradient(#fff,#fff) padding-box,var(--g) border-box!important;background-size:300% 100%!important;animation:rgbf 6s linear infinite,rgbg 6s ease-in-out infinite!important}
+@keyframes rgbf{to{background-position:-300% 0}}
+@keyframes rgbg{0%,100%{box-shadow:0 0 18px #e11d48}33%{box-shadow:0 0 18px #2563eb}66%{box-shadow:0 0 18px #16a34a}}
+@media (prefers-reduced-motion:reduce){html.rgb *{animation:none!important}}
+</style>
+<script>
+(function(){
+ const h=document.documentElement;let off=false;try{off=!!localStorage.getItem("rgboff")}catch(e){}
+ h.classList.toggle("rgb",!off);
+ document.getElementById("thp").addEventListener("click",e=>{if(e.target.tagName==="BUTTON"){h.classList.remove("rgb");try{localStorage.setItem("rgboff","1")}catch(x){}}});
+})();
+</script>
+<style>
+#gate h3{font-size:21px;color:#e11d48;animation:tx 1.5s linear infinite}
+@keyframes tx{0%,100%{text-shadow:0 0 10px #e11d48}33%{color:#2563eb;text-shadow:0 0 10px #2563eb}66%{color:#16a34a;text-shadow:0 0 10px #16a34a}}
+#gjoin{font-size:17px;padding:17px}
+#hand{display:block;font-size:46px;line-height:1;margin:6px 0;animation:tap .7s ease-in-out infinite alternate}
+@keyframes tap{to{transform:translateY(12px)}}
+</style>
+<script>
+(function(){
+ const h=document.createElement("span");h.id="hand";h.textContent="👇";
+ const j=document.getElementById("gjoin");j.before(h);
+})();
+</script>
 </html>

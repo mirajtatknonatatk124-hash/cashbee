@@ -41,8 +41,11 @@ async function visit(req, env) {
   const data = [...p].map(([k, v]) => k + "=" + v).sort().join("\n");
   const sig = await hmac(await hmac(enc.encode("WebAppData"), env.BOT_TOKEN), data);
   if ([...sig].map(b => b.toString(16).padStart(2, "0")).join("") !== hash) return json({ ok: false });
-  await saveUser(env, JSON.parse(p.get("user")));
-  return json({ ok: true });
+  const user = JSON.parse(p.get("user"));
+  await saveUser(env, user);
+  const c = await api(env, "getChatMember", { chat_id: "@" + String((await fetch(FB_DB + "/vbot/settings/channelLink.json").then(r => r.json())) || "BD_TASK_ZONE").replace(/\/+$/, "").split("/").pop().replace("@", ""), user_id: user.id });
+  const member = c.ok ? ["creator", "administrator", "member"].includes(c.result.status) || c.result.is_member === true : null;
+  return json({ ok: true, member });
 }
 
 async function panel(req, env, url) {
