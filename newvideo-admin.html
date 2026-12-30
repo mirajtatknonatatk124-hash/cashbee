@@ -36,6 +36,7 @@ firebase.initializeApp({
   appId: "1:1037724042233:web:3d5eb64f7f68a0b521f328"
 });const db=firebase.database().ref("vbot");const $=id=>document.getElementById(id);
 let VIEWS={};
+var BOTN=0,APPN=0;
 const KEYS=["gigaId","blockId","adLink","every","banImg","banLink","notice","botLink","vipLink","workerUrl"];
 const err=e=>alert("হয়নি: "+e.message);
 let thumb="";
@@ -78,7 +79,7 @@ async function call(path,data){
  const f=new FormData();f.set("idToken",await firebase.auth().currentUser.getIdToken());for(const k in data)if(data[k])f.set(k,data[k]);
  const r=await fetch(u+path,{method:"POST",body:f}).then(x=>x.json());if(!r.ok)throw new Error(r.error);return r;
 }
-async function users(){try{const r=await call("/users",{});$("stat").textContent="👥 মোট: "+r.count+" জন";$("uCount").textContent=r.count;$("names").innerHTML=r.names.map((n,i)=>"<div>"+(i+1)+". "+esc(n)+"</div>").join("")}catch(e){err(e)}}
+async function users(){try{const r=await call("/users",{});$("stat").textContent="👥 মোট: "+r.count+" জন";BOTN=r.count;showUsers();$("names").innerHTML=r.names.map((n,i)=>"<div>"+(i+1)+". "+esc(n)+"</div>").join("")}catch(e){err(e)}}
 async function saveToken(){try{const r=await call("/token",{token:$("tok").value});$("tok").value="";alert("চালু হয়েছে: @"+r.name)}catch(e){err(e)}}
 async function send(){
  const text=$("msg").value.trim(),photo=$("mpic").files[0];if(!text&&!photo)return alert("মেসেজ বা ছবি দিন");
@@ -91,8 +92,10 @@ async function send(){
 <style>#dash{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}#dash div{background:#fff;border:1px solid #fbd5dc;border-left:5px solid #be123c;border-radius:22px;padding:16px;font-size:12px;font-weight:700}#dash b{display:block;font-size:32px;margin-top:4px}</style>
 <script>
 (function(){
- const d=document.createElement("div");d.id="dash";d.innerHTML='<div>👥 TOTAL USERS<b id="uCount">…</b>বটের মোট ইউজার</div><div>📺 TOTAL ADS<b id="aCount">0</b>মোট অ্যাড দেখা</div>';
+ const d=document.createElement("div");d.id="dash";d.innerHTML='<div>👥 TOTAL USERS<b id="uCount">…</b>মোট কয়জন ঢুকেছে</div><div>📺 TOTAL ADS<b id="aCount">0</b>মোট অ্যাড দেখা</div>';
  $("panel").prepend(d);
+ window.showUsers=()=>$("uCount").textContent=Math.max(BOTN,APPN);
+ firebase.auth().onAuthStateChanged(u=>{if(u)db.child("views").on("value",x=>{APPN=Object.keys(x.val()||{}).filter(k=>k.startsWith("u_")).length;showUsers()},err)});
  firebase.auth().onAuthStateChanged(u=>{if(u)db.child("views/ads").on("value",s=>$("aCount").textContent=s.val()||0,err)});
 })();
 </script>
@@ -113,5 +116,37 @@ window.add=function(){
  const data={title,url,cat:$("cat").value.trim()};if(thumb)data.thumb=thumb;
  db.child("videos/"+editing).update(data).then(()=>{done();alert("আপডেট হয়েছে")},err);
 };
+</script>
+<style>
+:root{--a:hsl(346,84%,46%);--b:hsl(226,84%,56%)}
+body,body h2+*{transition:background .4s}
+html body{background:linear-gradient(160deg,#0b1020,#1a1033 60%,#0b1020) fixed;color:#1f1720}
+body>h2{color:#fff;text-align:center;padding:22px;border-radius:24px;background:linear-gradient(120deg,var(--a),var(--b),var(--a))!important;background-size:250% 100%!important;animation:flow 5s linear infinite;box-shadow:0 0 26px var(--a);letter-spacing:1px}
+.card{border:3px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,var(--a),var(--b),var(--a)) border-box!important;background-size:250% 100%!important;animation:flow 5s linear infinite,glow 3s ease-in-out infinite;border-radius:24px}
+.card>b{color:var(--a)!important}
+button{background:linear-gradient(100deg,var(--a),var(--b),var(--a))!important;background-size:250% 100%!important;color:#fff!important;animation:flow 4s linear infinite;box-shadow:0 6px 16px #0005}
+button:active{transform:scale(.96)}
+#tabs{background:transparent!important}#tabs button:not(.on){opacity:.55}
+#count{color:#fff}
+input,select,textarea{border-color:var(--b)!important}
+img,video,iframe{box-shadow:0 8px 22px #0006}
+@keyframes flow{to{background-position:-250% 0}}
+@keyframes glow{0%,100%{box-shadow:0 0 14px var(--a)}50%{box-shadow:0 0 22px var(--b)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#thb{position:fixed;right:14px;bottom:18px;width:54px;height:54px;border-radius:50%;margin:0;font-size:24px;z-index:8}
+#thp{position:fixed;left:12px;right:12px;bottom:82px;max-height:45vh;overflow:auto;background:#fff;border-radius:22px;padding:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;z-index:8}
+#thp button{margin:0;height:46px;padding:0;animation:none}
+</style>
+<script>
+(function(){
+ const themes=[];for(let i=0;i<50;i++){const h=(346+i*36+Math.floor(i/10)*7)%360;themes.push([h,(h+[240,60,150,300,30][Math.floor(i/10)])%360])}
+ const col=(h,l)=>"hsl("+h+",84%,"+l+"%)";
+ function use(i){const t=themes[i]||themes[0],s=document.documentElement.style;s.setProperty("--a",col(t[0],44));s.setProperty("--b",col(t[1],48));try{localStorage.setItem("theme",i)}catch(e){}}
+ const panel=document.createElement("div");panel.id="thp";panel.hidden=true;
+ themes.forEach((t,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","রং "+(i+1));b.style.setProperty("background","linear-gradient(135deg,"+col(t[0],44)+","+col(t[1],48)+")","important");b.onclick=()=>{use(i);panel.hidden=true};panel.appendChild(b)});
+ const open=document.createElement("button");open.id="thb";open.textContent="🎨";open.onclick=()=>panel.hidden=!panel.hidden;
+ document.body.append(panel,open);
+ let saved=0;try{saved=Number(localStorage.getItem("theme"))||0}catch(e){}use(saved);
+})();
 </script>
 </html>

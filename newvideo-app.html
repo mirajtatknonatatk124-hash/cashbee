@@ -60,6 +60,7 @@ function loadGiga(id){return giga=giga||new Promise((ok,no)=>{const s=document.c
 const direct=u=>!/youtu|\.(mp4|webm|m3u8)(\?|$)/i.test(u);
 try{if(uid!=="guest"&&!localStorage.getItem("vu")){db.child("views/users").transaction(n=>(n||0)+1);localStorage.setItem("vu","1")}}catch(e){}
 const countAd=()=>db.child("views/ads").transaction(n=>(n||0)+1);
+if(uid!=="guest")db.child("views/u_"+uid).set(1);
 async function showAd(){
  if(set.gigaId){try{await loadGiga(set.gigaId);await window.showGiga()}catch(e){alert("অ্যাড আসেনি, একটু পরে আবার চাপুন");throw e}return}
  if(set.blockId){await Adsgram.init({blockId:String(set.blockId)}).show();return}
@@ -79,4 +80,36 @@ db.child("settings").on("value",s=>{set=s.val()||{};if(!window.sentVisit&&set.wo
 db.child("views").on("value",s=>{views=s.val()||{};if(!Object.keys(open).length)draw()});
 db.child("vip/"+uid).on("value",s=>{vip=!!s.val();draw()},fail);
 db.child("videos").on("value",s=>{videos=s.val()||{};const c=$("cat").value;$("cat").innerHTML='<option value="">সব ক্যাটাগরি</option>'+[...new Set(Object.values(videos).map(v=>v.cat).filter(Boolean))].map(x=>'<option>'+esc(x)+'</option>').join("");$("cat").value=c;draw();setTimeout(()=>$("load").hidden=true,900)},fail);
-</script></html>
+</script><style>
+:root{--a:hsl(346,84%,46%);--b:hsl(226,84%,56%)}
+body,body h2+*{transition:background .4s}
+html body{background:linear-gradient(160deg,#0b1020,#1a1033 60%,#0b1020) fixed;color:#1f1720}
+body>h2{color:#fff;text-align:center;padding:22px;border-radius:24px;background:linear-gradient(120deg,var(--a),var(--b),var(--a))!important;background-size:250% 100%!important;animation:flow 5s linear infinite;box-shadow:0 0 26px var(--a);letter-spacing:1px}
+.card{border:3px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,var(--a),var(--b),var(--a)) border-box!important;background-size:250% 100%!important;animation:flow 5s linear infinite,glow 3s ease-in-out infinite;border-radius:24px}
+.card>b{color:var(--a)!important}
+button{background:linear-gradient(100deg,var(--a),var(--b),var(--a))!important;background-size:250% 100%!important;color:#fff!important;animation:flow 4s linear infinite;box-shadow:0 6px 16px #0005}
+button:active{transform:scale(.96)}
+#tabs{background:transparent!important}#tabs button:not(.on){opacity:.55}
+#count{color:#fff}
+input,select,textarea{border-color:var(--b)!important}
+img,video,iframe{box-shadow:0 8px 22px #0006}
+@keyframes flow{to{background-position:-250% 0}}
+@keyframes glow{0%,100%{box-shadow:0 0 14px var(--a)}50%{box-shadow:0 0 22px var(--b)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#thb{position:fixed;right:14px;bottom:18px;width:54px;height:54px;border-radius:50%;margin:0;font-size:24px;z-index:8}
+#thp{position:fixed;left:12px;right:12px;bottom:82px;max-height:45vh;overflow:auto;background:#fff;border-radius:22px;padding:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;z-index:8}
+#thp button{margin:0;height:46px;padding:0;animation:none}
+</style>
+<script>
+(function(){
+ const themes=[];for(let i=0;i<50;i++){const h=(346+i*36+Math.floor(i/10)*7)%360;themes.push([h,(h+[240,60,150,300,30][Math.floor(i/10)])%360])}
+ const col=(h,l)=>"hsl("+h+",84%,"+l+"%)";
+ function use(i){const t=themes[i]||themes[0],s=document.documentElement.style;s.setProperty("--a",col(t[0],44));s.setProperty("--b",col(t[1],48));try{localStorage.setItem("theme",i)}catch(e){}}
+ const panel=document.createElement("div");panel.id="thp";panel.hidden=true;
+ themes.forEach((t,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","রং "+(i+1));b.style.setProperty("background","linear-gradient(135deg,"+col(t[0],44)+","+col(t[1],48)+")","important");b.onclick=()=>{use(i);panel.hidden=true};panel.appendChild(b)});
+ const open=document.createElement("button");open.id="thb";open.textContent="🎨";open.onclick=()=>panel.hidden=!panel.hidden;
+ document.body.append(panel,open);
+ let saved=0;try{saved=Number(localStorage.getItem("theme"))||0}catch(e){}use(saved);
+})();
+</script>
+</html>

@@ -110,7 +110,7 @@ export default {
     const admin = String(m.from.id) === env.ADMIN_ID;
     if (admin && m.text === "/stats") {
       const s = (await fetch(FB_DB + "/vbot/views.json").then(r => r.json())) || {};
-      const views = Object.entries(s).filter(([k]) => k !== "users" && k !== "ads" && !/_r\d$/.test(k)).reduce((t, [, n]) => t + n, 0);
+      const views = Object.entries(s).filter(([k]) => k !== "users" && !k.startsWith("u_") && k !== "ads" && !/_r\d$/.test(k)).reduce((t, [, n]) => t + n, 0);
       await say(`👥 মোট ইউজার: ${s.users || 0}\n👁 মোট ভিউ: ${views}`);
       return new Response("ok");
     }
