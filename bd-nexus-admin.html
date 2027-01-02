@@ -2643,4 +2643,29 @@ document.getElementById("vxr").onclick=async function(){
 var b=document.querySelector("button[onclick*='mjQuiz']");if(b)b.style.display="none";
 ["gad","hourly"].forEach(function(k){var e=document.getElementById("vx_on_"+k);if(!e)return;var p=e;while(p.parentElement&&!p.querySelector(".ch"))p=p.parentElement;
   if(p.querySelectorAll(".ch").length===1)p.style.display="none";});
-})();</script>
+})();</script><style id="nxl2">
+#pxSplash em,#pxSplash .st{display:none!important}
+#pxSplash{background:radial-gradient(circle at 50% 40%,#07301a,#010703 70%)!important}
+#pxSplash .cr span{display:none}
+#pxSplash .cr::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent,#22c55e,#f5c451,#fff,transparent 70%,#22c55e,transparent);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 9px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 9px),#000 0);animation:nxr 1.1s linear infinite}
+#pxSplash .cr i{inset:26px!important;font-size:46px!important;background:radial-gradient(circle,#0f5c30,#03150b)!important;border:2px solid #f5c451!important;animation:nxg 1.4s ease-in-out infinite}
+#pxSplash h2{background-image:linear-gradient(100deg,#fff,#f5c451,#4ade80,#fff)!important;margin-bottom:28px}
+#pxSplash .pb b{background:linear-gradient(90deg,#16a34a,#4ade80,#f5c451)!important}
+@keyframes nxr{to{transform:rotate(360deg)}}
+@keyframes nxg{0%,100%{box-shadow:0 0 14px #22c55e}50%{box-shadow:0 0 46px #f5c451}}
+</style>
+<button id="crOpen" style="position:fixed;right:12px;bottom:96px;z-index:900;padding:10px 14px;border-radius:99px;border:1px solid #f5c451;background:#0f5c30;color:#fff;font-weight:700">📢 চ্যানেল রিকোয়েস্ট</button>
+<div id="crBox" style="display:none;position:fixed;inset:0;z-index:8000;background:#f3f7f4;color:#111;padding:16px;overflow:auto"><button id="crClose">✕ বন্ধ</button><div id="crList"></div></div>
+<script>(function(){var el=function(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e};
+async function load(){var L=$("crList");L.textContent="লোড হচ্ছে…";try{var s=await db.ref("channelRequests").once("value"),all=s.val()||{};L.textContent="";
+Object.keys(all).forEach(function(k){var q=all[k];if(q.status!=="pending")return;var d=el("div");d.style.cssText="background:#fff;border-radius:12px;padding:12px;margin:10px 0;word-break:break-all";
+if(/^data:image\//.test(q.image||"")){var i=el("img");i.src=q.image;i.width=64;d.appendChild(i)}
+[q.name,q.url,q.chatId,"ইউজার: "+q.uid].forEach(function(x){d.appendChild(el("div",x))});
+[["✅ অ্যাপ্রুভ",true],["❌ ক্যান্সেল",false]].forEach(function(a){var b=el("button",a[0]);b.style.cssText="padding:8px 14px;margin:8px 8px 0 0";b.onclick=function(){b.disabled=true;act(k,q,a[1])};d.appendChild(b)});L.appendChild(d)});
+if(!L.firstChild)L.textContent="নতুন রিকোয়েস্ট নেই"}catch(e){L.textContent="লোড হয়নি। database rules আপডেট করেছেন?"}}
+async function act(k,q,ok){try{var st=db.ref("channelRequests/"+k+"/status"),r=await st.transaction(function(v){if(v&&v!=="pending")return;return ok?"approved":"rejected"});if(!r.committed)return load();
+if(ok){var s=await db.ref("config/tasks").once("value"),T=Object.values(s.val()||{});T.push({id:"ch"+k,title:q.name,desc:"চ্যানেলে জয়েন করুন",type:"telegram",reward:1,limit:40,image:q.image,url:q.url,chatId:q.chatId,screenshots:1,wait:10,repeat:"once",active:true});await db.ref("config/tasks").set(T)}
+else await db.ref("users/"+q.uid+"/balance").transaction(function(b){return (Number(b)||0)+50});
+toast(ok?"টাস্কে যোগ হয়েছে":"বাতিল, টাকা ফেরত","ok")}catch(e){toast("ব্যর্থ","err")}load()}
+$("crOpen").onclick=function(){$("crBox").style.display="block";load()};$("crClose").onclick=function(){$("crBox").style.display="none"}})();</script>
+
