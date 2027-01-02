@@ -1030,7 +1030,7 @@ function fastBlob(file,maxW,quality,cb){
 /* ================= START ================= */
 window.addEventListener("load", async function(){
   await loadConfig();
-  $("brandName").textContent=CFG.appName||"𝗕𝗗 𝗡𝗘𝗫𝗨𝗦 ⚡";
+  $("brandName").textContent=String(CFG.appName||"𝗕𝗗 𝗡𝗘𝗫𝗨𝗦 ⚡").replace(/^.*(earn ?x|𝗘𝗔𝗥𝗡𝗫).*$/i,"𝗕𝗗 𝗡𝗘𝗫𝗨𝗦 ⚡");
   fillAll(); drawAll(); bindLive(); refreshStats();
   setInterval(refreshStats,45000);
 });
@@ -1057,7 +1057,7 @@ function drawAll(){
 function bindLive(){
   db.ref("config").on("value",function(s){
     CFG=normalise(s.val());
-    $("brandName").textContent=CFG.appName||"𝗕𝗗 𝗡𝗘𝗫𝗨𝗦 ⚡";
+    $("brandName").textContent=String(CFG.appName||"𝗕𝗗 𝗡𝗘𝗫𝗨𝗦 ⚡").replace(/^.*(earn ?x|𝗘𝗔𝗥𝗡𝗫).*$/i,"𝗕𝗗 𝗡𝗘𝗫𝗨𝗦 ⚡");
     var a=document.activeElement;
     var editing=a && a.closest && a.closest("#v-set") && /INPUT|TEXTAREA|SELECT/.test(a.tagName);
     if(!editing){ fillAll(); drawAll(); } else { derive(); }
